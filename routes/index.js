@@ -5,7 +5,7 @@ var template = require('./template.js');
 var upload = require('./upload.js');
 
 
-var url = "mongodb://localhost:27017/";
+var url = process.env.MONGODB_URI || "mongodb://localhost:27017/";
 /* GET home page. */
 router.get('/', function (req, res, next) {
   res.render('index');

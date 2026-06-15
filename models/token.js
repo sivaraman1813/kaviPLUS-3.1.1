@@ -2,7 +2,7 @@
 var app = require('express');
 var mongoose = require('mongoose');
 var bcrypt = require('bcryptjs');
-mongoose.connect('mongodb://localhost/KaviPLUS');
+mongoose.connect(process.env.MONGODB_URI || "mongodb://localhost/KaviPLUS");
 var db = mongoose.connection;
 
 const tokenSchema = new mongoose.Schema({
