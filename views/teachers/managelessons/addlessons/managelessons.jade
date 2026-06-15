@@ -1,0 +1,117 @@
+extends layout
+
+block content
+ doctype html
+ html
+  head
+    if errors
+     each error, i in errors
+      div.alert.alert-danger #{error.msg}
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(type='text/javascript').
+      $( document ).ready(function() {
+      var namer = sessionStorage.getItem("lessonname");
+      //alert(namer);
+      $("#lessonname").val(namer);
+      });
+      function openOnImageClick()
+      {
+      window.location.replace("layout1");
+      }
+      function openOnImage2Click()
+      {
+      window.location.replace("layout2");
+      }
+      function openOnImage3Click()
+      {
+      window.location.replace("layout3");
+      }
+      function openOnImage4Click()
+      {
+      window.location.replace("layout4");
+      }
+      function openOnImage5Click()
+      {
+      window.location.replace("layout5");
+      }
+      function openOnImage6Click()
+      {
+      window.location.replace("layout6");
+      }
+      function openOnImage7Click()
+      {
+      window.location.replace("layoutV1");
+      }
+   body
+     if errors
+      each error, i in errors
+       div.alert.alert-danger #{error.msg}
+     button.collapsible(type='button', style='margin-left: 75px;') Guidelines
+     .content
+      p(style='color:#000000;')
+        | You can choose from the six page templates shown below to create pages for the lesson. 
+      p(style='color:#000000;')
+        | The six layouts of the page templates are designed to have one to six images in them as depicted in each of the template image.
+      p(style='color:#000000;')
+        | Select the appropriate page layout template
+      p(style='color:#000000;')
+        | Each page in a lesson can have different layout too, if you want it. 
+     script.
+      var coll = document.getElementsByClassName("collapsible");
+      var i;
+      for (i = 0; i < coll.length; i++) {
+      coll[i].addEventListener("click", function() {
+      this.classList.toggle("active");
+      var content = this.nextElementSibling;
+      if (content.style.display === "block") {
+      content.style.display = "none";
+      } else {
+      content.style.display = "block";
+      }
+      });
+      }
+    form(method='post', action='/teachers/managelessons')
+     table(align='center')
+      tbody
+       tr
+        td(align='center', width='25%', colspan='2')
+         h2 Choose Page Layout
+       tr
+        td(align='right', width='25%')
+         h2 Lesson Selected :
+        td(align='left', width='25%')
+         input(id='lessonname', name='lessonname', readonly='', type='text')
+      table(style='padding: 25px;')
+       tbody
+        tr
+         td(align='right', width='20%')
+          img(src='/img/Layout_1.jpg', width='300', height='300', border='2',onclick='openOnImageClick()')
+         td(align='right', width='20%')
+          img(src='/img/Layout_2.jpg', width='300', height='300', border='2',onclick='openOnImage2Click()')
+         td(align='right', width='20%')
+          img(src='/img/Layout_3.jpg', width='300', height='300', border='2',onclick='openOnImage3Click()')
+         td(align='right', width='20%')
+          img(src='/img/Layout_V1.png', width='300', height='300', border='2',onclick='openOnImage7Click()')
+      table(style='padding: 25px;')
+       tbody
+        tr
+         td(align='right', width='20%')
+          img(src='/img/Layout_4.jpg', width='300', height='300', border='2', onclick='openOnImage4Click()')
+         td(align='right', width='20%')
+          img(src='/img/Layout_5.jpg', width='300', height='300', border='2', onclick='openOnImage5Click()')
+         td(align='right', width='20%')
+          img(src='/img/Layout_6.jpg', width='300', height='300', border='2', onclick='openOnImage6Click()')
+         td(align='right', width='20%')
+        tr
+         td(align='right', width='25%', colspan='3')
+          button(type='submit', formaction='back_managelesson') BACK

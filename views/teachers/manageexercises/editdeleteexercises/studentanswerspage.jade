@@ -1,0 +1,164 @@
+doctype html
+html
+ head
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js')
+    script(type='text/javascript').
+     $(document).ready(function() {
+     var nextflag = '#{lastpageflag}';
+     var prevflag = '#{resprevflag}';
+     if (nextflag == 1){
+      $('#resnextexe').hide();
+      }
+      if (prevflag == 1){
+      $('#resprevexe').hide();
+      }
+      
+    
+      $("input:checkbox").on('click', function() {
+      // in the handler, 'this' refers to the box clicked on
+      var $box = $(this);
+      var favorite;
+      if ($box.is(":checked")) {
+       favorite = ($(this).val());
+       jQuery("textarea[name='selectedanswer']").val(favorite);
+       alert("My favourite sports are: " + favorite);
+      // the name of the box is retrieved using the .attr() method
+      // as it is assumed and expected to be immutable
+      var group = "input:checkbox[name='" + $box.attr("name") + "']";
+      // the checked state of the group/box on the other hand will change
+     // and the current value is retrieved using .prop() method
+      $(group).prop("checked", false);
+      $box.prop("checked", true);
+      } else {
+      $box.prop("checked", false);
+      }
+      });
+      //alert(exercisename);
+      });
+     meta(name='viewport', content='width=device-width, initial-scale=1')
+body
+ form(action='/users/studentanswerspage', method='post')
+  body 
+   table(align='center')
+    tbody
+     tr
+      td(align='center', colspan='3')
+       h2(align='center') LESSON Name: #{data['lessonname_fk']}
+     tr
+      td(align='center', colspan='3')
+       h2(align='center') Exercise Name: #{data['exercisename_fk']}
+     tr
+      td
+      td(align='center')
+       textarea(type="hidden", name='filepath', cols='30', rows='2') #{data['questiontext']}
+      td(align='center')
+       img(src="#{data['questionimage']}", id="quesimage", type='file',name='quesimage', width='200',height='200', border='2')
+     tr
+      td(align='center', colspan='6')
+       table
+        tbody
+         tr
+          td(colspan='3')
+           h2(align='center') Correct Answer
+          td(colspan='3')
+           h2(align='center') Student Answer
+         tr
+          td(align='left')
+           if answeroption == 1
+            input(type='checkbox', name='option1', value="1", checked='') 
+           else
+            input(type='checkbox', name='option1', value="1") 
+          td(align='left')
+           label #{data['option1text']}
+          td(align='left')
+           img(src="#{data['option1image']}", id="option1image", type='file',name='option1image', width='200',height='200', border='2') 
+          td(align='right')
+           if studentoption == 1
+            input(type='checkbox', name='option1', value="1", checked='') 
+           else
+            input(type='checkbox', name='option1', value="1") 
+          td(align='right')
+           label #{data['option1text']}
+          td(align='right')
+           img(src="#{data['option1image']}", id="option1image", type='file',name='option1image', width='200',height='200', border='2') 
+         tr
+          td(align='left')
+           if answeroption == 2
+            input(type='checkbox', name='option1', value="2", checked='') 
+           else
+            input(type='checkbox', name='option1', value="2") 
+          td(align='left')
+           label #{data['option2text']}
+          td(align='left')
+           img(src="#{data['option2image']}", id="option1image", type='file',name='option1image', width='200',height='200', border='2') 
+          td(align='right')
+           if studentoption == 2
+            input(type='checkbox', name='option1', value="2", checked='') 
+           else
+            input(type='checkbox', name='option1', value="2") 
+          td(align='right')
+           label #{data['option2text']}
+          td(align='right')
+           img(src="#{data['option2image']}", id="option1image", type='file',name='option1image', width='200',height='200', border='2') 
+         tr
+          td(align='left')
+           if answeroption == 3
+            input(type='checkbox', name='option1', value="3", checked='') 
+           else
+            input(type='checkbox', name='option1', value="3") 
+          td(align='left')
+           label #{data['option3text']}
+          td(align='left')
+           img(src="#{data['option3image']}", id="option1image", type='file',name='option1image', width='200',height='200', border='2') 
+          td(align='right')
+           if studentoption == 3
+            input(type='checkbox', name='option1', value="3", checked='') 
+           else
+            input(type='checkbox', name='option1', value="3") 
+          td(align='right')
+           label #{data['option3text']}
+          td(align='right')
+           img(src="#{data['option3image']}", id="option1image", type='file',name='option1image', width='200',height='200', border='2') 
+         tr
+          td(align='left')
+           if answeroption == 4
+            input(type='checkbox', name='option1', value="4", checked='') 
+           else
+            input(type='checkbox', name='option1', value="4") 
+          td(align='left')
+           label #{data['option4text']}
+          td(align='left') 
+           img(src="#{data['option4image']}", id="option1image", type='file',name='option1image', width='200',height='200', border='2') 
+          td(align='right')
+           if studentoption == 4
+            input(type='checkbox', name='option1', value="4", checked='') 
+           else
+            input(type='checkbox', name='option1', value="4") 
+          td(align='right')
+           label #{data['option4text']}
+          td(align='right') 
+            img(src="#{data['option4image']}", id="option1image", type='file',name='option1image', width='200',height='200', border='2', checked='')
+     tr
+      td
+       textarea(name='flag', id='flag', style='display:none;') #{lastpageflag}
+   table(align='center', colspan='3')
+    tbody
+     tr
+      td
+       button.btn.btn-primary.btn-lg(type='submit', id='resprevexe', formaction='resprevexepg') PREVIOUS
+      td
+       button.btn.btn-primary.btn-lg(type='submit', id='exitexe', formaction='resexitexerpg') EXIT
+      td
+       button.btn.btn-primary.btn-lg(type='submit', id='resnextexe', formaction='resnextexepg') NEXT

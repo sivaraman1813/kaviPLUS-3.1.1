@@ -1,0 +1,16 @@
+doctype html
+html(lang='en')
+  head
+    title Upload Authors
+  body(bgcolor="#a5e6e2", text="#000000")
+    p(style='font-size: 35px; text-align: center; position: absolute; top: 30%; left: 35%')
+     | Upload an CSV file to register the students.
+     br
+     | Click 
+     a(href='/template') here
+     |  for an example template.
+    form(action='/registration_completion' method='POST' enctype='multipart/form-data')
+      input(type='file' name='file' accept='*.csv', style='font-size: 40px; text-align: center; position: absolute; top: 45%; left: 40%')
+      br
+      br
+      input(type='submit' value='Register', style='background-color: #000080; color: white; font-size: 35px; text-align: center; position: absolute; top: 55%; left: 45%')

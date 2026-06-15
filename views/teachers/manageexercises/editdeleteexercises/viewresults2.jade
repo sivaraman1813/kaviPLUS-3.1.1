@@ -1,0 +1,81 @@
+extends layout
+
+block content
+ doctype html
+ html(lang='en')
+  head
+    title View results, Teacher can view the results of the students who have completed the exercises.
+    meta(name='description' content='Teacher can view the results of the exercises attempted by their students. This will help in performance monitoring of students')
+    meta(name='keywords' content='Enability Foundation, Teachers, disabilities, kavi, digital lessons, online lessons, picture-based-lessons, school lessons ')
+    meta(name='author' content='Enability Foundation for Rehabilitation')
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(src='includes/jquery-1.6.2.js', type='text/javascript')
+    script(src='//ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js')
+    script(src='//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+    script(type='text/javascript').
+     $( document ).ready(function() {
+      var namer = sessionStorage.getItem("lessonexename");
+     //alert(namer);
+     $("#lesson_name").val(namer);
+     $("#submit").click(function(){
+       var attemptno=$("#categoriesattempt").val();
+       sessionStorage.attemptno = attemptno;
+       //alert($("#categories").val());
+       jQuery("textarea[name='attemptcnt']").val(attemptno);
+      });
+     });
+  form(method='post')
+   button.collapsible(type='button', style='margin-left: 75px;') Guidelines
+   .content
+     p(style='color:#000000;')
+       | Now select the Attempt No of the student from the combo box
+   script.
+     var coll = document.getElementsByClassName("collapsible");
+     var i;
+     for (i = 0; i < coll.length; i++) {
+     coll[i].addEventListener("click", function() {
+     this.classList.toggle("active");
+     var content = this.nextElementSibling;
+     if (content.style.display === "block") {
+     content.style.display = "none";
+     } else {
+     content.style.display = "block";
+     }
+     });
+     }
+   .form-group
+   body
+    br
+    h2(align='center') Select Attempt Number
+     br
+     br
+     br
+     select#categoriesattempt
+       option(value="") Select Attempt
+       if data.length
+         each item in data
+          option(value="#{item}") #{item}       
+     br
+     br
+     br
+     textarea(type="hidden", name='attemptcnt', style='display:none;')
+     tbody
+      tr
+       td
+        button(type="submit", value="Get Results", id="submit", formaction='getresults') Get Results
+       td
+        &nbsp;
+       td
+        button(type='submit', name='results_back', formaction='results_back') Back

@@ -1,0 +1,45 @@
+doctype html
+html(lang='en')
+  head
+    title Student Login. How to login as a student
+    meta(name='description' content='The students can login using the teachers email id and the user-id and password assigned to them. They can view lessons and take exercises for those lessons')
+    meta(name='keywords' content='Enability Foundation, Teachers, disabilities, kavi, digital lessons, online lessons, picture-based-lessons, school lessons, students')
+    meta(name='author' content='Enability Foundation for Rehabilitation')
+    // Global site tag (gtag.js) - Google Analytics
+  style.
+   .loginstudenttext{
+    cursor: pointer; 
+    border: 7px solid white; 
+    border-radius: 12px; 
+    background-color: #000080; 
+    color: white; 
+    font-size: 55px; 
+    text-align: center; 
+    position: absolute; 
+    top: 50%; 
+    left: 42%
+   }
+   .loginstudenttext:hover {
+    background-color: #ffffff;
+    color: #000080;
+    border: 7px solid #000080; 
+   }
+  body(bgcolor="#a5e6e2", text="#000000")
+   form(method='post')
+    table(align='center', cellspacing='20')
+     tbody
+      tr
+       td
+        h2(style='color: #000080; font-size: 55px; text-align: center; position: absolute; left: 40%;') Welcome Students
+        p(style='color: #000080; font-size: 25px; text-align: center; position: absolute; top: 13%; left: 42%') Click START TEST to take the Quiz.
+        img(src='img/pp__1_-removebg-preview.png', style='position: absolute; top: 10%; left: 10%;')
+        img(src='img/pp__1_-removebg-preview.png', style='position: absolute; top: 10%; left: 70%;')
+      tr
+       td
+        img(src='img/Quizabled_Logos-removebg-preview.png', style='position: absolute; top: 20%; left: 45%;', width='250', height='250')
+      tr
+       td
+        button.loginstudenttext(name='loginstudenttext', id='loginstudenttext', type='submit', formaction='quizzabledgroupC/starttestgroupC') START TEST
+      tr
+       td
+        img(src='img/book-removebg-preview.png', style='position: absolute; top: 60%; left: 42%', width='350', height='350')  

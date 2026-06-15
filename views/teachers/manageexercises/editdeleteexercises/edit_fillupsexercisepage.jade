@@ -1,0 +1,122 @@
+extends layout
+
+block content
+ doctype html
+ html
+  head
+    if errors
+     each error, i in errors
+      div.alert.alert-danger #{error.msg}
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js')
+    script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(src='includes/jquery-1.6.2.js', type='text/javascript')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+    script(type='text/javascript').
+      $( document ).ready(function() {
+      //alert("hi");
+      $( "#fillupsansweroption" ).change(function() {
+      var answer = $('#fillupsansweroption option:selected').val();
+      jQuery("textarea[name='fillupsansweropt']").val(answer);
+      });
+      });   
+      
+      function reset1(){
+      //alert("hi");
+      sessionStorage.removeItem("foldername");
+      sessionStorage.removeItem("currImageNumber");
+      }    
+      meta(name='viewport', content='width=device-width, initial-scale=1')
+  body
+   form(method='post')
+    .form-group
+    if data.length
+     each item in data
+      body
+       table(align='center')
+        tbody
+         tr
+          td(align='right', width='25%')
+           h2 Lesson Name:
+          td(align='left', width='25%')
+           input(id='pagename', type='text', value="#{item['lessonname_fk']}", name='pagename', readonly='ro')
+         tr
+          td
+           &nbsp;
+         tr
+          td(align='right', width='25%')
+           h2 Exercise Name:
+          td(align='left', width='25%')
+           input(id='exercisename', type='text', value="#{item['exercisename_fk']}", name='exercisename', readonly='ro')
+       table(align='center')
+        tbody
+         tr
+          td(align='center')
+           h2 sample question: Apple is _________ in color
+         tr
+          td
+           &nbsp;
+       table(align='center')
+        tbody
+         tr
+          td
+           label Question:
+          td(align='center')
+           textarea(name='questext', cols='60', rows='2', PlaceHolder='Question', spellcheck='true') #{item['questiontext']}
+          tr
+           td
+            &nbsp;      
+          tr
+           td
+            label Options:
+           td
+            label 1) &nbsp;
+            textarea(name='opt1text', cols='20', rows='2', required='', PlaceHolder='OPTION 1(In one word)', spellcheck='true', style='text-transform:capitalize;') #{item['option1text']}
+          tr
+           td
+            &nbsp;
+           td(colspan='2')
+            label 2) &nbsp;
+            textarea(name='opt2text', cols='20', rows='2', required='', PlaceHolder='OPTION 2(In one word)', spellcheck='true', style='text-transform:capitalize;') #{item['option2text']}
+          tr
+           td
+            &nbsp;
+           td(colspan='2')
+            label 3) &nbsp;
+            textarea(name='opt3text', cols='20', rows='2', required='', PlaceHolder='OPTION 3(In one word)', spellcheck='true', style='text-transform:capitalize;') #{item['option3text']}
+          tr
+           td
+            &nbsp;
+           td(colspan='2')
+            label 4) &nbsp;
+            textarea(name='opt4text', cols='20', rows='2', required='', PlaceHolder='OPTION 4(In one word)', spellcheck='true', style='text-transform:capitalize;') #{item['option4text']}
+          tr
+           td
+            h2(align='right') Choose Answer:
+           td
+            select#fillupsansweroption(style='text-align:center;')
+             option(value="") #{item['answeroption']}
+             option(value='1') 1
+             option(value='2') 2
+             option(value='3') 3
+             option(value='4') 4
+           td
+            textarea(type='text', id='fillupsansweropt', name='fillupsansweropt', style='display:none;', readonly='ro') #{item['answeroption']}
+       table(cellspacing='10', align='center')
+        tbody
+         tr
+          td
+           button(id='bck_editfillups', type='submit', formnovalidate='', formaction='bck_editfillups') Back
+          td
+           button(type='submit', formaction='done_editfillups', onclick='reset1()') DONE

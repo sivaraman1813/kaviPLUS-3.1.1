@@ -1,0 +1,309 @@
+doctype html
+html(lang='en')
+  head
+  style.
+    .holder {
+    //width: 560;
+    //height: 315px;
+    position: relative;
+    }
+    .frame {
+    width: 100%;
+    height: 100%;
+    }
+    .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 560%;
+    height: 315px;
+    cursor: pointer;
+    }
+  title Student Login. How to login as a student
+  meta(name='description' content='The students can login using the teachers email id and the user-id and password assigned to them. They can view lessons and take exercises for those lessons')
+  meta(name='keywords' content='Enability Foundation, Teachers, disabilities, kavi, digital lessons, online lessons, picture-based-lessons, school lessons, students')
+  meta(name='author' content='Enability Foundation for Rehabilitation')
+  script.
+    history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+  // Global site tag (gtag.js) - Google Analytics
+  script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+  script.
+   window.dataLayer = window.dataLayer || [];
+   function gtag(){dataLayer.push(arguments);}
+   gtag('js', new Date());
+   gtag('config', 'UA-80312252-3');
+  //link(rel='stylesheet' href='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css' integrity='sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm' //crossorigin='anonymous')
+  script(src='https://code.jquery.com/jquery-3.2.1.slim.min.js' integrity='sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN' crossorigin='anonymous')
+  script(src='https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js' integrity='sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q' crossorigin='anonymous')
+  script(src='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js' integrity='sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl' crossorigin='anonymous')
+  link(href='/stylesheets/bootstrapstudent.css', rel='stylesheet')
+  link(href='/stylesheets/stylestudent.css', rel='stylesheet')
+  script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+  script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+  script(src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.js')
+  script(type='text/javascript', src='jquery-2.1.0.js')
+  script(src='includes/jquery-1.6.2.js', type='text/javascript')
+  script(src='https://code.jquery.com/jquery-1.10.2.js')
+  script(src='https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.3/jquery-ui.min.js')
+  script(src='https://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js')
+  script(src="javascript-logical-and-operator-example1.js")
+  script(src='https://code.responsivevoice.org/responsivevoice.js')
+  script(src='http://code.jquery.com/jquery-git2.js')
+  script(src='https://code.jquery.com/jquery-2.1.4.min.js')
+  script(src='https://code.responsivevoice.org/responsivevoice.js?key=abCLAYcZ')
+  script(type='text/javascript').          
+    $(document).ready(function() {
+    autoPlayYouTubeModal();
+    var browserflag=0;
+    var flag = 0;
+    var nxtflag = '#{nxtflag}';
+    var studentSC = '#{studentSC}';
+    var studentBG = '#{studentBG}';
+    var studentTC = '#{studentTC}';
+    var studentTS = '#{studentTS}';
+    var prevflag = '#{prevflag}';
+    //alert(nxtflag);
+    var voiceover = sessionStorage.getItem("voiceover");
+    //alert(voiceover);
+    //responsiveVoice.speak($('#pagetitle').text(),'Tamil Male', {'onend': function() { msgonend(); }});
+    document.getElementById("layout1").style.fontSize = studentTS;
+    document.getElementById("layout1").style.color = studentTC;
+    document.getElementById("exitv1").style.fontSize = studentTS;
+    var pagetitle = $.trim($("#pagetitle").text());
+    var toptext = $.trim($("#toptext1").text());
+    var middletext = $.trim($("#middletext").text());
+    var bottomtext = $.trim($("#bottomtext1").text());
+    if( navigator.userAgent.indexOf("Chromium") != -1 )
+    {
+    //alert("Chrome");
+    browserflag=1;
+    }else if( navigator.userAgent.indexOf("Firefox") != -1 )
+    {
+    //alert("Chrome");
+    browserflag=1;
+    }else{
+    browserflag=0;
+    }
+    //alert(nxtflag);
+    if(toptext == ""){
+    //alert("hi");
+    $('#toptext1').hide();
+    }else{
+    //alert(toptext);
+    }
+    if(bottomtext == ""){
+    //alert("hi");
+    $('#bottomtext1').hide();
+    }else{
+    //alert(toptext);
+    }
+    if (nxtflag == 0){// Prabha to check
+    //alert("hi");
+    $('#nextv1').hide();
+    }else{
+    document.getElementById("nextv1").style.fontSize = studentTS;
+    //alert(toptext);
+    }
+    if (prevflag == 1){// Prabha to check
+    //alert("hi");
+    $('#prevv1').hide();
+    }else{
+    document.getElementById("prevv1").style.fontSize = studentTS;
+    //alert(toptext);
+    }
+    var msg;
+    var u1 = new SpeechSynthesisUtterance();
+    u1.lang = 'ta-IN';
+    u1.pitch = 1;
+    u1.rate = 1;
+    //u1.voice = voices[10];
+    //u1.voiceURI = 'native';
+    u1.volume = 1;     
+    var studentOM = '#{studentOM}';
+    //alert(studentOM);
+    var myVar;
+    var count = 1;
+    function startTimer(){
+     function transition() {
+      //alert(count);
+      if(count == 1) {
+        $("#nextv1").css("background-color","");
+        $("#pagetitle").css("background-color",studentSC);
+        msg =  $('#pagetitle').text();
+        flag = 0;
+        if(responsiveVoice.isPlaying()) {
+          //console.log("I hope you are listening");
+        }else{
+        responsiveVoice.speak($('#pagetitle').text(), voiceover, {onend: function() { 
+        msgonend();}});
+        }
+        function msgonend() {
+        if(bottomtext1 == ""){
+         $("#pagetitle").css("background-color","");
+         if(prevflag == 1){
+         count = 4;
+         }else{
+         count = 3;
+         }         
+        }else{
+        count = 2;
+        }
+        } 
+      } else if(count == 2) {
+        $("#pagetitle").css("background-color","");
+        $('#bottomtext1').css("background-color",studentSC);
+        msg =  $('#bottomtext1').text();
+        if(responsiveVoice.isPlaying()) {
+          //console.log("I hope you are listening");
+        }else{
+        responsiveVoice.speak($('#bottomtext1').text(),voiceover, {onend: function() {//alert("ended"); 
+        msgonend();}});
+        }
+        function msgonend() {
+         if(prevflag == 1){
+         count = 4;
+         $('#bottomtext1').css("background-color","");
+         }else{
+         count = 3;
+         } 
+        } 
+
+      } else if(count == 3) {
+        $('#bottomtext1').css("background-color","");
+        $("#prevv1").css("background-color",studentSC);
+        u1.text = 'Previous';
+        flag = 1;
+        if(responsiveVoice.isPlaying()) {
+          //console.log("I hope you are listening");
+        }else{
+        responsiveVoice.speak('Previous',voiceover, {onend: function() {//alert("ended"); 
+        count = 4;}});
+        }
+      } else if(count == 4) {
+        $("#prevv1").css("background-color","");
+        $("#exitv1").css("background-color",studentSC);
+        u1.text = 'EXIT';
+        flag = 2;
+        if(responsiveVoice.isPlaying()) {
+          //console.log("I hope you are listening");
+        }else{
+        responsiveVoice.speak('EXIT',voiceover, {onend: function() {//alert("ended"); 
+        msgonend();}});
+        }
+        function msgonend() {
+         if (nxtflag == 0){
+         $("#exitv1").css("background-color","");
+         count = 1;
+         }else{
+         count = 5;
+         }
+        }           
+      } else if(count == 5) {
+        $("#exitv1").css("background-color","");
+        $("#nextv1").css("background-color",studentSC);
+        u1.text = 'Next';
+        flag = 3;
+        if(responsiveVoice.isPlaying()) {
+          //console.log("I hope you are listening");
+        }else{
+        responsiveVoice.speak('Next',voiceover, {onend: function() {//alert("ended"); 
+        count = 1;}});
+        }          
+      }
+
+    }
+    setInterval(transition, 4000);
+    }
+    if(studentOM == 1){
+     if(voiceover == "Kannada Male" || voiceover == "Kannada Female"){
+      //alert("dont start timer");
+      }else{
+        startTimer();
+     }
+    }
+    
+    $(document).click(function() {
+    //alert(flag);//prabha to check
+    if(flag == 1){
+    document.getElementById('prevv1').click();
+    }else if(flag == 2){
+    document.getElementById('exitv1').click();
+    }else if(flag == 3){
+    document.getElementById('nextv1').click();
+    }
+    
+    //alert("button clicked");
+    });
+    function autoPlayYouTubeModal() {
+      var trigger = $('.trigger');
+      trigger.click(function(e) {
+      e.preventDefault();
+      var theModal = $(this).data("target");
+      var videoSRC = $(this).attr("src");
+      var videoSRCauto = videoSRC + "?autoplay=1";
+      $(theModal + ' iframe').attr('src', videoSRCauto);
+      $(theModal).on('hidden.bs.modal', function(e) {
+      $(theModal + ' iframe').attr('src', '');
+      });
+      });
+    }; 
+    });
+    
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+body(id='layout1', bgcolor=studentBG)
+ form(action='/students/studentlayout1', id='tempname', name='tempname', method='post', enctype='multipart/form-data')
+  body
+    table(align='center', cellspacing='10')
+     tbody
+      tr
+       td
+        &nbsp;
+      tr
+       td(align='center')
+        h2 Lesson Name: #{data['lessonname_fk']}
+      tr
+       td
+        &nbsp;
+      tr
+       td(align='center')
+        label(id='pagetitle', name='pagetitle') #{data['pagetitle']}
+      tr
+       td
+        &nbsp;
+      tr
+       td(align='center')
+        .holder
+          iframe(width='720', height='420',  src="#{data['imagepath']}")
+          .overlay.trigger(src="#{data['imagepath']}" data-target='#videoModal' data-toggle='modal')
+        #videoModal.modal.fade(tabindex='-1' role='dialog' aria-labelledby='videoModal' aria-hidden='true')
+          .modal-dialog.modal-lg(role='document')
+            .modal-content
+              button.close.btn-round.btn-primary(type='button' data-dismiss='modal' aria-label='Close')
+                span(aria-hidden='true') ×
+              .embed-responsive.embed-responsive-16by9
+                iframe.embed-responsive-item(src='' allowfullscreen='')
+      tr
+       td
+        &nbsp;
+      tr
+       td(align='center')
+        label(name='bottomtext1', id='bottomtext1') #{data['bottomtext']}
+    table(cellspacing='20', align='center')
+     tbody
+      tr
+       td
+        input(name='studentOM', id='studentOM', value="#{studentOM}", style='display:none;') 
+      tr
+       td
+        &nbsp;
+      tr
+       td
+        button(type='submit', id='prevv1', formaction='prevlayoutV1') PREVIOUS
+       td
+        &nbsp;
+       td
+        button(type='submit', id='exitv1', formaction='exitlayoutV1') EXIT
+       td
+        &nbsp;
+       td
+          button(type='submit', id='nextv1', formaction='nextlayoutV1') NEXT

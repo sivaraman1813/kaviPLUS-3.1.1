@@ -1,0 +1,211 @@
+extends layout
+
+block content
+ doctype html
+ html
+  head
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    link(rel='stylesheet', href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js')
+    script(src='https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js')
+    script(src='https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js')
+    style.
+      .cardTable {
+      /* Add shadows to create the "card" effect */
+      box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+      transition: 0.3s;
+      width: 100%;
+      }
+      /* On mouse-over, add a deeper shadow */
+      .card:hover {
+      box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+      }
+      .card {
+      /* Add shadows to create the "card" effect */
+      box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+      transition: 0.3s;
+      width: 70%;
+      }
+      /* On mouse-over, add a deeper shadow */
+      .card:hover {
+      box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+      }
+      /* Add some padding inside the card container */
+      .container {
+      padding: 2px 16px;
+      }
+      a:hover {
+      background-color: transparent;
+      }
+      ul.link {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #333333;
+      }
+      li.link {
+      float: left;
+      }
+      li.link a {
+      display: block;
+      color: white;
+      text-align: center;
+      padding-top: 16px;
+      padding-right: 20px;
+      padding-left: 20px;
+      padding-bottom: 16px;
+      text-decoration: none;
+      }
+      li.link div {
+      display: block;
+      color: white;
+      text-align: center;
+      padding-top: 16px;
+      padding-right: 20px;
+      padding-left: 20px;
+      padding-bottom: 16px;
+      text-decoration: none;
+      }
+      li.link a:hover {
+      background-color: #111111;
+      }
+      button {
+      border: none;
+      outline: 0;
+      display: inline-block;
+      padding: 8px;
+      color: white;
+      background-color: whitesmoke;
+      text-align: center;
+      cursor: pointer;
+      width: 100%;
+      font-size: 18px;
+      }
+      button:hover,
+      a:hover {
+      opacity: 0.7;
+      }
+  body(style='background-color: #a5e6e2;')
+    ul.link
+      li.link
+        img(src='../img/enability_logo.png', alt='logo', width='60')
+      li.link
+        a(href='/') Home
+      li.link
+        a(href='/teachers/aboutkavi') About KAVI+
+      li.link
+        a(href='https://www.youtube.com/watch?v=8bCu9aztn3g&feature=youtu.be', target='_blank') Video
+      li.link
+        a(href='../Usermanual_kaviPlus.pdf', target='_blank') User Manual
+      li.link
+        a(href='http://enability.in/#/', target='_blank') About Us
+      li.link
+        a(href='https://docs.google.com/forms/d/e/1FAIpQLSe3benEBfDyFT1f0yiGo1v9jo0t0yAS7zMLxRGFuyjtnrMDEA/viewform', target='_blank') Feedback
+      li.link
+        a(href='/teachers/contactus') Contact Us
+    form(method='POST')
+      br
+      h2(align='center', style='color: #1022ab; align: center;')
+        | About Enability
+      p(align='justify', style='font-size: 20px; color: black;')
+        | “Enability Foundation for Rehabilitation” is a not for profit (Section
+        | 8) company that focuses on delivering assistive technology solutions to
+        | the marginalized and disadvantaged sections of society.
+      p(align='justify', style='font-size: 20px; color: black;')
+        | The assistive technology solutions created by Enability foundation aims
+        | to provide substantial support to access education, communication,
+        | employment, daily living, recreation and rehabilitation. Assistive
+        | technologies will use software, embedded systems, computers,
+        | electronics, mechanical systems, mechatronics or a combination of tools
+        | to develop the technology customized for people with one or more
+        | impairments, or being differently abled.
+      a(style='color: #892614; font-size: 20px;', href='http://enability.in/#/', target='_blank')
+        b Click here to know more
+      p
+      p
+      p(style='color: #892614; font-size: 20px;') Our Supporters/Partners
+      p
+      p
+      p(align='center', style='color: #1022ab; font-size: 20px;')
+        b Academic Institutions
+      table
+        tbody
+          tr
+            td
+              .card
+                img(src='/img/imgCreate.png', alt='Create', style='width: 100%;')
+                .container(align='center')
+                  h4(align='center')
+                    b CREATE 
+                  |                 create.iitm.ac.in 
+                  br
+                  | Check about CREATE and its activities
+                  |                 here
+                  p
+                    button
+                      a(href='http://create.iitm.ac.in', target='_blank') View Here 
+            td
+              .card
+                img(src='/img/imgr2d2.png', alt='R2D2', style='width: 100%;')
+                .container(align='center')
+                  h4(align='center')
+                    b R2D2
+                  |                 @ IIT Madras
+                  br
+                  | Check out the activities of R2D2 - IITM here
+                  p
+                    button
+                      a(href='https://home.iitm.ac.in/r2d2', target='_blank') View Here 
+            td
+              .card
+                img(src='/img/imgassistech.png', alt='assistech', style='width: 100%;')
+                .container(align='center')
+                  h4(align='center')
+                    b CREATE 
+                  |                 Assistech @ IIT Delhi
+                  br
+                  | Check about Assistech and its activities here
+                  p
+                    button
+                      a(href='http://assistech.iitd.ernet.in/', target='_blank') View Here 
+            td
+              .card
+                img(src='/img/imgcel_iitk.png', alt='cel iitk', style='width: 100%;')
+                .container(align='center')
+                  h4(align='center')
+                    b Anupam Basu 
+                  |                 Research - IIT Kharagpur
+                  br
+                  | Check about Anupam Basu's research works here
+                  p
+                    button
+                      a(href='https://cse.iitkgp.ac.in/~debmalya/AB_website/research.html', target='_blank')
+                        | View Here
+      p
+      p
+      table(width='100%')
+        tbody
+          tr
+            td(colspan='2', align='center')
+              p(align='center', style='color: #1022ab; font-size: 20px;')
+                b Organisations
+            td(colspan='2', align='center')
+              p(align='center', style='color: #1022ab; font-size: 20px;')
+                b Schools
+            td(colspan='2', align='center')
+              p(align='center', style='color: #1022ab; font-size: 20px;')
+                b Partners
+          tr
+            td
+              img(src='/img/mindtree.png', width='150px')
+            td
+              img(src='/img/nasscom-foundation.png', width='150px')
+            td
+              img(src='/img/vidhyasagar.png', width='150px')
+            td
+              img(src='/img/spastn.png', width='150px')
+            td
+              img(src='/img/chetana.png', width='150px')
+            td
+              img(src='/img/latentview.png', width='150px')

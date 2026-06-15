@@ -1,0 +1,16 @@
+extends layout
+ 
+block content
+ doctype html
+ html
+  head
+   link(href='/stylesheets/style.css', rel='stylesheet')
+   script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+   form(method='post')
+    br
+    h2(align='center') Student have not taken the exercise.
+     br
+     br
+     button.delete-row(type='submit', formaction='noresultstodisplay') Back
+ 

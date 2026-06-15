@@ -1,0 +1,118 @@
+doctype html
+html
+ head
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js')
+    script(type='text/javascript').
+     $(document).ready(function() {
+     var nextflag = '#{lastpageflag}';
+     var prevflag = '#{resprevflag}';
+     if (nextflag == 1){
+      $('#resnextexe').hide();
+      }
+      if (prevflag == 1){
+      $('#resprevexe').hide();
+      }
+
+      //alert(exercisename);
+      });
+     meta(name='viewport', content='width=device-width, initial-scale=1')
+ body
+  form(method='post', enctype='multipart/form-data')
+   .form-group
+     body
+      table(align='center')
+       tbody
+        tr
+         td(align='center')
+          h2 Lesson Name: #{data['lessonname_fk']}
+        tr
+         td(align='center')
+          h2 Exercise Name: #{data['exercisename_fk']}
+      table(align='center', cellspacing='40px', style='border-spacing: 40px;')
+       tbody
+        tr
+         td(colspan='2')
+          td
+           label A) &nbsp;
+          td(align='center')
+           img(src="#{stuimgsplit}", id="ques1image", type='file',name='ques1image', width='200',height='200', border='2')
+         td
+          textarea(type='text', id='imgpath', name='imgpath', style='display:none;', readonly='ro')
+         td
+          img(src="#{data['option1image']}", id="opt1image", type='file',name='opt1image', width='200',height='200', border='2')
+         td
+          select#answeroption1(style='text-align:center;')
+           option(value='') #{stuanssplit}
+        tr
+         td
+          &nbsp; 
+        tr
+         td(colspan='2')
+          td
+           label B) &nbsp;
+          td(align='center')
+           img(src="#{stuimgsplit2}", id="ques2image", type='file',name='ques2image', width='200',height='200', border='2')
+         td
+          textarea(type='text', id='imgpath1', name='imgpath1', style='display:none;', readonly='ro')
+         td
+          img(src="#{data['option2image']}", id="opt2image", type='file',name='opt2image', width='200',height='200', border='2')
+         td
+          select#answeroption2(style='text-align:center;')
+           option(value='') #{stuanssplit2}
+        tr
+         td
+          &nbsp;  
+        tr
+         td(colspan='2')
+          td
+           label C) &nbsp;
+          td(align='center')
+           img(src="#{stuimgsplit3}", id="ques3image", type='file',name='ques3image', width='200',height='200', border='2')
+         td
+          textarea(type='text', id='imgpath2', name='imgpath2', style='display:none;', readonly='ro')
+         td
+          img(src="#{data['option3image']}", id="opt3image", type='file',name='opt3image', width='200',height='200', border='2')
+         td
+          select#answeroption3(style='text-align:center;')
+           option(value='') #{stuanssplit3}
+        tr
+         td
+          &nbsp;  
+        tr
+         td(colspan='2')
+          td
+           label D) &nbsp;
+          td(align='center')
+           img(src="#{stuimgsplit4}", id="ques4image", type='file',name='ques4image', width='200',height='200', border='2')
+         td
+          textarea(type='text', id='imgpath3', name='imgpath3', style='display:none;', readonly='ro')
+         td
+          img(src="#{data['option4image']}", id="opt4image", type='file',name='opt4image', width='200',height='200', border='2')
+         td
+          select#answeroption4(style='text-align:center;')
+           option(value='') #{stuanssplit4}
+
+     tr
+      td
+       textarea(name='flag', id='flag', style='display:none;') #{lastpageflag}
+    table(align='center', colspan='3')
+     tbody
+      tr
+       td
+        button.btn.btn-primary.btn-lg(type='submit', id='resprevexe', formaction='resprevexepg') PREVIOUS
+       td
+        button.btn.btn-primary.btn-lg(type='submit', id='exitexe', formaction='resexitexerpg') EXIT
+       td
+        button.btn.btn-primary.btn-lg(type='submit', id='resnextexe', formaction='resnextexepg') NEXT

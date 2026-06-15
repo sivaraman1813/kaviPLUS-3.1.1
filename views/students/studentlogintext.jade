@@ -1,0 +1,72 @@
+doctype html
+html(lang='en')
+  head
+    title Student Login. How to login as a student
+    meta(name='description' content='The students can login using the teachers email id and the user-id and password assigned to them. They can view lessons and take exercises for those lessons')
+    meta(name='keywords' content='Enability Foundation, Teachers, disabilities, kavi, digital lessons, online lessons, picture-based-lessons, school lessons, students')
+    meta(name='author' content='Enability Foundation for Rehabilitation')
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    link(href='/stylesheets/stylestudent.css', rel='stylesheet')
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(type='text/javascript').
+    script(src='includes/jquery-1.6.2.js', type='text/javascript')
+    script(src='https://code.jquery.com/jquery-1.10.2.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.3/jquery-ui.min.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js')
+    script(src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js")      
+    script(type='text/javascript').
+       $(document).ready(function(){
+       $(".loginstudenttext").click(function(){
+       var temp = $('#email').val();
+       var studentusername =  $('#studentusername').val();
+       var tt = studentusername.concat("_", temp);
+       //alert(temp);
+       //alert(tt);
+       jQuery("input[name='username']").val(tt);
+       });
+       });
+  body(bgcolor="#a5e6e2", text="#000000")
+   form(action='/students/studentlogintext', method='post')
+    table(align='center', cellspacing='20')
+      tbody
+        tr
+          td(colspan='3', align='center')
+            h2  
+        tr
+          td(colspan='3', align='center')
+            h2  
+        tr
+          td(colspan='3', align='center')
+            h2 STUDENT LOGIN WITH TEXT
+        tr
+          td(align='right')
+            label Teacher Email
+          td   
+          td(align='left')
+            input(type='Email', id='email', name='email', size='20', style='border: 1px solid #000000;')
+        tr
+          td(align='right')
+            label Username
+          td
+            input(type='text', id='username', name='username', size='20', style='display:none;')   
+          td(align='left')
+            input(type='text', id='studentusername', name='studentusername', size='20', style='border: 1px solid #000000;')
+        tr
+          td(align='right')
+            label Password
+          td    
+          td(align='left')
+            input(type='password', id='password', name='password', size='20', style='border: 1px solid #000000;')
+        tr
+          td(colspan='2', align='right')
+            button(name='loginstudenttext', id='loginstudenttext', type='submit', formaction='studentcancellogin') CANCEL
+          td(align='left')
+            button.loginstudenttext(name='loginstudenttext', id='loginstudenttext', type='submit', formaction='studenttextlogin') LOGIN

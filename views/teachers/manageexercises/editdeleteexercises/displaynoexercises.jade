@@ -1,0 +1,18 @@
+extends layoutedit
+
+block content
+ doctype html
+ html
+  head
+   link(href='/stylesheets/style.css', rel='stylesheet')
+   script.
+     history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+   form(method='post')
+    h2(align='center') You have not yet created any Exercises. 
+    h2(align='center') Click on Add Exercises under the Manage Exercises Menu to create an Exercise for a Lesson. 
+    h2(align='center', style='margin-left:200px; margin-right:200px') Remember that Exercises are created for lessons only. So, if you haven’t created any lesson, then you need to create one before creating an Exercise!
+     br
+     br
+     br
+     button.delete-row(type='submit', formaction='noexercisetodisplay') Back
+ 

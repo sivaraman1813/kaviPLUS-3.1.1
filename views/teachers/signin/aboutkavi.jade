@@ -1,0 +1,121 @@
+extends layout
+
+block content
+ doctype html
+ html
+  head
+   meta(name='viewport', content='width=device-width, initial-scale=1')
+   link(rel='stylesheet', href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css')
+   script(src='https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js')
+   script(src='https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js')
+   script(src='https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js')
+   style.
+    a:hover {
+     background-color: transparent;
+    }
+    .cardheader {
+      background-color: #ffffff;
+      text-align: center;
+      box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+      transition: 0.3s;
+      width: 25%;
+      margin-left: 37%;
+      }
+    ul.link {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #333333;
+      }
+      li.link {
+      float: left;
+      }
+      li.link a {
+      display: block;
+      color: white;
+      text-align: center;
+      padding-top: 16px;
+      padding-right: 20px;
+      padding-left:20px ;
+      padding-bottom: 16px;
+      text-decoration: none;
+      }
+      li.link div {
+      display: block;
+      color: white;
+      text-align: center;
+      padding-top: 16px;
+      padding-right: 20px;
+      padding-left:20px ;
+      padding-bottom: 16px;
+      text-decoration: none;
+      }
+      li.link a:hover {
+      background-color: #111111;
+      }
+  body
+   ul.link
+     li.link
+       img(src='../img/enability_logo.png', alt='logo', width='60')
+     li.link
+       a(href='/') Home
+     li.link
+       a(href='/teachers/aboutkavi') About KAVI+
+     li.link
+       a(href='https://www.youtube.com/watch?v=8bCu9aztn3g&feature=youtu.be', target='_blank') Video
+     li.link
+       a(href='../Usermanual_kaviPlus.pdf', target='_blank') User Manual
+     li.link
+       a(href='/teachers/aboutus') About Us
+     li.link
+       a(href='https://docs.google.com/forms/d/e/1FAIpQLSe3benEBfDyFT1f0yiGo1v9jo0t0yAS7zMLxRGFuyjtnrMDEA/viewform', target='_blank') Feedback
+     li.link
+       a(href='/teachers/contactus') Contact Us
+  body(style='background-color: #a5e6e2;')
+   form(method='POST')
+    br
+    h2(style='color: #892614;' align='center') About KAVI+
+    h2(align='center', style='color: #1022AB; align: center') What’s in it for the Teachers!!
+    h2(style='color: #892614;') What is the software all about?
+    ul(style='font-size: 20px; color: black;')
+     li  A software for the teachers to create picture based digital lessons, and exercises, for your children
+    h2(style='color: #892614;') Registration and Login
+    ul(style='font-size: 20px; color: black;')
+     li The teachers can register the first time, by clicking on the ‘Register’
+     li Once registered, the teacher can login via the login details. 
+    h2(style='color: #892614;') What after Login?
+    ul(style='font-size: 20px; color: black;')
+     li Once logged in, the teacher will see the menu driven screen to create and manage students, lessons, exercises for lessons, assign lessons to the students.
+    h2(style='color: #892614;') What does a Lesson comprise of?
+    ul(style='font-size: 20px; color: black;')
+     li Lessons are comprised of pages. The content of the page will be laid out on the page using a fixed layout. There are 6 layouts that you can select from to create your page. These layouts are designed with 1 to 6 images you need to put in your page.
+     li Once lessons are created, they need to be assigned to the students for whom it is intended.
+    h2(style='color: #892614;') Need images to make the lessons attractive?
+    ul(style='font-size: 20px; color: black;')
+     li A lesson will look nice if you have attractive colourful images. We have a huge categorised library from where the teacher can select the images for their lessons.
+     li Teachers want to add their own images? No problem, facility to add your own images while creating the lessons is provided to the teachers
+    h2(style='color: #892614;') What are exercises?
+    ul(style='font-size: 20px; color: black;')
+     li A set of questions constitute an exercise. Exercises are associated with the lessons. A Lesson can have more than one exercise.
+     li Teachers can add the exercises to their created lessons.
+     li Currently the exercises consists of multiple choice questions, with one correct answer. More exercise types will be added soon.
+     li The students can take the exercises multiple number of times too. Teachers can also see the results of the students who have completed the exercises.
+    h2(style='color: #892614;') Can teachers share their lessons?
+    ul(style='font-size: 20px; color: black;')
+     li The teachers when they create their lesson, can share the lesson with other peer teachers.
+     li Teachers can make their selected lessons public to share it with all, or can share it specifically with known teachers or keep it private without sharing.
+     li Depending on the share access, teachers can import the lessons shared with them and then it becomes part of their lessons. They can modify the imported lessons as it becomes a copy into their created lessons list.
+    h2(style='color: #892614;') Complete customisation!!
+    ul(style='font-size: 20px; color: black;')
+     li The customisation is done at the student level.
+     li The access of the site for the student is either in the click mode or the scan mode depending on his or her requirement. The default is in scan mode.
+     li When a student is created, the font color, font size, scan color and the background color to access can be customised in the settings option for the student.
+    h2(align='center', style='color: #1022AB; align: center') What about the students!!
+    h2(style='color: #892614;') Who creates the students?
+    ul(style='font-size: 20px; color: black;')
+     li A student cannot sign up on their own. A teacher has to create their set of students.
+     li Students are created by the teachers, so for a student login, the teacher should provide their own teacher user id (email id) and the student name and password which they added when the student was created.
+     li Once the student logs in via the student login section, he / she can see the set of lessons assigned to him/her. They can access these lessons and the exercises associated with the lessons. The access will be either in click or scan mode as was created by the teacher.
+     li The audio for the lessons is provided so that the students can hear the same.
+     li Currently only English is implemented for audio. Soon other local languages are in the pipeline.

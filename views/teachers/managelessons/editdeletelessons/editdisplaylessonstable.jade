@@ -1,0 +1,191 @@
+extends layout
+
+block content
+ doctype html
+ html(lang='en')
+  head
+    title Edit and Delete Lessons, Teachers can edit or delete the pages added to the lessons created by them
+    meta(name='description' content='Selecting a lesson from the list of lessons, the teacher has created, the pages of the selected lesson will be displayed for editing or for deletion')
+    meta(name='keywords' content='Enability Foundation, Teachers, disabilities, kavi, digital lessons, online lessons, picture-based-lessons, lesson-pages, page-layout, school lessons ')
+    meta(name='author' content='Enability Foundation for Rehabilitation')
+    meta(charset='utf-8')
+    style(type='text/css').
+      form{
+      margin: 20px 0;
+      border: none;
+      }
+      form input, button{
+      padding: 5px;
+      }
+      #lessontable{
+      align: center;
+      margin-bottom: 20px;
+      border-collapse: collapse;
+      font-family: verdana;
+      font-size: 20px;
+      color: black;
+      }
+      #lessontable, th, td{
+      border: 1px solid #000000;
+      }
+      #lessontable th, #lessontable td{
+      padding: 10px;
+      text-align: center;
+      font-family: verdana
+      font-size: 15px
+      }
+    if errors
+     each error, i in errors
+      div.alert.alert-danger #{error.msg}
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    script.
+     history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+    script(src='//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+    script(type='text/javascript').
+      $(document).ready(function(){
+      var id;
+      var teachname = '#{teachname}';
+      sessionStorage.teachname = teachname;
+      // Find and remove selected table rows
+      $(".btn-row").click(function(){      
+      var checked = $("#lessontable input[type=checkbox]:checked").length;
+      //alert(checked);
+      if(checked == 0){
+      alert("Please select a page to edit");
+      }else if(checked > 1){
+      alert("Please Edit one by one");
+      }else{
+      $("table tbody").find('input[name="record"]').each(function(){
+      if($(this).is(":checked")){
+       var layoutid=$(this).closest("tr").find('td:eq(3)').text();
+       var pagenumber=$(this).closest("tr").find('td:eq(2)').text();  
+       sessionStorage.categoryname = layoutid;
+       //id = $(this).closest("tr").find('td:eq(3)').text();
+       //alert(layoutid);
+      // alert(pagenumber);
+       jQuery("textarea[name='temp_storage']").val(layoutid);
+       jQuery("textarea[name='temp2_storage']").val(pagenumber);
+       document.getElementById('editlesson').click();
+      //dd.children('select').val();      //$(this).parents("tr").remove();
+      }
+      });
+      }      
+      });
+      $(".btn-delete").click(function(){
+      var checked = $("#lessontable input[type=checkbox]:checked").length;
+      //alert(checked);
+      if(checked == 0){
+      alert("Please select a page to delete");
+      }else{
+      var r = confirm("Do you want to delete the selected pages?");
+      if(r == true){
+      var favorite = [];
+      var favorite2 = [];
+      var x = document.getElementById("lessontable").rows.length;
+      jQuery("textarea[name='rows_count']").val(x);
+        $.each($("input[id='language1']:checked"), function(){    
+        //alert("hi hi"); 
+          var layoutid=$(this).closest("tr").find('td:eq(3)').text();
+          var pagenum=$(this).closest("tr").find('td:eq(2)').text();  
+          //sessionStorage.categoryname = layoutid;     
+            favorite.push(layoutid);
+            favorite2.push(pagenum);
+           // alert(favorite);
+        });
+        //alert("hihi");
+        favorite.join(", ");
+        favorite2.join(", ");
+        //alert(favorite);
+        jQuery("textarea[name='temp_storage']").val(favorite);
+        jQuery("textarea[name='temp2_storage']").val(favorite2);
+        document.getElementById('delete-row').click();
+      }
+      }
+      });
+      });
+  body
+   button.collapsible(type='button', style='margin-left:75px;') Guidelines
+   .content
+    p(style='color:#000000;')
+      | You can edit the details of the pages in the lessons in case you have made any mistakes while creating them. You can also delete the Pages information. 
+    p(style='color:#000000;')
+      | Click the checkbox of the page you want to edit/delete and click on EDIT or DELETE button
+    p(style='color:#000000;')
+      | CANCEL will take you back to the Teacher Home Page
+    p(style='color:#000000;')
+         | Please note that:
+         ul(style='background-color: #ebedaf;')
+         li(style='margin-left:40px;')
+          | You cannot delete all the pages in a lesson, if the lesson is assigned to any student
+         li(style='margin-left:40px;')
+          | You can delete multiple pages by clicking on the checkboxes, but you can only edit one Page at a time.
+   script.
+    var coll = document.getElementsByClassName("collapsible");
+    var i;
+    for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var content = this.nextElementSibling;
+    if (content.style.display === "block") {
+    content.style.display = "none";
+    } else {
+    content.style.display = "block";
+    }
+    });
+    }
+  body
+   form(action='editdisplaylessonstable', method='post')
+    .form-group
+     body
+      br
+      h2(align='center') EDIT/DELETE LESSONS
+       br
+       br
+      table(align='center', id='lessontable', width='50%')
+       colgroup
+        col(width='20%')
+        col(width='50%')
+        col(width='30%')
+        tbody
+         tr
+           th Select
+           th PageName
+           th Page Number
+        if data.length
+         each item in data
+          tr
+            td
+             input#language1(type='checkbox', name='record')
+            td #{item['pagetitle']}
+            td #{item['pagenumber']}
+            td(style='display:none;') #{item['_id']}
+        else
+          h2(align='center') No Records
+      br
+      textarea(type="hidden", name='temp_storage', style='display:none;')
+      br
+      textarea(type="hidden", name='temp2_storage', style='display:none;')
+      br
+      textarea(type="hidden", name='rows_count', style='display:none;')
+      br
+      table(align='center', style='border:none;')
+        tbody
+         tr
+          td(style='border:none;')
+           button.btn-row(type='button') EDIT
+          td(style='border:none;')
+           button(type="submit", id="editlesson", formaction='display-selected-lesson', style='display:none;')
+          td(style='border:none;')
+           button.delete-btn-row(type='submit', formaction='bck_layout1') BACK
+          td(style='border:none;')
+           button.btn-delete(type='button') DELETE
+          td(style='border:none;')
+           button(type='submit', id='delete-row', formaction='delete_lessonpage', style='display:none;') DELETE

@@ -1,0 +1,180 @@
+doctype html
+html(lang='en')
+  head
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    
+    style.
+      body {
+      font-family: Arial, Helvetica, sans-serif;
+      }
+      * {
+      box-sizing: border-box;
+      }
+      ul.error {
+      list-style-type: none;
+      margin: 20px;
+      padding-left: 60px;
+      padding-right: 20px;
+      overflow: hidden;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: #a94442;
+      background-color: #f2dede;
+      border-color: #ebccd1;
+      list-style: none;
+      }
+      ul.success {
+      list-style-type: none;
+      margin: 20px;
+      padding-left: 60px;
+      padding-right: 20px;
+      overflow: hidden;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: #3c763d;
+      background-color: #dff0d8;
+      border-color: #d6e9c6;
+      list-style: none;
+      }
+      ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #333333;
+      }
+      li {
+      float: left;
+      }
+      li a {
+      display: block;
+      color: white;
+      text-align: center;
+      padding-top: 16px;
+      padding-right: 20px;
+      padding-left:20px ;
+      padding-bottom: 16px;
+      text-decoration: none;
+      }
+      li div {
+      display: block;
+      color: white;
+      text-align: center;
+      padding-top: 16px;
+      padding-right: 20px;
+      padding-left:20px ;
+      padding-bottom: 16px;
+      text-decoration: none;
+      }
+      li a:hover {
+      background-color: #111111;
+      color: white;
+      }
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(src='includes/jquery-1.6.2.js', type='text/javascript')
+    script(src='//ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js')
+    script(src='//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+    script(type='text/javascript').
+     $( document ).ready(function() {
+      var assignedflag = '#{assignedflag}';
+      if(assignedflag == 1){
+      alert("You Cannot DELETE the Lesson ASSIGNED to STUDENT, Please Unassign to continue deletion");
+      }
+      $( "#categories" ).change(function() {
+       var category_name=$("#categories").val();
+       sessionStorage.categoryname = category_name;
+       //alert($("#categories").val());
+       jQuery("textarea[name='categorysel']").val(category_name);
+      });
+      $("#editdelete").click(function(){
+      var category_name=$("#categories").val();
+      if(category_name == ""){
+      alert("SELECT LESSON NAME");
+      }else{
+      document.getElementById('editdeletelessons').click();
+      }
+      });
+     });
+  body(style='align-items: center; background-color: #a5e6e2; ')
+   form(method='post')
+    table(style='width: 90%;, border:none;', id='indextable', align='center')
+      tbody
+        tr
+          td(colspan='3')
+            ul
+              li
+                img(src='../../img/enability_logo.png', alt='logo', width='60')
+              li
+                a(href='/teachers/managelessons/editlessonshelp', target='_blank') Help
+              li
+                a(href='https://www.youtube.com/watch?v=8bCu9aztn3g&feature=youtu.be', target='_blank') Video
+              li
+                a(href='../../Usermanual_kaviPlus.pdf', target='_blank') User Manual
+              li
+                a(href='https://docs.google.com/forms/d/e/1FAIpQLSe3benEBfDyFT1f0yiGo1v9jo0t0yAS7zMLxRGFuyjtnrMDEA/viewform', target='_blank') Feedback
+        tr
+          td
+           button.collapsible(type='button') Guidelines
+           .content
+            p(style='color:#000000;')
+              | You can edit or delete the pages added to the lessons. 
+            p(style='color:#000000;')
+              | Select the lesson from the combo box that you want to edit / delete pages to and click on submit
+            p(style='color:#000000;')
+              | Cancel will take you back to Teacher home page
+           script.
+            var coll = document.getElementsByClassName("collapsible");
+            var i;
+            for (i = 0; i < coll.length; i++) {
+            coll[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var content = this.nextElementSibling;
+            if (content.style.display === "block") {
+            content.style.display = "none";
+            } else {
+            content.style.display = "block";
+            }
+            });
+            }
+  form(action='editdeletelessons', method='post')
+   .form-group
+    body
+     h2(align='center') EDIT/DELETE LESSON PAGES
+       br
+       br
+       select#categories
+        option(value="") SELECT
+        if data.length
+         each item in data
+          option(value="#{item['lessonname']}") #{item['lessonname']}
+       br
+       br
+       textarea(type="hidden", name='categorysel', style='display:none;')
+       br
+       br
+       table(align='center')
+        tbody
+         tr
+          td
+           button(type="button", id="editdelete") Submit
+          td
+           button(type="submit", value="Submit", id="editdeletelessons", style='display:none;') Submit 
+          td
+           button(type='submit', name='lesson_back', formaction='lesson_back') Back 
+
+

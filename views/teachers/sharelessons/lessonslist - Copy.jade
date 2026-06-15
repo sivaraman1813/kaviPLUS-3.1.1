@@ -1,0 +1,73 @@
+html
+  head
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(type='text/javascript').
+    script(src='includes/jquery-1.6.2.js', type='text/javascript')
+    script(src='https://code.responsivevoice.org/responsivevoice.js?key=0q5qpf6j')
+    script(type='text/javascript').
+     $(document).ready(function() {
+        $("#selec-lesson").click(function(){
+            var favorite = [];
+            $.each($("input[id='language1']:checked"), function(){            
+                favorite.push($(this).val());
+            });
+            favorite.join(", ")
+            //alert("My favourite language are: " + favorite.join(", "));
+            jQuery("input[name='selectedlesson']").val(favorite);
+            localStorage.setItem("selectedlessons", JSON.stringify(favorite));
+        });
+     });
+     function check_uncheck_checkbox(isChecked) {
+      if(isChecked) {
+        $('input[name="language"]').each(function() { 
+            this.checked = true; 
+        });
+      } else {
+        $('input[name="language"]').each(function() {
+            this.checked = false;
+        });
+      }
+     }
+  body
+  form(method='post')
+   .form-group
+    body
+    br
+    h2(align='center') SELECT/UNSELECT Lessons to share
+     br
+     br
+     table(align='center')
+      tbody
+       tr
+        td
+         #divCheckAll(style='color: white; font-family:Sans-serif; font-size: 20px;')
+           input#checkall(type='checkbox', name='checkall', onclick='check_uncheck_checkbox(this.checked);')
+           | Check All
+         if data.length
+           each item in data
+             #divCheckboxList(style='color: white; font-family:Sans-serif; font-size: 20px;')
+              .divCheckboxItem
+              input#language1(type='checkbox', name='language', style='color: white;', value="#{item['lessonname']}")
+              | #{item['lessonname']}
+       tr
+        td
+         input(type="hidden", id='selectedlesson', name='selectedlesson', readonly='ro')
+      table(align='center')
+       tbody
+        tr
+         td
+          button(type='submit', id='selec-lesson', formaction='select-sharing') Proceed
+         td
+          button(type='submit', formaction='cancel-sharing') Back
+
+

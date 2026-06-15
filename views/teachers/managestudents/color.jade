@@ -1,0 +1,177 @@
+extends layoutsettings
+
+block content
+ doctype html
+ html(lang='en')
+  head
+   title Add Student Details, Teachers can add student details of their own class
+   meta(name='description' content='Teacher can add students of their own class to view the lessons they create. The teachers can customise the font settings, background colors, scan mode of viewing for each of their student')
+   meta(name='keywords' content='Enability Foundation, Teachers, disabilities, kavi, digital lessons, online lessons, picture-based-lessons, student information,school lessons')
+   meta(name='author' content='Enability Foundation for Rehabilitation')
+   meta(name='viewport', content='width=device-width, initial-scale=1')
+   link(href='/stylesheets/style.css', rel='stylesheet')
+   // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+   script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+   script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+   script(type='text/javascript', src='jquery-2.1.0.js')
+   script(type='text/javascript').
+   script.
+    function goBack() {
+    window.history.back();    
+    }
+    function reset1(){
+     sessionStorage.removeItem("bgcolor");
+     sessionStorage.removeItem("scancolor");
+     sessionStorage.removeItem("textcolor");
+     sessionStorage.removeItem("textsize");
+     sessionStorage.removeItem("operationalmode");
+     window.history.back();   
+    }  
+    $(document).on("change" , "#favbgcolor" , function(){
+    var backgroundcolor= $("#favbgcolor").val();
+    //alert(backgroundcolor);
+    sessionStorage.bgcolor = backgroundcolor;
+    });
+    $(document).on("change" , "#favscancolor" , function(){
+    var scancolor = $("#favscancolor").val();
+    sessionStorage.scancolor = scancolor;
+    //alert(scancolor);
+    });
+    $(document).on("change" , "#favtextcolor" , function(){
+    var textcolor = $('#favtextcolor').val();
+    sessionStorage.textcolor = textcolor;
+    //alert(textcolor);
+    });
+    $(document).ready(function() {
+    var bgcolor = sessionStorage.getItem("bgcolor");
+    //alert(bgcolor);
+    var scancolor = sessionStorage.getItem("scancolor");
+    var textcolor = sessionStorage.getItem("textcolor");
+    //alert(textcolor);
+    var operationalmode = sessionStorage.getItem("operationalmode");
+    $( "#fontsizes" ).change(function() {
+    var selectedfont = $('#fontsizes option:selected').val();
+    sessionStorage.textsize = selectedfont;
+    //alert(selectedfont);
+    $('#fontsize').val(selectedfont);
+    });
+    if(bgcolor != null){
+    $("#favbgcolor").val(bgcolor);
+    }
+    if(scancolor != null){
+    $("#favscancolor").val(scancolor); 
+    }
+    if(textcolor !=null){
+    $("#favtextcolor").val(textcolor); 
+    }
+    if(textsize !=null){
+    $("#fontsize").val(textsize); 
+    }
+    //alert(operationalmode);
+    if(operationalmode==0){
+    $("#click").prop("checked", true); 
+    }else{
+    $("#scan").prop("checked", true); 
+    }
+    $("input:radio").on('click', function() {
+    // in the handler, 'this' refers to the box clicked on
+    var $box = $(this);
+    var favorite;
+    if ($box.is(":checked")) {
+    favorite = ($(this).val());
+    jQuery("textarea[name='selectedmode']").val(favorite);
+    //alert("My favourite sports are: " + favorite);
+    var operationalmode = ($(this).val());
+    sessionStorage.operationalmode = operationalmode;
+    //alert(operationalmode);
+    // the name of the box is retrieved using the .attr() method
+    // as it is assumed and expected to be immutable
+    var group = "input:checkbox[name='" + $box.attr("name") + "']";
+    // the checked state of the group/box on the other hand will change
+    // and the current value is retrieved using .prop() method
+    $(group).prop("checked", false);
+    $box.prop("checked", true);
+    } else {
+    $box.prop("checked", false);
+    }
+    });
+    
+    //alert(exercisename);
+    });
+  body
+   button.collapsible(type='button') Guidelines
+   .content
+     p(style='color:#000000;')
+      | For each of the student, you can customise the following: background color, scan color, text size and color and the mode of operation (click or scan mode) 
+   script.
+     var coll = document.getElementsByClassName("collapsible");
+     var i;
+     for (i = 0; i < coll.length; i++) {
+     coll[i].addEventListener("click", function() {
+     this.classList.toggle("active");
+     var content = this.nextElementSibling;
+     if (content.style.display === "block") {
+     content.style.display = "none";
+     } else {
+     content.style.display = "block";
+     }
+     });
+     }
+  body
+    table(align='center')
+     tbody
+      tr
+       td(colspan='2', align='center')
+        h2 Settings
+      tr
+       td
+        label(style='text-align:center;') Select BackGround Color: 
+       td
+        input(type='color', id='favbgcolor', name='favbgcolor', value='#20B2AA')
+      tr
+       td
+        label(style='text-align:center;') Select Scan Color: 
+       td
+        input(type='color', id='favscancolor', name='favscancolor', value='#ffff00')
+      tr
+       td
+        label(style='text-align:center;') Select Text Color: 
+       td
+        input(type='color', id='favtextcolor', name='favtextcolor', value='#000000')
+      tr
+       td
+        label(style='text-align:center;') Select Font Size:
+       td
+        select#fontsizes
+         option(value="20px") Small
+         option(value="24px") Medium
+         option(value="28px") Large
+         option(value="32px") X-large
+      tr
+       td 
+        label(style='text-align:center;') Operational Mode:
+       td
+        input(type='radio', name='gender', id='scan', value='1', checked='') 
+        label Scan
+       td
+        input(type='radio', name='gender', id='click', value='0') 
+        label Click
+      tr
+       td
+        textarea(type="hidden", id='selectedmode', name='selectedmode', style='display:none;') 
+       td
+        textarea(type="hidden", id='textsize', name='textsize', style='display:none;') 
+    table(align='center')
+     tbody
+      tr
+       td
+        button(onclick='goBack()') Ok
+       td
+        button(onclick='reset1()') Cancel
+        

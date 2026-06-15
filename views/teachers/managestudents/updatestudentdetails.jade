@@ -1,0 +1,162 @@
+doctype html
+html(lang='en')
+ head
+  title Edit Delete Students, if there is a need for the teacher to edit/delete an existing student information, then this feature can be used to edit or delete student details
+  meta(name='description' content='Teacher can edit the details of the students or they can delete the student data from the database. If the student has lessons assigned, then the teacher has to unassign the lesson before deleting the student')
+  meta(name='keywords' content='Enability Foundation, Teachers, disabilities, kavi, digital lessons, online lessons, picture-based-lessons, student information, school lessons ')
+  meta(name='author' content='Enability Foundation for Rehabilitation')
+ link(href='/stylesheets/style.css', rel='stylesheet')
+ script.
+    history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+ // Global site tag (gtag.js) - Google Analytics
+ script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+ script.
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'UA-80312252-3');
+ script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+ script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+ script(src='https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js')
+ script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+ script(type='text/javascript', src='jquery-2.1.0.js') 
+ script(src='includes/jquery-1.6.2.js', type='text/javascript')
+ script(type='text/javascript').
+ script.
+   function editupdatevalues(){
+   var backgroundcolor = sessionStorage.getItem("bgcolor");
+   var scancolor = sessionStorage.getItem("scancolor");
+   var textcolor = sessionStorage.getItem("textcolor");
+   var operationalmode = sessionStorage.getItem("operationalmode");
+   //alert(backgroundcolor);
+   jQuery("textarea[name='favbgcolor']").val(backgroundcolor);
+   jQuery("textarea[name='favscancolor']").val(scancolor);
+   jQuery("textarea[name='favtextcolor']").val(textcolor);
+   jQuery("textarea[name='operationalmode']").val(operationalmode); 
+   //alert(operationalmode);
+   sessionStorage.removeItem("bgcolor");
+   sessionStorage.removeItem("scancolor");
+   sessionStorage.removeItem("textcolor");
+   sessionStorage.removeItem("operationalmode");
+   }
+   function parsevalues(){
+   var backgroundcolor= $("#favbgcolor").val();
+   //alert(backgroundcolor);
+   var scancolor = $("#favscancolor").val();
+   var textcolor = $("#favtextcolor").val();
+   var operationalmode = $("#operationalmode").val();
+   sessionStorage.bgcolor = backgroundcolor;
+   sessionStorage.scancolor = scancolor;
+   sessionStorage.textcolor = textcolor;
+   sessionStorage.operationalmode = operationalmode;
+   }
+   $( document ).ready(function() {
+   var bgflag = sessionStorage.getItem("bgflag");
+   var scanflag = sessionStorage.getItem("scanflag");
+   var textflag = sessionStorage.getItem("textflag");
+   if(bgflag==1){
+   bgflag=0;
+   sessionStorage.bgflag = bgflag;
+   var backgroundcolor = sessionStorage.getItem("bgcolor");
+   jQuery("textarea[name='favbgcolor']").val(backgroundcolor);
+   }
+   if(scanflag==1){
+   scanflag=0;
+   sessionStorage.scanflag = scanflag;
+   var scancolor = sessionStorage.getItem("scancolor");
+   jQuery("textarea[name='favscancolor']").val(scancolor);
+   }
+   if(textflag==1){
+   textflag=0;
+   sessionStorage.textflag = textflag;
+   var textcolor = sessionStorage.getItem("textcolor");
+   jQuery("textarea[name='favtextcolor']").val(textcolor);
+   }
+   $("#edit_studentdata").click(function(){
+      var password = $('#password').val();
+      var password2 = $("#password2").val();
+      //alert(filepath);
+      if((password == "") || (password2 == "")){
+      alert("Password cannot be EMPTY");
+      }else{
+      document.getElementById('done_editstudentdata').click();
+      }
+      });
+    });
+ form(method='post')
+  body
+  .form-group
+  if data.length
+   each item in data
+    table(align='center', cellpadding='10', width='100%')
+     tbody
+      tr
+       h2 Register
+      tr
+       p Please register using the form below
+      tr
+       td
+        label Name:
+        span(style='color:red; font-weight: bold; font-size: 25px;')  *
+       td
+        input(name='name', id='name', type='text', required='', placeholder='Enter Name', size='15', value="#{item['name']}")
+       td
+        Button(type='submit', onClick='parsevalues()', formaction='editstudentsettings') Settings
+      tr
+       td
+        label Username:
+        span(style='color:red; font-weight: bold; font-size: 25px;')  *
+       td
+        input(name='username', id='username', type='text', required='', placeholder='Enter Username', size='25', value="#{item['studentname']}", readonly='ro')
+      tr
+       td
+        label Password:
+        span(style='color:red; font-weight: bold; font-size: 25px;')  *
+       td
+        input(name='password', id='password', type='password', required='', placeholder='Enter Password', size='25', value="")
+      tr
+       td
+        label Confirm Password:
+        span(style='color:red; font-weight: bold; font-size: 25px;')  *
+       td
+        input(name='password2', id='password2', type='password', required='', placeholder='Enter Confirm Password', size='25', value="")
+      tr
+       td
+        label Age:
+       td
+        input(name='age', id='age', type='number', placeholder='Enter Age', size='10', value="#{item['age']}")
+      tr
+       td
+        label School:
+       td
+        input(name='school', id='school', type='text', placeholder='Enter school', size='35', value="#{item['school']}", spellcheck='true')
+      tr
+       td
+        label Class:
+       td
+        input(name='classname', id='classname', type='text', placeholder='Enter Class', size='10', value="#{item['classname']}")
+      tr
+       td
+        label I like:
+       td
+        input(name='ilike', id='ilike', type='text', placeholder='I like', size='50', value="#{item['ilike']}", spellcheck='true')
+      tr
+       td
+        label I dislike:
+       td
+        input(name='idislike', id='idislike', type='text', placeholder='I dislike', size='50', value="#{item['idislike']}", spellcheck='true')
+      tr
+       td
+        button(type='button', id='edit_studentdata', formnovalidate='') DONE
+      tr
+       td
+        button(type='submit', id='done_editstudentdata', onclick='editupdatevalues();', style='display:none;', formaction='done-edit-studentdata') DONE
+      tr
+       td
+        textarea(type="hidden", id='favbgcolor', name='favbgcolor', style='display:none;') #{item['backgroundcolor']}
+       td
+        textarea(type="hidden", id='favscancolor', name='favscancolor', style='display:none;') #{item['scancolor']}
+       td
+        textarea(type="hidden", id='favtextcolor', name='favtextcolor', style='display:none;') #{item['textcolor']}
+       td
+        textarea(type="hidden", id='operationalmode', name='operationalmode', style='display:none;') #{item['operationalmode']}

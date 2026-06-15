@@ -1,0 +1,163 @@
+doctype html
+html(lang='en')
+  head
+    title Student Login. How to login as a student
+    meta(name='description' content='The students can login using the teachers email id and the user-id and password assigned to them. They can view lessons and take exercises for those lessons')
+    meta(name='keywords' content='Enability Foundation, Teachers, disabilities, kavi, digital lessons, online lessons, picture-based-lessons, school lessons, students')
+    meta(name='author' content='Enability Foundation for Rehabilitation')
+    link(href='/stylesheets/bootstrapstudent.css', rel='stylesheet')
+    link(href='/stylesheets/stylestudent.css', rel='stylesheet')
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js')
+    script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(src='includes/jquery-1.6.2.js', type='text/javascript')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js')
+    script(src='lib/jquery/jquery-1.7.1.min.js')    
+    script(src='lib/bootstrap/js/bootstrap.min.js')
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    script(type='text/javascript').
+      $(document).ready(function() {
+      var browserflag=0;
+      var nxtflag = '#{nxtflag}';
+      var prevflag = '#{prevflag}';
+      var toptext = $.trim($("#toptext").text());
+      var middletext = $.trim($("#middletext").text());
+      var middletext1 = $.trim($("#middletext1").text());
+      var middletext2 = $.trim($("#middletext2").text());
+      var middletext3 = $.trim($("#middletext3").text());
+      var middletext4 = $.trim($("#middletext4").text());
+      var middletext5 = $.trim($("#middletext5").text());
+      var bottomtext = $.trim($("#bottomtext").text());
+      
+      if(toptext == ""){
+      //alert("hi");
+      $('#toptext').hide();
+      }
+      if(bottomtext == ""){
+      //alert("hi");
+      $('#bottomtext').hide(); 
+      }
+      if (nxtflag == 0){// Prabha to check
+      //alert("hi");
+      $('#next6').hide();
+      }
+      if (prevflag == 1){// Prabha to check
+      //alert("hi");
+      $('#prev6').hide();
+      }
+      
+      });
+      meta(name='viewport', content='width=device-width, initial-scale=1')
+    style.
+      mark {
+      background-color: yellow;
+      }
+ body
+   form(method='post')
+    body
+     table(align='center', cellspacing='20')
+      tbody
+       tr
+        td(align='center', colspan='68')
+         h2 Lesson Name: #{data['lessonname_fk']}
+       tr
+        td(align="center", colspan='8')
+         label(id='pagetitle', name='pagetitle') #{data['pagetitle']}
+       tr
+        td
+         &nbsp;
+       tr
+        td(align="center", colspan='8')
+         label(name='toptext', id='toptext') #{data['toptext']}	
+       tr
+        td
+         &nbsp;
+       tr
+        td(align='center',colspan='2')
+         img(src="#{stuimgsplit}", id="picture", type='file',name='imagepath', width='300',height='300', border='2')
+        td
+         &nbsp; &nbsp; &nbsp; &nbsp;
+        td(align='center',colspan='2')
+         img(src="#{stuimgsplit2}", id="picture2", type='file',name='imagepath', width='300',height='300', border='2') 
+        td
+         &nbsp; &nbsp; &nbsp; &nbsp;
+        td(align='center',colspan='2')
+         img(src="#{stuimgsplit3}", id="picture3", type='file',name='imagepath', width='300',height='300', border='2')
+       tr
+        td
+         &nbsp;
+       tr
+        td(align='center',colspan='2')
+         label(name='middletext', id='middletext') #{stutextsplit}
+        td
+         &nbsp; &nbsp; &nbsp; &nbsp;
+        td(align='center',colspan='2')
+         label(name='middletext1', id='middletext1') #{stutextsplit2}
+        td
+         &nbsp; &nbsp; &nbsp; &nbsp;
+        td(align='center',colspan='2')
+         label(name='middletext2', id='middletext2') #{stutextsplit3}
+       tr
+        td
+         &nbsp;
+       tr
+        td(align='center',colspan='2')
+         img(src="#{stuimgsplit4}", id="picture4", type='file',name='imagepath', width='300',height='300', border='2')
+        td
+         &nbsp; &nbsp; &nbsp; &nbsp;
+        td(align='center',colspan='2')
+         img(src="#{stuimgsplit5}", id="picture5", type='file',name='imagepath', width='300',height='300', border='2')
+        td
+         &nbsp; &nbsp; &nbsp; &nbsp;
+        td(align='center',colspan='2')
+         img(src="#{stuimgsplit6}", id="picture6", type='file',name='imagepath', width='300',height='300', border='2')
+       tr
+        td
+         &nbsp;
+       tr
+        td(align='center',colspan='2')
+         label(name='middletext3', id='middletext3') #{stutextsplit4}
+        td
+         &nbsp; &nbsp; &nbsp; &nbsp;
+        td(align='center',colspan='2')
+         label(name='middletext4', id='middletext4') #{stutextsplit5}
+        td
+         &nbsp; &nbsp; &nbsp; &nbsp;
+        td(align='center',colspan='2')
+         label(name='middletext5', id='middletext5') #{stutextsplit6}
+       tr
+        td
+         &nbsp;
+       tr
+        td(align="center", colspan='8')
+         label(name='bottomtext', id='bottomtext') #{data['bottomtext']}
+     table(align='center', cellspacing='10')
+      tbody
+       tr
+        td
+         input(name='studentOM', id='studentOM', value="#{studentOM}", style='display:none;') 
+       tr
+        td
+         &nbsp;
+       tr
+        td
+         button(type='submit', id='prev6', formaction='prevlayout6') PREVIOUS
+        td
+         &nbsp;
+        td
+         button(type='submit', id='exit6', formaction='exitlayout1') EXIT
+        td
+         &nbsp;
+        td
+         button(type='submit', id='next6', formaction='nextlayout6') NEXT

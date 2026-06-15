@@ -1,0 +1,199 @@
+extends layout
+
+block content
+ doctype html
+ html
+  head
+    if errors
+     each error, i in errors
+      div.alert.alert-danger #{error.msg}
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js')
+    script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(src='includes/jquery-1.6.2.js', type='text/javascript')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+    script(type='text/javascript').
+      $( document ).ready(function() {
+      //alert("hi");
+      var namer = sessionStorage.getItem("lessonname_selected");
+      //alert(namer);
+      $("#pagename").val(namer);
+      var exercisename = sessionStorage.getItem("exercisename");
+      $("#exercisename").val(exercisename);
+      $("#fillups-snxt").click(function(){
+      document.getElementById('fillups-page').click();
+      });
+      $("#donefillups").click(function(){
+      document.getElementById('fillups-done').click();
+      });
+      $("#fillups-change").click(function(){
+      document.getElementById('fillupschange').click();
+      });
+      $( "#fillupsansweroption" ).change(function() {
+      var answer = $('#fillupsansweroption option:selected').val();
+      jQuery("textarea[name='fillupsansweropt']").val(answer);
+      });
+      $("#bck_fillups").click(function(){
+      //alert("hi hi");
+      var r = confirm("Changes made to this page, if any, will be lost. Do you want to continue?");
+      if (r == true) {
+        //reset1();
+        document.getElementById('back_fillups').click();
+      } else {
+       //window.location.replace("/teachers/enterlesson");
+      }
+      });
+      });   
+      meta(name='viewport', content='width=device-width, initial-scale=1')
+  body
+   button.collapsible(type='button', style='margin-left: 75px;') Guidelines
+   .content
+     p(style='color:#000000;')
+       | You are now adding either a Fill in the blanks type of question or an objective type question to the exercise. 
+     p(style='color:#000000;')
+       | This question type needs a text for the Question as well as for all the four options. To write a fill up question, put an underline as part of the question.
+     p(style='color:#000000;')
+       | Ex:
+       br
+       label(style='margin-left:40px;')
+        | Q: Apple is usually _____ in color.
+        br
+       label(style='margin-left:120px;')
+        | or
+        br
+       label(style='margin-left:40px;')
+        | Q: What is the most common color of an apple?
+     p(style='color:#000000;')
+       | In the end, select the correct answer option out of the 4 options (1,2,3,4) provided in the combo box of Choose Answer.
+      p(style='color:#000000;')
+        | Upon click of 
+        span(style='font-weight: bold;') Save/Next
+        , the current question will be saved and the same type of exercise question will appear.
+      p(style='color:#000000;')
+         | Upon click of 
+         span(style='font-weight: bold;') Save/Change Question Type  
+         the current question will be saved and you will be taken to the page where you can choose a different question type
+      p(style='color:#000000;')
+         | Upon click of 
+         span(style='font-weight: bold;') Done 
+         the current question will be saved and you will be taken to the Teacher main page, assuming that you have completed the work of creating exercise questions.
+      p(style='color:#000000;')
+         | 
+         span(style='font-weight: bold;') BACK 
+         will take you back to Teacher home page, without saving any changes
+   script.
+    var coll = document.getElementsByClassName("collapsible");
+    var i;
+    for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var content = this.nextElementSibling;
+    if (content.style.display === "block") {
+    content.style.display = "none";
+    } else {
+    content.style.display = "block";
+    }
+    });
+    }
+   form(method='post', enctype='multipart/form-data')
+    .form-group
+    body
+     table(align='center')
+      tbody         
+       tr
+        td(align='right', width='25%')
+         h2 Lesson Name:
+        td(align='left', width='25%')
+         input(id='pagename', type='text', name='pagename', readonly='ro')
+       tr
+        td(align='right', width='25%')
+         h2 Exercise Name:
+        td(align='left', width='25%')
+         input(id='exercisename', type='text', name='exercisename', readonly='ro')
+     table(align='center')
+      tbody
+       tr
+        td(align='center')
+         h2 sample question: Apple is _________ in color
+       tr
+        td
+         &nbsp;
+     table(align='center')
+      tbody
+       tr
+        td
+         label Question:
+        td(align='center')
+         textarea(name='questext', cols='60', rows='2', PlaceHolder='Question', spellcheck='true')
+        tr
+         td
+          &nbsp;      
+        tr
+         td
+          label Options:
+         td
+          label 1) &nbsp;
+          textarea(name='opt1text', cols='20', rows='2', required='',  PlaceHolder='OPTION 1(In one word)', spellcheck='true', style='text-transform:initial;')
+        tr
+         td
+          &nbsp;
+         td(colspan='2')
+          label 2) &nbsp;
+          textarea(name='opt2text', cols='20', rows='2', required='',  PlaceHolder='OPTION 2(In one word)', spellcheck='true', style='text-transform:initial;')
+        tr
+         td
+          &nbsp;
+         td(colspan='2')
+          label 3) &nbsp;
+          textarea(name='opt3text', cols='20', rows='2', required='',  PlaceHolder='OPTION 3(In one word)', spellcheck='true', style='text-transform:initial;')
+        tr
+         td
+          &nbsp;
+         td(colspan='2')
+          label 4) &nbsp;
+          textarea(name='opt4text', cols='20', rows='2', required='',  PlaceHolder='OPTION 4(In one word)', spellcheck='true', style='text-transform:initial;')
+        tr
+         td
+          h2(align='right') Choose Answer:
+         td
+          select#fillupsansweroption(style='text-align:center;', required='')
+           option(value="") SEL
+           option(value='1') 1
+           option(value='2') 2
+           option(value='3') 3
+           option(value='4') 4
+         td
+          textarea(type='text', id='fillupsansweropt', name='fillupsansweropt', style='display:none;', readonly='ro')
+     table(cellspacing='10', align='center')
+      tbody
+       tr
+        td
+         button(id='bck_fillups', type='button') Back
+        td
+         button(type='submit', id='back_fillups', formaction='back_fillups', style='display:none;', formnovalidate='') BACK
+        td
+         button(type='button', id='fillups-snxt') Save/Next
+        td
+         button(type='submit', id='fillups-page', formaction='fillups-page', style='display:none;') Save/Next
+        td
+         button(type='button', id='fillups-change') Save / Change Question Type
+        td
+         button(type='submit', id='fillupschange', formaction='fillupschange', style='display:none;') Save / Change Layout
+        td
+         button(type='submit', formaction='clear_fillups', formnovalidate='') Clear
+        td
+         button(type='button', id='donefillups') Done
+        td
+         button(type='submit', id='fillups-done', formaction='fillups-done', style='display:none;') Done
+        

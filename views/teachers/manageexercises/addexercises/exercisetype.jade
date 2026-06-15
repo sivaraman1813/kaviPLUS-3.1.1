@@ -1,0 +1,114 @@
+extends layout
+
+block content
+ doctype html
+ html
+  head
+   link(href='/stylesheets/style.css', rel='stylesheet')
+   script(src='/javascripts/image-cropper.js')
+
+   // Global site tag (gtag.js) - Google Analytics
+   script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+   script.
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-80312252-3');
+   script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+   script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+   script(src='//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+   script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+   script(type='text/javascript', src='jquery-2.1.0.js')
+   script(type='text/javascript').
+   script.
+    $(document).ready(function() {
+    //alert(movies2);
+    $("input:radio").on('click', function() {
+    // in the handler, 'this' refers to the box clicked on
+    var $box = $(this);
+    var favorite;
+    if ($box.is(":checked")) {
+    favorite = ($(this).val());
+    //alert(favorite);
+    jQuery("input[name='exercisetype']").val(favorite);
+    
+    var group = "input:checkbox[name='" + $box.attr("name") + "']";
+    $(group).prop("checked", false);
+    $box.prop("checked", true);
+    } else {
+    $box.prop("checked", false);
+    }
+    });
+    });
+   body
+    button.collapsible(type='button', style='margin-left: 75px;') Guidelines
+    .content
+      p(style='color:#000000;')
+        | Here, you can choose from what type of question you want.  
+      p(style='color:#000000;')
+          | An exercise can have questions of different types:
+          ul(style='background-color: #ebedaf;')
+          li(style='margin-left:40px;')
+           | Objective type Questions with Images
+          br
+          li(style='margin-left:40px;')
+           | Fill in the blanks or Objective Type Questions with text only.
+          li(style='margin-left:40px;')
+           | Match the following (with images on both sides, text on one side and image on the other side or texts on both sides)
+    script.
+     var coll = document.getElementsByClassName("collapsible");
+     var i;
+     for (i = 0; i < coll.length; i++) {
+     coll[i].addEventListener("click", function() {
+     this.classList.toggle("active");
+     var content = this.nextElementSibling;
+     if (content.style.display === "block") {
+     content.style.display = "none";
+     } else {
+     content.style.display = "block";
+     }
+     });
+     }
+    form(method='post')
+     .form-group
+      body
+       table(align='center')
+        tbody
+         tr
+          td
+           h2(align='center') Select Exercise type  
+       table(align='center')
+        tbody
+         tr
+          td
+           input#choose(type='radio', name='exertype', value='0', checked='')
+           label(for='choose', align='center') Objective Type Questions
+           br
+           br
+           input#fillups(type='radio', name='exertype', value='1')
+           label(for='fillups') Fill in the blanks choosing from the options
+           br
+           br
+           input#matchit(type='radio', name='exertype', value='2')
+           label(for='matchit') Match the columns (text matched with text, no images)
+           br
+           br
+           input#matchit(type='radio', name='exertype', value='3')
+           label(for='matchit') Match the columns (text matched with images)
+           br
+           br
+           input#matchit(type='radio', name='exertype', value='4')
+           label(for='matchit') Match the columns (images matched with images)
+           br
+           input(type="hidden", name='exercisetype', id='exercisetype', value='0')
+           br
+           input(type="hidden", id='addlessonstat', name='addlessonstat')
+           br
+           input(type="hidden", id='selectedlessons', name='selectedlessons')
+           br
+           br
+         tr
+          td(align='center')
+           button(type='submit', formaction='exercisetype') Submit
+           &nbsp;
+           button(type='submit', formaction='cancel-exercisetype') Back

@@ -1,0 +1,93 @@
+extends layout
+
+block content
+ doctype html
+ html
+  head
+    if errors
+     each error, i in errors
+      div.alert.alert-danger #{error.msg}
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(type='text/javascript').
+    script(src='includes/jquery-1.6.2.js', type='text/javascript')
+    script(src='https://code.responsivevoice.org/responsivevoice.js?key=0q5qpf6j')
+    link(rel='stylesheet', href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css')
+    style.
+      a {
+      float: right;
+      font-size: 16px;
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      }
+    body
+      form(method='post')
+        table(style='width:100%;')
+         tbody
+          tr
+            h2 Kavi +
+          tr
+           td
+            img(src='img/background.jpg' width='600' height='600')
+           td
+            table(style='border-collapse: separate; border-spacing: 10px;')
+             tbody
+               tr
+                td(colspan='2', align='center')
+                 h2 Teacher Login
+               tr
+                td
+                 label Email
+                 span(style='color:red; font-weight: bold; font-size: 25px;')  *
+                td
+                 input(type='email', id='username', name='username', required='',)
+               tr
+                td
+                 label Password
+                 span(style='color:red; font-weight: bold; font-size: 25px;')  *
+                td
+                 input(type='password', id='password', name='password', required='',)
+               tr
+                td(colspan='2', align='right')
+                 button(type='submit', formaction='/teachers/login') Sign In
+                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                 button(type='submit', formaction='/teachers/teacherregistration', formnovalidate='') Sign Up
+               tr
+                td(colspan='2', align='right')
+                 a(href='/teachers/resetpassword') Forgot password?
+                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                 a(href='https://docs.google.com/forms/d/e/1FAIpQLSe3benEBfDyFT1f0yiGo1v9jo0t0yAS7zMLxRGFuyjtnrMDEA/viewform', target='_blank') Feedback
+               tr
+                td
+                 &nbsp;
+               tr
+                td
+                 &nbsp;
+               tr
+                td
+                &nbsp;
+               tr
+                td
+                 &nbsp;
+               tr
+                td
+                 &nbsp;
+               tr
+                td(colspan='2', align='center')
+                 h2 Student Login
+               tr
+                td(colspan='2', align='center')
+                 button(type='submit', formaction='/students/studentlogintext' , formnovalidate='') Click Here...
+               tr
+                td
+                 &nbsp;

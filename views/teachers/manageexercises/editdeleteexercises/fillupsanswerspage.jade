@@ -1,0 +1,102 @@
+doctype html
+html
+ head
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js')
+    script(src="javascript-logical-and-operator-example1.js")
+    script(src='https://code.responsivevoice.org/responsivevoice.js')
+    script(src='http://code.jquery.com/jquery-git2.js')
+    script(src='https://code.jquery.com/jquery-2.1.4.min.js')
+    script(src='https://code.responsivevoice.org/responsivevoice.js?key=abCLAYcZ')
+    //script(src='https://code.responsivevoice.org/responsivevoice.js?key=0q5qpf6j')
+    script(type='text/javascript').
+     $(document).ready(function() {
+     var nextflag = '#{lastpageflag}';
+     var prevflag = '#{resprevflag}';
+     if (nextflag == 1){
+      $('#resnextfillups').hide();
+      }
+      if (prevflag == 1){
+      $('#resprevfillups').hide();
+      }
+      });
+     meta(name='viewport', content='width=device-width, initial-scale=1')
+body
+ form(action='/users/fillupsanswerspage', method='post')
+  body 
+   table(align='center')
+    tbody
+     tr
+      td(align='center', colspan='3')
+       h2(align='center') Lesson Name: #{data['lessonname_fk']}
+     tr
+      td(align='center', colspan='3')
+       h2(align='center') Exercise Name: #{data['exercisename_fk']}
+     tr
+      td
+      td(align='center')
+       label Question:
+      td(align='center')
+       label(name='questext', id='questext') #{data['questiontext']}
+     tr
+      td(align='center', colspan='6')
+       table
+        tbody
+         tr
+          td(align='left', colspan='3')
+           h2
+            | Correct 
+            br 
+            | Answer
+          td
+           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          td(align='right', colspan='3')
+           h2 
+            | Student
+            br
+            | Answer
+         tr
+          td(align='left', colspan='3')
+           if answeroption == 1
+            label(name='opt1', id='opt1') #{data['option1text']} 
+           else if answeroption == 2
+            label(name='opt2', id='opt2') #{data['option2text']}
+           else if answeroption == 3
+            label(name='opt3', id='opt3') #{data['option3text']} 
+           else if answeroption == 4
+            label(name='opt4', id='opt4') #{data['option4text']}
+          td(align='right', colspan='3')
+           if studentoption == 1
+            label(name='opt1', id='opt1') #{data['option1text']}
+           else if studentoption == 2
+            label(name='opt2', id='opt2') #{data['option2text']}
+           else if studentoption == 3
+            label(name='opt3', id='opt3') #{data['option3text']} 
+           else if studentoption == 4
+            label(name='opt4', id='opt4') #{data['option4text']}
+     tr
+      td
+       textarea(name='flag', id='flag', style='display:none;') #{lastpageflag}
+     tr
+      td
+       br
+   table(align='center', colspan='3')
+    tbody
+     tr
+      td
+       button.btn.btn-primary.btn-lg(type='submit', id='resprevfillups', formaction='resprevexepg') PREVIOUS
+      td
+       button.btn.btn-primary.btn-lg(type='submit', id='exitexe', formaction='resexitexerpg') EXIT
+      td
+       button.btn.btn-primary.btn-lg(type='submit', id='resnextfillups', formaction='resnextexepg') NEXT

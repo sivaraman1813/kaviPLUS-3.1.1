@@ -1,0 +1,166 @@
+extends layout
+
+block content
+ doctype html
+ html(lang='en')
+  head
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    script(src='/javascripts/image-cropper.js')
+    script(src='/javascripts/category-filter.js')
+    // Global site tag (gtag.js) - Google Analytics
+    
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(type='text/javascript').
+    script(src='includes/jquery-1.6.2.js', type='text/javascript')
+    script(src='https://code.jquery.com/jquery-1.10.2.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.3/jquery-ui.min.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js')
+    script(type='text/javascript').
+      window.onunload = function(){};
+      $( document ).ready(function() {
+      //alert("hi");
+      var currImageNumber = sessionStorage.getItem("currImageNumber");
+      var foldername = sessionStorage.getItem("foldername");
+      if(currImageNumber == null){
+      //alert(currImageNumber);
+      //$('#picture').attr('src', "/img/Layout_1.jpg",  width='700', height='450');
+      }else{
+      //alert(currImageNumber);
+      $('#picture').attr('src', '/img/'+foldername+"/"+currImageNumber+".jpg",  width='700', height='450');
+      var temp='/img/'+foldername+"/"+currImageNumber+".jpg";
+      jQuery("textarea[name='filepath']").val(temp);
+      }
+      });
+      var counter = 0;
+      var str=".jpg";
+      var temp;
+      var path;
+      var imgcnt = 0;
+      var countimg = 0;
+      var d = new Date();
+      var month = d.getMonth()+1;
+      var teachname = sessionStorage.getItem("teachname");
+      function readURL(input) {
+       if ($("#mcontrol")[0].files.length > 1) {
+         alert("You can select only 1 images");
+         $("#mcontrol").val("");
+        } else {
+         var reader = new FileReader();
+         reader.onload = function(e) {
+          $('#picture').attr('src', e.target.result);
+          $('#filepath').val("/"+ teachname + "-" + d.getDate() + "-"  + month + "-" + d.getFullYear() + "_" + input.files[0].name);
+         }
+         //alert(input.files[0]);
+         reader.readAsDataURL(input.files[0]); // convert to base64 string
+        }
+       
+      }
+      $(document).ready(function() {
+      var categories = $('#categories');
+      $( "#categoriesimages" ).change(function() {
+      counter = 0;
+      imgcnt = 0;
+      var foldername = $('#categoriesimages option:selected').text();
+      var imgcnt = $('#categoriesimages option:selected').val();
+      //alert(foldername);
+      if(foldername != null){
+      sessionStorage.foldername = foldername;
+      sessionStorage.imgcnt = imgcnt;
+      document.getElementById('editview').click();
+      $("#mcontrol").val("");
+      }else{
+
+      }
+      });
+      $("#clear_layout1").click(function(){
+      pagetitle.value="";
+      reset1();
+      });
+      $("#editlayout").click(function(){
+      reset1();
+      document.getElementById('editlayout-done').click();
+      });
+      });
+      function reset1(){
+      //alert("hi");
+      //counter = 0;
+      sessionStorage.removeItem("foldername");
+      sessionStorage.removeItem("currImageNumber");
+      }    
+      meta(name='viewport', content='width=device-width, initial-scale=1')
+  body
+   form(method='post', enctype='multipart/form-data')
+    body
+     if data.length
+      each item in data
+       table(align='center', cellspacing='10')
+        tbody
+         tr
+          td(align='center')
+           h2(align="center") Lesson Name: #{item['lessonname_fk']}
+         tr
+          td(align='center')
+           input(id='pagetitle', type='text', name='pagetitle', value="#{item['pagetitle']}", spellcheck='true')
+         tr
+          td
+           &nbsp;
+         tr
+          td(align='center')
+           textarea(name='toptext', cols='80', rows='3', PlaceHolder='toptext', spellcheck='true', style='white-space: pre-line;') #{item['toptext']}
+          tr
+           td
+            &nbsp;
+          tr
+           td(align='center')
+            select(align=center)#categoriesimages
+             option(value="SELECT") Select
+             if categories.length
+              each item in categories
+               option(value="#{item[1]}") #{item[0]}
+          tr
+           td
+            &nbsp;
+          tr
+           td(align='center')
+            img(src="#{item['imagepath']}", id="picture", type='file', width='700',height='450', border='2') 
+          tr
+           td
+            &nbsp;
+       table
+        tbody
+          tr
+           td(align='center', width='25%')
+            input.form-control-file(multiple='multiple', type='file', id='mcontrol', onchange='readURL(this);', name='photo')
+          tr
+           td(align='center', width='25%')
+            textarea(name='middletext', cols='30', rows='2', PlaceHolder='middletext', maxlength='20', spellcheck='true') #{item['middletext']}
+          tr
+           td
+            &nbsp;
+          tr
+           td(align='center', width='25%')
+            textarea(name='bottomtext', cols='80', rows='3', PlaceHolder='bottomtext', spellcheck='true') #{item['bottomtext']}
+          tr
+           td(align='center', width='25%')
+            textarea(name='filepath', id='filepath', style='display:none;', readonly='ro') #{item['imagepath']}
+       table(cellspacing='10', align='center')
+        tbody
+         tr
+          td
+           button(type='button', id='editlayout') Done
+          td
+           button(type='submit', id='editlayout-done', formaction='Done_layout1', style='display:none;') Done
+          td
+           button(type='submit', id='editview', formaction='editlayout1', style='display:none;') Done
+

@@ -1,0 +1,188 @@
+doctype html
+html
+ head
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js')
+    script(src="javascript-logical-and-operator-example1.js")
+    script(src='https://code.responsivevoice.org/responsivevoice.js')
+    script(src='http://code.jquery.com/jquery-git2.js')
+    script(src='https://code.jquery.com/jquery-2.1.4.min.js')
+    script(src='https://code.responsivevoice.org/responsivevoice.js?key=abCLAYcZ')
+    //script(src='https://code.responsivevoice.org/responsivevoice.js?key=0q5qpf6j')
+    script(type='text/javascript').
+     $(document).ready(function() {
+     var nextflag = '#{lastpageflag}';
+     var prevflag = '#{resprevflag}';
+     if (nextflag == 1){
+      $('#resnextfillups').hide();
+      }
+      if (prevflag == 1){
+      $('#resprevfillups').hide();
+      }
+      var voiceover = sessionStorage.getItem("voiceover");
+      var studentOM = '#{studentOM}';
+      var studentSC = '#{studentSC}';
+      var studentBG = '#{studentBG}';
+      var studentTC = '#{studentTC}';
+      var studentTS = '#{studentTS}';
+      //alert(studentOM);
+      var count = 1;
+      function startTimer(){
+       function transition() {
+        //alert(count);
+        if(count == 1) {
+          $("#resnextfillups").css("background-color","");
+          $('#resprevfillups').css("background-color",studentSC);
+          //msg =  $('#questext').text();
+          msg = "Previous";
+          //alert(msg);
+          if(prevflag == 1){
+          count = 2;
+          }else{
+            if(responsiveVoice.isPlaying()) {
+              //console.log("I hope you are listening");
+            }else{
+            responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+            count = 2;}});
+            }
+          
+          }
+          flag = 1;
+        } else if(count == 2) {
+          $('#resprevfillups').css("background-color","");
+          $('#exitexe').css("background-color",studentSC);
+          //document.getElementById("opt1").style.borderColor = studentSC;
+          //alert(studentSC);
+          msg =  "Exit";
+          //alert(msg);
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+          msgonend();}});
+          }
+          function msgonend() {
+           if(nextflag == 1){
+           count = 1;
+           }else{
+           count = 3;
+           }
+          }        
+          flag = 2;
+        } else if(count == 3) {
+          $('#exitexe').css("background-color","");
+          $('#resnextfillups').css("background-color",studentSC);
+          //document.getElementById("opt1").style.borderColor = studentSC;
+          //alert(studentSC);
+          msg =  "Next";
+          //alert(msg);
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+          count = 1;}});
+          }
+               
+          flag = 3;
+        } 
+
+
+      }
+      setInterval(transition, 4000);
+      }
+      if(studentOM == 1){
+       startTimer();
+      }
+      $(document).click(function() {
+      //alert(flag);//prabha to check
+      if(flag == 1){
+      document.getElementById('resprevfillups').click();
+      }else if(flag == 2){
+      document.getElementById('exitexe').click();
+      }else if(flag == 3){
+      document.getElementById('resnextfillups').click();
+      }      
+      //alert("button clicked");
+      });
+      //alert(exercisename);
+      });
+     meta(name='viewport', content='width=device-width, initial-scale=1')
+body
+ form(action='/users/fillupsanswerspage', method='post')
+  body 
+   table(align='center')
+    tbody
+     tr
+      td(align='center', colspan='3')
+       h2(align='center') Lesson Name: #{data['lessonname_fk']}
+     tr
+      td(align='center', colspan='3')
+       h2(align='center') Exercise Name: #{data['exercisename_fk']}
+     tr
+      td
+      td(align='center')
+       label Question:
+      td(align='center')
+       label(name='questext', id='questext') #{data['questiontext']}
+     tr
+      td(align='center', colspan='6')
+       table
+        tbody
+         tr
+          td(align='left', colspan='3')
+           h2
+            | Correct 
+            br 
+            | Answer
+          td
+           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          td(align='right', colspan='3')
+           h2 
+            | Student
+            br
+            | Answer
+         tr
+          td(align='left', colspan='3')
+           if answeroption == 1
+            label(name='opt1', id='opt1') #{data['option1text']} 
+           else if answeroption == 2
+            label(name='opt2', id='opt2') #{data['option2text']}
+           else if answeroption == 3
+            label(name='opt3', id='opt3') #{data['option3text']} 
+           else if answeroption == 4
+            label(name='opt4', id='opt4') #{data['option4text']}
+          td(align='right', colspan='3')
+           if studentoption == 1
+            label(name='opt1', id='opt1') #{data['option1text']}
+           else if studentoption == 2
+            label(name='opt2', id='opt2') #{data['option2text']}
+           else if studentoption == 3
+            label(name='opt3', id='opt3') #{data['option3text']} 
+           else if studentoption == 4
+            label(name='opt4', id='opt4') #{data['option4text']}
+     tr
+      td
+       textarea(name='flag', id='flag', style='display:none;') #{lastpageflag}
+     tr
+      td
+       br
+   table(align='center', colspan='3')
+    tbody
+     tr
+      td
+       button.btn.btn-primary.btn-lg(type='submit', id='resprevfillups', formaction='resprevexepg') PREVIOUS
+      td
+       button.btn.btn-primary.btn-lg(type='submit', id='exitexe', formaction='resexitexerpg') EXIT
+      td
+       button.btn.btn-primary.btn-lg(type='submit', id='resnextfillups', formaction='resnextexepg') NEXT

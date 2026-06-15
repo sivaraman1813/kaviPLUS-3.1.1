@@ -1,0 +1,121 @@
+doctype html
+html
+  head
+    title Edit or Delete Exercises, Teacher can edit or delete the already created exercises added to the lessons.
+    meta(name='description' content='Teacher can edit the content of the exercises added to the lessons or can also delete the exercises')
+    meta(name='keywords' content='Enability Foundation, Teachers, disabilities, kavi, digital lessons, online lessons, picture-based-lessons, questions, exercises, objective-type questions, fill-in-the-blanks, school lessons ')
+    meta(name='author' content='Enability Foundation for Rehabilitation')
+    // Bootstrap core CSS
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    script(src='lib/jquery/jquery-1.7.1.min.js')    
+    script(src='lib/bootstrap/js/bootstrap.min.js')
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    style.
+      body {
+      font-family: Arial, Helvetica, sans-serif;
+      }
+      * {
+      box-sizing: border-box;
+      }
+      ul.error {
+      list-style-type: none;
+      margin: 20px;
+      padding-left: 60px;
+      padding-right: 20px;
+      overflow: hidden;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: #a94442;
+      background-color: #f2dede;
+      border-color: #ebccd1;
+      list-style: none;
+      }
+      ul.success {
+      list-style-type: none;
+      margin: 20px;
+      padding-left: 60px;
+      padding-right: 20px;
+      overflow: hidden;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: #3c763d;
+      background-color: #dff0d8;
+      border-color: #d6e9c6;
+      list-style: none;
+      }
+      .icon {
+      padding: 10px;
+      background: #F05B67;
+      /*  background: #ed2122; */
+      color: white;
+      min-width: 50px;
+      text-align: center;
+      }
+      /* Set a style for the submit button */
+      ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #333333;
+      }
+      li {
+      float: left;
+      }
+      li a {
+      display: block;
+      color: white;
+      text-align: center;
+      padding-top: 16px;
+      padding-right: 20px;
+      padding-left:20px ;
+      padding-bottom: 16px;
+      text-decoration: none;
+      }
+      li div {
+      display: block;
+      color: white;
+      text-align: center;
+      padding-top: 16px;
+      padding-right: 20px;
+      padding-left:20px ;
+      padding-bottom: 16px;
+      text-decoration: none;
+      }
+      li a:hover {
+      background-color: #111111;
+      color: white;
+      }
+  body(style='align-items: center; background-color: #a5e6e2; ')
+   form(method='post')
+    table(style='width: 90%;, border:none;', id='indextable', align='center')
+      tbody
+        tr
+          td(colspan='3')
+            ul
+              li
+                img(src='../../img/enability_logo.png', alt='logo', width='60')
+              li
+                a(href='/teachers/manageexercises/viewresultshelp', target='_blank') Help
+              li
+                a(href='https://www.youtube.com/watch?v=8bCu9aztn3g&feature=youtu.be', target='_blank') Video
+              li
+                a(href='../../Usermanual_kaviPlus.pdf', target='_blank') User Manual
+              li
+                a(href='https://docs.google.com/forms/d/e/1FAIpQLSe3benEBfDyFT1f0yiGo1v9jo0t0yAS7zMLxRGFuyjtnrMDEA/viewform', target='_blank') Feedback
+  body
+    nav.navbar.navbar-inverse
+      .container
+        .navbar-header
+    .container
+      != messages()
+      block content
+    footer
+     p(class='text-center', style='color:black; text-align:center; font-size: 20px; font-weight:bold; font-family:verdana;') © Enability Foundation for Rehabilitation.
+    // /container
+    

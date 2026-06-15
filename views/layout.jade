@@ -1,0 +1,24 @@
+doctype html
+html
+  head
+    title Kavi+, Teachers create digital lessons/exercises for students
+    // Bootstrap core CSS
+    script(src='lib/jquery/jquery-1.7.1.min.js')    
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    script(src='lib/bootstrap/js/bootstrap.min.js')
+    link(href='/stylesheets/bootstrap.css', rel='stylesheet')
+    link(href='/stylesheets/bootstrap.min.css', rel='stylesheet')
+    link(href='/stylesheets/style.css', rel='stylesheet')
+  body
+    nav.navbar.navbar-inverse
+      .container
+        .navbar-header
+    .container
+      != messages()
+      block content
+    hr
+    footer
+     p(class='text-center', style='color:black; font-size: 20px; font-weight:bold; font-family:verdana') © Enability Foundation for Rehabilitation.
+    // /container
+    

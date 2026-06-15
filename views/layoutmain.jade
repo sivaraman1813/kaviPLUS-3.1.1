@@ -1,0 +1,16 @@
+doctype html
+html
+  head
+    title Kavi PLUS
+    // Bootstrap core CSS
+    script(src='lib/jquery/jquery-1.7.1.min.js')    
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+  body
+    nav.navbar.navbar-inverse
+      .container
+        .navbar-header
+    .container
+      != messages()
+      block content
+    

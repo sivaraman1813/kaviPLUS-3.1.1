@@ -1,0 +1,177 @@
+extends layoutedit
+
+block content
+ doctype html
+ html(lang='en')
+  head
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    meta(charset='utf-8')
+    title jQuery Add / Remove Table Rows Dynamically
+    style(type='text/css').
+      form{
+      margin: 20px 0;
+      border: none;
+      }
+      form input, button{
+      padding: 5px;
+      }
+      #exercisetable{
+      align: center;
+      margin-bottom: 20px;
+      border-collapse: collapse;
+      font-family: verdana;
+      font-size: 20px;
+      color: black;
+      }
+      #exercisetable, th, td{
+      border: 1px solid #000000;
+      }
+      #exercisetable th, #exercisetable td{
+      padding: 10px;
+      text-align: center;
+      font-family: verdana
+      font-size: 15px
+      }
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    //script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+    //script(src='//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+    script(type='text/javascript').
+      $(document).ready(function(){
+      var id;
+      // Find and remove selected table rows
+      $(".btn-row").click(function(){
+      var checked = $("#exercisetable input[type=checkbox]:checked").length;
+      //alert(checked);
+      if(checked == 0){
+      alert("Please select a page to edit");
+      }else if(checked > 1){
+      alert("Please Edit one by one");
+      }else{
+      $("table tbody").find('input[name="record"]').each(function(){
+      if($(this).is(":checked")){
+       var exerciseid=$(this).closest("tr").find('td:eq(4)').text();
+       sessionStorage.categoryname = exerciseid;
+       //id = $(this).closest("tr").find('td:eq(3)').text();
+       ////alert(exerciseid);
+       jQuery("textarea[name='temp_storage']").val(exerciseid);
+       document.getElementById('editexercise').click();
+      }
+      });
+      }
+      });
+      $(".delete-row").click(function(){
+      var checked = $("#exercisetable input[type=checkbox]:checked").length;
+      //alert(checked);
+      if(checked == 0){
+      alert("Please select a page to delete");
+      }else{
+      var r = confirm("Do you want to delete the selected pages?");
+      if(r == true){
+      var favorite = [];
+      var favorite2 = [];
+      var x = document.getElementById("exercisetable").rows.length;
+      jQuery("textarea[name='rows_exercount']").val(x);
+      $.each($("input[id='exercise1']:checked"), function(){    
+        //alert("hi hi"); 
+          var exerciseid=$(this).closest("tr").find('td:eq(4)').text();
+          var quesnum=$(this).closest("tr").find('td:eq(3)').text();  
+          //sessionStorage.categoryname = layoutid;     
+            favorite.push(exerciseid);
+            favorite2.push(quesnum);
+           // alert(favorite);
+      });
+      //alert("hihi");
+      favorite.join(", ");
+      favorite2.join(", ");
+      //alert(favorite);
+      jQuery("textarea[name='temp_storage']").val(favorite);
+      jQuery("textarea[name='temp2_storage']").val(favorite2);
+      document.getElementById('delete-exer').click();
+      }
+      }
+      });
+      });
+  body
+   button.collapsible(type='button', style='margin-left: 75px;') Guidelines
+   .content
+     p(style='color:#000000;')
+       | You will see a list of questions for the exercise you have created. 
+     p(style='color:#000000;')
+       | For editing an exercise, you can select any one question using the checkbox and click EDIT
+     p(style='color:#000000;')
+       | For deleting questions, multiple selects are allowed. Select the questions for deleting and click on DELETE
+     p(style='color:#000000;')
+       | BACK will take you back to Teacher home page.
+   script.
+     var coll = document.getElementsByClassName("collapsible");
+     var i;
+     for (i = 0; i < coll.length; i++) {
+     coll[i].addEventListener("click", function() {
+     this.classList.toggle("active");
+     var content = this.nextElementSibling;
+     if (content.style.display === "block") {
+     content.style.display = "none";
+     } else {
+     content.style.display = "block";
+     }
+     });
+     }
+   form(method='post')
+    .form-group
+    body
+      br
+      h2(align='center') Edit/Delete Exercise
+      table(align='center', id='exercisetable', width='50%')
+       tbody
+       colgroup
+        col(width='10%')
+        col(width='50%')
+        col(width='50%')
+        col(width='10%')
+        tr
+         th Select
+         th Lesson Name
+         th Exercise Name
+         th Question Number
+        if data.length
+         each item in data
+          tr
+           td
+            input#exercise1(type='checkbox', name='record')
+           td #{item['lessonname_fk']}
+           td #{item['exercisename_fk']}
+           td #{item['questionnumber']}
+           td(style='display:none;') #{item['_id']}
+        else
+          h2(align='center') No Records
+      table(align='center', id='exercisetable', style='border:none;')
+       tbody
+        tr
+         td(style='border:none;')
+          textarea(type="hidden", name='temp_storage', style='display:none;')
+         td(style='border:none;')
+          textarea(type="hidden", name='temp2_storage', style='display:none;')
+         td(style='border:none;')
+          textarea(type="hidden", name='rows_exercount', style='display:none;')
+         td(style='border:none;')
+          table(align='center', style='border:none;')
+            tbody
+             tr
+              td(style='border:none;')
+               button.btn-row(type='button') Edit
+              td(style='text-align:right; border:none;')
+               button(type='submit', id='editexercise', formaction='display-selected-exercise', style='display:none;')
+              td(style='border:none;')
+                button.delete-row(type='button') Delete
+              td(style='text-align:center; border:none;')
+               button(type='submit', id='delete-exer', style='display:none;', formaction='delete_exercisepage') Delete
+              td(style='text-align:left; border:none;')
+               button.back-btn-row(type='submit', formaction='bck_exercise') Back

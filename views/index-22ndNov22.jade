@@ -1,0 +1,401 @@
+extends layoutmain
+
+block content
+ doctype html
+ html
+  head
+    title Kavi+, Teachers create digital lessons/exercises for students
+    if errors
+     each error, i in errors
+      div.alert.alert-danger #{error.msg}
+    meta(name='description' content='KAVI+, a software for teachers to create picture-based digital lessons and exercises for students. Scan mode access for students with motor disabilities')
+    meta(name='keywords' content='Enability Foundation, Teachers, disabilities, kavi, digital lessons, online lessons, picture-based-lessons, school lessons, students, online learning, online teaching')
+    meta(name='author' content='Enability Foundation for Rehabilitation')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    // <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    link(rel='stylesheet', href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js')
+    script(src='https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js')
+    script(src='https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js')
+    style.
+      body {
+      font-family: Arial, Helvetica, sans-serif;
+      }
+      * {
+      box-sizing: border-box;
+      }
+      ul.error {
+      list-style-type: none;
+      margin: 20px;
+      padding-left: 60px;
+      padding-right: 20px;
+      overflow: hidden;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: #a94442;
+      background-color: #f2dede;
+      border-color: #ebccd1;
+      list-style: none;
+      }
+      ul.success {
+      list-style-type: none;
+      margin: 20px;
+      padding-left: 60px;
+      padding-right: 20px;
+      overflow: hidden;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: #3c763d;
+      background-color: #dff0d8;
+      border-color: #d6e9c6;
+      list-style: none;
+      }
+      .input-container {
+      display: -ms-flexbox;
+      /* IE10 */
+      display: flex;
+      width: 100%;
+      margin-bottom: 10px;
+      }
+      .text-container {
+      display: -ms-flexbox;
+      /* IE10 */
+      display: flex;
+      width: 100%;
+      margin-bottom: 5px;
+      }
+      .icon {
+      padding: 10px;
+      background: #F05B67;
+      /*  background: #ed2122; */
+      color: white;
+      min-width: 50px;
+      text-align: center;
+      }
+      .input-field {
+      width: 100%;
+      padding: 10px;
+      outline: none;
+      }
+      .input-field:focus {
+      background: #FFFFFF;
+      }
+      /* Set a style for the submit button */
+      .btn {
+      background: #F05B67;
+      color: white;
+      padding: 10px 10px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      opacity: 0.9;
+      }
+      .btn:hover {
+      opacity: 1;
+      }
+      .registerbtn {
+      background: #F05B67;
+      color: white;
+      padding: 10px 10px;
+      border: none;
+      cursor: pointer;
+      width: 70%;
+      opacity: 0.9;
+      }
+      .registerbtn:hover {
+      opacity: 1;
+      }
+      .card {
+      background-color: #ffffff;
+      text-align: center;
+      margin-top: 5px;
+      padding-top: 1px;
+      padding-left:20px ;
+      padding-bottom: 10px;
+      padding-right: 20px;
+      box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+      transition: 0.3s;
+      width: 400px;
+      }
+      .card:hover {
+      box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+      }
+      .cardstud {
+      background-color: #ffffff;
+      margin-top: 50px;
+      padding-top: 1px;
+      padding-left:20px ;
+      padding-bottom: 10px;
+      padding-right: 20px;
+      box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+      transition: 0.3s;
+      width: 400px;
+      }
+      .cardstud:hover {
+      box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+      }
+      .cardText {
+      background-color: #48E1DC;
+      padding-top: 1px;
+      padding-left:5px ;
+      padding-bottom: 1px;
+      padding-right: 5px;
+      box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+      transition: 0.3s;
+      width: 100%;
+      }
+      .cardText:hover {
+      box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+      }
+      ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #333333;
+      }
+      li {
+      float: left;
+      }
+      li a {
+      display: block;
+      color: white;
+      text-align: center;
+      padding-top: 16px;
+      padding-right: 20px;
+      padding-left:20px ;
+      padding-bottom: 16px;
+      text-decoration: none;
+      }
+      li div {
+      display: block;
+      color: white;
+      text-align: center;
+      padding-top: 16px;
+      padding-right: 20px;
+      padding-left:20px ;
+      padding-bottom: 16px;
+      text-decoration: none;
+      }
+      li a:hover {
+      background-color: #111111;
+      }
+      .dropdown {
+      float: left;
+      overflow: hidden;
+      }
+      .button {
+      float: left;
+      overflow: hidden;
+      }
+      .dropdown .dropbtn {
+      font-size: 18px;
+      border: none;
+      outline: none;
+      color: white;
+      padding: 14px 16px;
+      background-color: #333333;
+      font-family: Sans-serif;
+      margin: 0;
+      }
+      .navbar a:hover, .dropdown:hover .dropbtn {
+      background-color: #333333;
+      }
+      .dropdown-content {
+      display: none;
+      position: absolute;
+      min-width: 160px;
+      }
+      .dropdown-content a {
+      float: none;
+      color: white;
+      padding: 12px 16px;
+      text-decoration: none;
+      background-color: #333333;
+      display: block;
+      font-family: Sans-serif;
+      text-align: left;
+      }
+      .dropdown-content a:hover {
+      }
+      .dropdown:hover .dropdown-content {
+      display: block;
+      }
+      /* The Modal (background) */
+      .modal {
+      display: none; /* Hidden by default */
+      position: fixed; /* Stay in place */
+      z-index: 1; /* Sit on top */
+      padding-top: 100px; /* Location of the box */
+      left: 0;
+      top: 0;
+      width: 100%; /* Full width */
+      height: 100%; /* Full height */
+      overflow: auto; /* Enable scroll if needed */
+      background-color: rgb(0,0,0); /* Fallback color */
+      background-color: rgba(0,0,0,0.9); /* Black w/ opacity */
+      }
+      /* Modal Content (image) */
+      .modal-content {
+      margin: auto;
+      display: block;
+      width: 80%;
+      max-width: 700px;
+      }
+      /* Caption of Modal Image */
+      #caption {
+      margin: auto;
+      display: block;
+      width: 80%;
+      max-width: 700px;
+      text-align: center;
+      color: #ccc;
+      padding: 10px 0;
+      height: 150px;
+      }
+      /* Add Animation */
+      .modal-content, #caption {
+      -webkit-animation-name: zoom;
+      -webkit-animation-duration: 0.6s;
+      animation-name: zoom;
+      animation-duration: 0.6s;
+      }
+      @-webkit-keyframes zoom {
+      from {-webkit-transform:scale(0)}
+      to {-webkit-transform:scale(1)}
+      }
+      @keyframes zoom {
+      from {transform:scale(0)}
+      to {transform:scale(1)}
+      }
+      /* The Close Button */
+      .close {
+      position: absolute;
+      top: 15px;
+      right: 35px;
+      color: #f1f1f1;
+      font-size: 40px;
+      font-weight: bold;
+      transition: 0.3s;
+      }
+      .close:hover,
+      .close:focus {
+      color: #bbb;
+      text-decoration: none;
+      cursor: pointer;
+      }
+      /* 100% Image Width on Smaller Screens */
+      @media only screen and (max-width: 700px){
+      .modal-content {
+      width: 100%;
+      }
+      }
+    script(type='text/javascript').     
+      $(document).ready(function() {
+      var browserflag=0;
+      if( navigator.userAgent.indexOf("Chrome") != -1 )
+      {
+      //alert("Chrome");
+      //browserflag=1;
+      }else{
+      $("#warning").show();
+      }
+      });
+  body(style='align-items: center; background-color: #a5e6e2; ')
+   form(method='post')
+    table(style='width: 90%; ', align='center')
+      tbody
+        tr
+          td(colspan='3')
+            ul
+              li
+                img(src='img/enability_logo.png', alt='logo', width='60')
+              li
+                a(href='/') Home
+              li
+                a(href='/teachers/aboutkavi') About KAVI+
+              li
+                a(href='https://www.youtube.com/watch?v=8bCu9aztn3g&feature=youtu.be', target='_blank') Video
+              li
+                a(href='Usermanual_kaviPlus.pdf', target='_blank') User Manual
+              li
+                a(href='/teachers/aboutus') About Us
+              li
+                a(href='https://docs.google.com/forms/d/e/1FAIpQLSe3benEBfDyFT1f0yiGo1v9jo0t0yAS7zMLxRGFuyjtnrMDEA/viewform', target='_blank') Feedback
+              li
+                a(href='/teachers/contactus') Contact Us
+              li
+               a(href='/teachers/viewreport', target='_blank') Our Clients
+              li
+               a(href='#', onClick='imgg()') My Users
+               #myModal.modal
+                span.close ×
+                img#img01.modal-content
+              li
+                a(href='https://docs.google.com/forms/d/e/1FAIpQLSdJ-NVA5CdHEs6AtdO4ncQ2gpv7IKpfYt_IsQ0Ya3k1PVPzyg/viewform?usp=pp_url', target='_blank') Register for Demo
+        tr
+         td(colspan='3', align='center')
+          h2(id='warning', style='color: red; display:none;') This website is Fully Functional with Google Chrome.
+        tr
+          td
+            img(src='img/background.jpg', width='500', height='500')
+          td
+           &nbsp; &nbsp; &nbsp; &nbsp;
+          td(align='center')
+            form(action='/action_page.php', style='max-width: 500px; margin: auto; align-items: center;')
+              div
+                // <p style="font-size:140%; text-align: center; color:whitesmoke;">Welcome To KAVI+</p>
+                p(style='font-size:130%; text-align: justify; color:black;')
+                  | KAVI+, a software for teachers to create picture-based digital lessons and exercises for your children
+              .card(align-items='center')
+                p(style='font-size:100%; font-weight: bold; text-align: center; color:black ; ') Teacher Login
+                .input-container
+                  i.fa.fa-envelope.icon
+                  input.input-field(type='email', id='username', placeholder='Email', name='username', required='')
+                .input-container
+                  i.fa.fa-key.icon
+                  input.input-field(type='password', id='password', name='password', placeholder='Password', required='')
+                .text-container(style='background-color: #f1f1f1; padding-top: 3px;')
+                  span.psw
+                    | Forgot 
+                    a(href='/teachers/resetpassword') password?
+                .text-container(style='background-color: #f1f1f1; padding-top: 3px;')
+                  span.psw
+                    | Verification 
+                    a(href='/teachers/resendemailverification', style='color:black ; ') Resend Link
+                button.btn(type='submit', formaction='/teachers/login') Login
+                .input-container(style='background-color: #f1f1f1; padding-top: 10px; align-items: left;')
+                  span.psw New Teacher? Click Here-> 
+                  button.registerbtn(type='submit', formaction='/teachers/teacherregistration', formnovalidate='') Register Here
+            .cardstud
+              p(style='font-size:100%; font-weight: bold; text-align: center; color:black ; ') Student Login
+              button.btn(type='submit', formaction='/students/studentlogintext' , formnovalidate='') Student Login
+    footer
+     p(class='text-center', style='color:black; font-size: 20px; font-weight:bold; text-align: center; font-family:verdana') © Enability Foundation for Rehabilitation.    
+    script.
+      // Get the modal
+      var modal = document.getElementById("myModal");
+      var modalImg = document.getElementById("img01");
+      var captionText = document.getElementById("caption");
+      function imgg() {
+      modal.style.display = "block";
+      modalImg.src = "KAVI+_Community_Feb22.png";
+      //modalImg.alt = this.alt;
+      }
+      // Get the image and insert it inside the modal - use its "alt" text as a caption
+      // Get the <span> element that closes the modal
+      // Get the <span> element that closes the modal
+      var span = document.getElementsByClassName("close")[0];
+      // When the user clicks on <span> (x), close the modal
+      span.onclick = function() {
+      modal.style.display = "none";
+      }
+      window.onclick = function(event) {
+       if (event.target == modal) {
+        modal.style.display = "none";
+       }
+      }

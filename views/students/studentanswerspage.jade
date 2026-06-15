@@ -1,0 +1,182 @@
+doctype html
+html
+ head
+    title Student Login. How to login as a student
+    meta(name='description' content='The students can login using the teachers email id and the user-id and password assigned to them. They can view lessons and take exercises for those lessons')
+    meta(name='keywords' content='Enability Foundation, Teachers, disabilities, kavi, digital lessons, online lessons, picture-based-lessons, school lessons, students')
+    meta(name='author' content='Enability Foundation for Rehabilitation')
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js')
+    script(src="javascript-logical-and-operator-example1.js")
+    script(src='https://code.responsivevoice.org/responsivevoice.js')
+    script(src='http://code.jquery.com/jquery-git2.js')
+    script(src='https://code.jquery.com/jquery-2.1.4.min.js')
+    script(src='https://code.responsivevoice.org/responsivevoice.js?key=abCLAYcZ')
+    //script(src='https://code.responsivevoice.org/responsivevoice.js?key=0q5qpf6j')
+    script(type='text/javascript').
+     $(document).ready(function() {
+     var nextflag = '#{lastpageflag}';
+     var prevflag = '#{resprevflag}';
+     var studentSC = '#{studentSC}';
+     var studentBG = '#{studentBG}';
+     var studentTC = '#{studentTC}';
+     var studentTS = '#{studentTS}';
+     if (nextflag == 1){
+      $('#resnextexe').hide();
+      }
+      if (prevflag == 1){
+      $('#resprevexe').hide();
+      }
+      var voiceover = sessionStorage.getItem("voiceover");
+      var studentOM = '#{studentOM}';
+      //alert(studentOM);
+      var count = 1;
+      function startTimer(){
+       function transition() {
+        //alert(count);
+        if(count == 1) {
+          $("#resnextexe").css("background-color","");
+          $('#resprevexe').css("background-color",studentSC);
+          //msg =  $('#questext').text();
+          msg = "Previous";
+          //alert(msg);
+          if(prevflag == 1){
+          count = 2;
+          }else{
+            if(responsiveVoice.isPlaying()) {
+                //console.log("I hope you are listening");
+            }else{
+            responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+            count = 2;}});
+            }
+          
+          }
+          flag = 1;
+        } else if(count == 2) {
+          $('#resprevexe').css("background-color","");
+          $('#exitexe').css("background-color",studentSC);
+          //document.getElementById("opt1").style.borderColor = studentSC;
+          //alert(studentSC);
+          msg =  "Exit";
+          //alert(msg);
+          if(responsiveVoice.isPlaying()) {
+              //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+          msgonend();}});
+          }
+          function msgonend() {
+           if(nextflag == 1){
+           count = 1;
+           }else{
+           count = 3;
+           }
+          }        
+          flag = 2;
+        } else if(count == 3) {
+          $('#exitexe').css("background-color","");
+          $('#resnextexe').css("background-color",studentSC);
+          //document.getElementById("opt1").style.borderColor = studentSC;
+          //alert(studentSC);
+          msg =  "Next";
+          //alert(msg);
+          if(responsiveVoice.isPlaying()) {
+              //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+          count = 1;}});
+          }
+                
+          flag = 3;
+        } 
+
+
+      }
+      setInterval(transition, 3000);
+      }
+      if(studentOM == 1){
+       startTimer();
+      }
+      $(document).click(function() {
+      //alert(flag);//prabha to check
+      if(flag == 1){
+      document.getElementById('resprevexe').click();
+      }else if(flag == 2){
+      document.getElementById('exitexe').click();
+      }else if(flag == 3){
+      document.getElementById('resnextexe').click();
+      }      
+      //alert("button clicked");
+      });
+      //alert(exercisename);
+      });
+     meta(name='viewport', content='width=device-width, initial-scale=1')
+body
+ form(action='/users/studentanswerspage', method='post')
+  body 
+   table(align='center',cellspacing='10px')
+    tbody
+     tr
+      td(align='center', colspan='3')
+       h2(align='center') Lesson Name: #{data['lessonname_fk']}
+     tr
+      td(align='center', colspan='3')
+       h2(align='center') Exercise Name: #{data['exercisename_fk']}
+     tr
+      td
+      td(align='center')
+       textarea(type="hidden", name='filepath', cols='30', rows='2') #{data['questiontext']}
+      td(align='center')
+       img(src="#{data['questionimage']}", id="quesimage", type='file',name='quesimage', width='200',height='200', border='2')
+     tr
+      td(align='center', colspan='6')
+       table(cellspacing='30px')
+        tbody
+         tr
+          td(colspan='3')
+           h2(align='center') Correct Answer
+          td(colspan='3')
+           h2(align='center') Student Answer
+         tr
+          td(align='left', colspan='3')
+           if answeroption == 1
+            img(src="#{data['option1image']}", id="option1image", type='file',name='option1image', width='200',height='200', border='2') 
+           else if answeroption == 2
+            img(src="#{data['option2image']}", id="option2image", type='file',name='option1image', width='200',height='200', border='2')
+           else if answeroption == 3
+            img(src="#{data['option3image']}", id="option3image", type='file',name='option1image', width='200',height='200', border='2')
+           else if answeroption == 4
+            img(src="#{data['option4image']}", id="option4image", type='file',name='option1image', width='200',height='200', border='2')
+          td(align='right', colspan='3')
+           if studentoption == 1
+            img(src="#{data['option1image']}", id="option1image", type='file',name='option1image', width='200',height='200', border='2')
+           else if studentoption == 2
+            img(src="#{data['option2image']}", id="option2image", type='file',name='option1image', width='200',height='200', border='2')
+           else if studentoption == 3
+            img(src="#{data['option3image']}", id="option3image", type='file',name='option1image', width='200',height='200', border='2')
+           else if studentoption == 4
+            img(src="#{data['option4image']}", id="option4image", type='file',name='option1image', width='200',height='200', border='2')
+
+     tr
+      td
+       textarea(name='flag', id='flag', style='display:none;') #{lastpageflag}
+   table(align='center', colspan='3')
+    tbody
+     tr
+      td
+       button.btn.btn-primary.btn-lg(type='submit', id='resprevexe', formaction='resprevexepg') PREVIOUS
+      td
+       button.btn.btn-primary.btn-lg(type='submit', id='exitexe', formaction='resexitexerpg') EXIT
+      td
+       button.btn.btn-primary.btn-lg(type='submit', id='resnextexe', formaction='resnextexepg') NEXT

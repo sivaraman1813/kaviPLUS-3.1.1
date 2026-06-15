@@ -1,0 +1,25 @@
+doctype html
+html
+  head
+    title Add Exercises, Teacher can add exercises to the lesson.
+    meta(name='description' content='Teacher can add exercises to the lesson. They can choose from four types of exercises')
+    meta(name='keywords' content='Enability Foundation, Teachers, disabilities, kavi, digital lessons, online lessons, picture-based-lessons, questions, exercises, objective-type questions, fill-in-the-blanks, school lessons ')
+    meta(name='author' content='Enability Foundation for Rehabilitation')
+    // Bootstrap core CSS
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    script(src='lib/jquery/jquery-1.7.1.min.js')    
+    script(src='lib/bootstrap/js/bootstrap.min.js')
+    link(href='/stylesheets/style.css', rel='stylesheet')
+  body
+    nav.navbar.navbar-inverse
+      .container
+        .navbar-header
+    .container
+      != messages()
+      block content
+    hr
+    footer
+     p(class='text-center', style='color:black; text-align:center; font-size: 20px; font-weight:bold; font-family:verdana') © Enability Foundation for Rehabilitation.
+    // /container
+    

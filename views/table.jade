@@ -1,0 +1,35 @@
+doctype html
+    h2 NodeJs MongoDB example - View Insert, Update, Delete records
+    .success
+    .error
+    form(id='form1' action='/users/table' method= 'post')
+      input#id(type='hidden', name='id', value='')
+      table
+        tr
+          td(style='text-align: center')
+            input#product_name(type='text', name='product_name', placeholder='Product Name', value='')
+            | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            input#price(type='text', name='price', placeholder='Price', value='')
+            | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            input#category(type='text', name='category', placeholder='Category', value='')
+            | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            input#subbtn(type='submit', name='sub', value='Add Product')
+    table
+      tbody
+        tr
+          th ID
+          th Student Name
+          th Username
+          th Password
+          th Age
+        if data.length
+         each item in data
+          tr
+            td #{item['_id']}
+            td #{item['name']}
+            td #{item['username']}
+            td #{item['password']}
+            td
+               a.editlink(href='javascript:void(0)', data-id='#{item["_id"]}') Edit
+               | &nbsp;&nbsp;
+               a(href='/delete?id=#{item["_id"]}', onclick='return confirm("You are going to delete this record. Continue?")') Delete

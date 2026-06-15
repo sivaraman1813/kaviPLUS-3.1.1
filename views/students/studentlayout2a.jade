@@ -1,0 +1,367 @@
+doctype html
+html(lang='en')
+  head
+    title Student Login. How to login as a student
+    meta(name='description' content='The students can login using the teachers email id and the user-id and password assigned to them. They can view lessons and take exercises for those lessons')
+    meta(name='keywords' content='Enability Foundation, Teachers, disabilities, kavi, digital lessons, online lessons, picture-based-lessons, school lessons, students')
+    meta(name='author' content='Enability Foundation for Rehabilitation')
+    link(href='/stylesheets/bootstrapstudent.css', rel='stylesheet')
+    link(href='/stylesheets/stylestudent.css', rel='stylesheet')
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(type='text/javascript').
+    script(src='includes/jquery-1.6.2.js', type='text/javascript')
+    script(src='https://code.jquery.com/jquery-1.10.2.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.3/jquery-ui.min.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js')
+    script(src="javascript-logical-and-operator-example1.js")
+    script(src='https://code.responsivevoice.org/responsivevoice.js')
+    script(src='http://code.jquery.com/jquery-git2.js')
+    script(src='https://code.jquery.com/jquery-2.1.4.min.js')
+    script(src='https://code.responsivevoice.org/responsivevoice.js?key=abCLAYcZ')
+    //script(src='https://code.responsivevoice.org/responsivevoice.js?key=0q5qpf6j')
+    script(type='text/javascript').
+      var counter = 0;
+      var str=".jpg";
+      var temp;
+      var path;
+      var flag = 0;
+      $(document).ready(function() {
+      var browserflag=0;
+      var nxtflag = '#{nxtflag}';
+      var prevflag = '#{prevflag}';
+      var studentSC = '#{studentSC}';
+      var studentBG = '#{studentBG}';
+      var studentTC = '#{studentTC}';
+      var studentTS = '#{studentTS}';
+      var playing;
+      //alert(prevflag);
+      var voiceover = sessionStorage.getItem("voiceover");
+      document.getElementById("layout2").style.fontSize = studentTS;
+      document.getElementById("layout2").style.color = studentTC;
+      document.getElementById("exit2").style.fontSize = studentTS;
+      var toptext = $.trim($("#toptext").text());
+      var middletext = $.trim($("#middletext").text());
+      var middletext1 = $.trim($("#middletext1").text());
+      var bottomtext = $.trim($("#bottomtext").text());
+      if( navigator.userAgent.indexOf("Chromium") != -1 )
+      {
+      //alert("Chrome");
+      browserflag=1;
+      }else if( navigator.userAgent.indexOf("Firefox") != -1 )
+      {
+      //alert("Chrome");
+      browserflag=1;
+      }else{
+      browserflag=0;
+      }
+      if(toptext == ""){
+      //alert("hi");
+      $('#toptext').hide();
+      }
+      if(bottomtext == ""){
+      //alert("hi");
+      $('#bottomtext').hide();
+      }
+      if (nxtflag == 0){// Prabha to check
+      //alert("hi");
+      $('#next2').hide();
+      }else{
+      document.getElementById("next2").style.fontSize = studentTS;
+      }
+      if (prevflag == 1){// Prabha to check
+      //alert("hi");
+      $('#prev2').hide();
+      }else{
+      document.getElementById("prev2").style.fontSize = studentTS;
+      }
+      //alert('#{nxtflag}');
+      var msg;
+      var u1 = new SpeechSynthesisUtterance();
+      u1.lang = 'en-US';
+      u1.pitch = 1;
+      u1.rate = 1;
+      //u1.voice = voices[10];
+      u1.voiceURI = 'native';
+      u1.volume = 1;     
+      var myVar;
+      $(document).click(function() {
+      //alert(flag);//prabha to check
+      if(flag == 1){
+      document.getElementById('prev2').click();
+      }else if(flag == 2){
+      document.getElementById('exit2').click();
+      }else if(flag == 3){
+      document.getElementById('next2').click();
+      }
+      
+      //alert("button clicked");
+      });
+      var studentOM = '#{studentOM}';
+      var count = 1;
+      function startTimer(){
+      function transition() {
+        //alert(count);
+        if(count == 1) {
+          $("#next2").css("background-color","");
+          $('#pagetitle').css("background-color",studentSC);
+          msg =  $('#pagetitle').text();
+          u1.text = msg;
+          document.getElementById('pgt2').play();
+          playing = false;
+
+          $('#pgt2').on('playing', function() {
+             playing = true;
+             // disable button/link
+          });
+          $('#pgt2').on('ended', function() {
+             playing = false;
+             //alert("ended");
+             if(toptext == ""){
+             $("#pagetitle").css("background-color","");
+             count = 3;
+             }else{
+             count = 2;
+             }
+             // enable button/link
+          });
+          
+        } else if(count == 2) {
+          $('#pagetitle').css("background-color","");
+          $('#toptext').css("background-color",studentSC);
+          msg =  $('#toptext').text();
+          u1.text = msg;
+          document.getElementById('tt2').play();
+          playing = false;
+
+          $('#tt2').on('playing', function() {
+             playing = true;
+             // disable button/link
+          });
+          $('#tt2').on('ended', function() {
+             playing = false;
+             //alert("ended");
+             count = 3;
+             // enable button/link
+          });
+
+        } else if(count == 3) {
+          $('#toptext').css("background-color","");
+          $('#middletext').css("background-color",studentSC);
+          msg =  $('#middletext').text();
+          document.getElementById('ic21').play();
+          playing = false;
+
+          $('#ic21').on('playing', function() {
+             playing = true;
+             // disable button/link
+          });
+          $('#ic21').on('ended', function() {
+             playing = false;
+             //alert("ended");
+             count = 4;
+          });       
+          
+        } else if(count == 4) {
+          $('#middletext').css("background-color","");
+          $('#middletext1').css("background-color",studentSC);
+          msg =  $('#middletext1').text();
+          u1.text = msg;
+          msg =  $('#bottomtext1').text();
+          document.getElementById('ic22').play();
+          playing = false;
+
+          $('#ic22').on('playing', function() {
+             playing = true;
+             // disable button/link
+          });
+          $('#ic22').on('ended', function() {
+           playing = false;
+           if((bottomtext == "")&&(prevflag == 1)){
+           $('#middletext1').css("background-color","");
+           count = 7;
+           }else if((bottomtext == "")&&(prevflag == 0)){
+           $('#middletext1').css("background-color","");
+           count = 6;
+           }else{
+           count = 5;
+           }
+          });
+          
+        } else if(count == 5) {
+          $('#middletext1').css("background-color","");
+          $('#bottomtext').css("background-color",studentSC);
+          msg =  $('#bottomtext').text();
+          u1.text = msg;
+          document.getElementById('bt2').play();
+          playing = false;
+
+          $('#bt2').on('playing', function() {
+             playing = true;
+             // disable button/link
+          });
+          $('#bt2').on('ended', function() {
+           playing = false;
+           if(prevflag == 1){
+           $('#bottomtext').css("background-color","");
+           count = 7;
+           }else{
+           count = 6;
+           }
+          });
+          
+        } else if(count == 6) {
+          $('#bottomtext').css("background-color","");
+          $("#prev2").css("background-color",studentSC);
+          u1.text = 'Previous';
+          flag = 1;
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak('Previous', voiceover, {onend: function() {//alert("ended"); 
+          count = 7;}});
+          }
+         
+        } else if(count == 7) {
+          $("#prev2").css("background-color","");
+          $("#exit2").css("background-color",studentSC);
+          u1.text = 'EXIT';
+          flag = 2;
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak('EXIT', voiceover, {onend: function() {//alert("ended"); 
+          msgonend();}});
+          }
+          function msgonend() {
+           if (nxtflag == 0){
+           $("#exit2").css("background-color","");
+           count = 1;
+           }else{
+           count = 8;
+           }
+          }
+          
+        } else if(count == 8) {
+          $("#exit2").css("background-color","");
+          $("#next2").css("background-color",studentSC);
+          u1.text = 'Next';
+          flag = 3;
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak('Next', voiceover, {onend: function() {//alert("ended"); 
+          count = 1;}});
+          }
+          
+        }
+      }
+      setInterval(transition, 4000);
+      }
+      if(studentOM == 1){
+       startTimer();
+      }
+      });
+      meta(name='viewport', content='width=device-width, initial-scale=1')
+    style.
+      mark {
+      background-color: yellow;
+      }
+  body(bgcolor=studentBG, id='layout2')
+   form(action='/students/studentlayout2', id='tempname', name='tempname', method='post')
+    body
+      table(align='center', cellspacing='20')
+       tbody
+        tr
+         td
+          &nbsp;
+        tr
+         td(align='center', colspan='3')
+          h2 Lesson Name: #{data['lessonname_fk']}
+        tr
+         td
+          &nbsp;
+        tr
+         td(align='center', colspan='3')
+          label(id='pagetitle', name='pagetitle') #{data['pagetitle']}
+        tr
+         td
+          &nbsp;
+        tr
+         td(align='center', colspan='3')
+          label(name='toptext', id='toptext') #{data['toptext']} 
+        tr
+         td
+          &nbsp;
+        tr
+         td(align='center')
+          img(src="#{stuimgsplit}", id="picture", type='file',name='imagepath', width='300',height='300', border='2') 
+         td
+          &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+         td(align='center')
+          img(src="#{stuimgsplit2}", id="picture2", type='file',name='imagepath', width='300',height='300', border='2') 
+        tr
+         td
+          &nbsp;
+        tr
+         td(align='center')
+          label(name='middletext', id='middletext') #{stutextsplit}
+         td
+          &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+         td(align='center')
+          label(name='middletext1', id='middletext1') #{stutextsplit2}
+        tr
+         td
+          &nbsp;
+        tr
+         td(align='center', colspan='3')
+          label(name='bottomtext', id='bottomtext') #{data['bottomtext']}
+        tr
+         td
+          audio(controls='', id='pgt2', style='display:none;')
+           source(src='../../../audio/#{f1}', type='audio/mpeg')
+        tr
+         td
+          audio(controls='', id='tt2', style='display:none;')
+           source(src='../../../audio/#{f2}', type='audio/mpeg')
+        tr
+         td
+          audio(controls='', id='ic21', style='display:none;')
+           source(src='../../../audio/#{f3}', type='audio/mpeg')
+        tr
+         td
+          audio(controls='', id='ic22', style='display:none;')
+           source(src='../../../audio/#{f4}', type='audio/mpeg')
+        tr
+         td
+          audio(controls='', id='bt2', style='display:none;')
+           source(src='../../../audio/#{f5}', type='audio/mpeg')
+      table(cellspacing='10',  align='center')
+       tbody
+        tr
+         td
+          input(name='studentOM', id='studentOM', value="#{studentOM}", style='display:none;') 
+        tr
+         td
+          &nbsp;
+        tr
+         td
+          button(type='submit', id='prev2', formaction='prevlayout2') PREVIOUS
+         td
+          &nbsp;
+         td
+          button(type='submit', id='exit2', formaction='exitlayout2') EXIT
+         td
+          &nbsp;
+         td
+          button(type='submit', id='next2', formaction='nextlayout2') NEXT

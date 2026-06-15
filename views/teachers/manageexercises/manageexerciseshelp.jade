@@ -1,0 +1,104 @@
+doctype html
+html
+  head
+    script(src='lib/jquery/jquery-1.7.1.min.js')    
+    script(src='lib/bootstrap/js/bootstrap.min.js')
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    meta(name='viewport' content='width=device-width, initial-scale=1')
+  body(style='background-color: #a5e6e2')
+    h1(style='text-align: center') Help for Manage Exercises!!!
+    .slideshow-container
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h1.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h2.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h3.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h4.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h5.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h6.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h7.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h8.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h9.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h10.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h11.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h12.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h13.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h14.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h15.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h16.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h17.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h18.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h19.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h20.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h21.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/manageexercises/h22.jpg' style='width:100%')
+      a.prev(onclick='plusSlides(-1)') ❮
+      a.next(onclick='plusSlides(1)') ❯
+    br
+    div(style='text-align:center')
+      span.dot(onclick='currentSlide(1)')
+      span.dot(onclick='currentSlide(2)')
+      span.dot(onclick='currentSlide(3)')
+      span.dot(onclick='currentSlide(4)')
+      span.dot(onclick='currentSlide(5)')
+      span.dot(onclick='currentSlide(6)')
+      span.dot(onclick='currentSlide(7)')
+      span.dot(onclick='currentSlide(8)')
+      span.dot(onclick='currentSlide(9)')
+      span.dot(onclick='currentSlide(10)')
+      span.dot(onclick='currentSlide(11)')
+      span.dot(onclick='currentSlide(12)')
+      span.dot(onclick='currentSlide(13)')
+      span.dot(onclick='currentSlide(14)')
+      span.dot(onclick='currentSlide(15)')
+      span.dot(onclick='currentSlide(16)')
+      span.dot(onclick='currentSlide(17)')
+      span.dot(onclick='currentSlide(18)')
+      span.dot(onclick='currentSlide(19)')
+      span.dot(onclick='currentSlide(20)')
+      span.dot(onclick='currentSlide(21)')
+      span.dot(onclick='currentSlide(22)')
+    script.
+      var slideIndex = 1;
+      showSlides(slideIndex);
+      function plusSlides(n) {
+      showSlides(slideIndex += n);
+      }
+      function currentSlide(n) {
+      showSlides(slideIndex = n);
+      }
+      function showSlides(n) {
+      var i;
+      var slides = document.getElementsByClassName("mySlides");
+      var dots = document.getElementsByClassName("dot");
+      if (n > slides.length) {slideIndex = 1}
+      if (n < 1) {slideIndex = slides.length}
+      for (i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";
+      }
+      for (i = 0; i < dots.length; i++) {
+      dots[i].className = dots[i].className.replace(" active", "");
+      }
+      slides[slideIndex-1].style.display = "block";
+      dots[slideIndex-1].className += " active";
+      }

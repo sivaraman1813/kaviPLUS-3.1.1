@@ -1,0 +1,525 @@
+doctype html
+html
+ head
+    title Student Login. How to login as a student
+    meta(name='description' content='The students can login using the teachers email id and the user-id and password assigned to them. They can view lessons and take exercises for those lessons')
+    meta(name='keywords' content='Enability Foundation, Teachers, disabilities, kavi, digital lessons, online lessons, picture-based-lessons, school lessons, students')
+    meta(name='author' content='Enability Foundation for Rehabilitation')
+    //link(href='/stylesheets/bootstrapstudent.css', rel='stylesheet')
+    link(href='/stylesheets/stylestudent.css', rel='stylesheet')  
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(type='text/javascript', src='jquery-2.1.0.js') 
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js') 
+    script(src="javascript-logical-and-operator-example1.js")
+    script(src='https://code.responsivevoice.org/responsivevoice.js')
+    script(src='http://code.jquery.com/jquery-git2.js')
+    script(src='https://code.jquery.com/jquery-2.1.4.min.js')
+    script(src='https://code.responsivevoice.org/responsivevoice.js?key=abCLAYcZ')
+    //script(src='https://code.responsivevoice.org/responsivevoice.js?key=0q5qpf6j')
+    script(type='text/javascript').
+     $(document).ready(function() {
+     var browserflag=0;
+     var exernextflag = '#{exernextflag}';
+     var exerprevflag = '#{exerprevflag}';
+     var studentSC = '#{studentSC}';
+     //alert(studentSC);
+     var studentBG = '#{studentBG}';
+     var studentTC = '#{studentTC}';
+     var studentTS = '#{studentTS}';
+     var voiceover = sessionStorage.getItem("voiceover");
+     document.getElementById("bothsidepage").style.fontSize = studentTS;
+     document.getElementById("bothsidepage").style.color = studentTC;
+     document.getElementById("exitimages").style.fontSize = studentTS;
+     document.getElementById("nextimages").style.fontSize = studentTS;
+     var answerflag1=false;
+     var answerflag2=false;
+     var answerflag3=false;
+     var answerflag4=false;
+     var answerflag6=false;
+
+     if( navigator.userAgent.indexOf("Chromium") != -1 )
+     {
+     //alert("Chrome");
+     browserflag=1;
+     }else{
+     browserflag=0;
+     }
+     if(exerprevflag==1){
+     $("#previmages").hide();
+     }else{
+     document.getElementById("previmages").style.fontSize = studentTS;
+     }
+      //alert(exercisename);
+     var msg;
+     var u1 = new SpeechSynthesisUtterance();
+     u1.lang = 'en-US';
+     u1.pitch = 1;
+     u1.rate = 1;
+     //u1.voice = voices[10];
+     u1.voiceURI = 'native';
+     u1.volume = 1;     
+     var studentOM = '#{studentOM}';
+     var ans = [];
+     var index;
+     var myVar;
+     //alert(studentOM);
+     //alert(answerflag);
+     var count = 1;
+     function startTimer(){
+      function transition() {
+        //alert(count);
+        if(count == 1) {
+          flag = 1;
+          resetcolors();
+          $('#nextimages').css("background-color","");
+          answerflag6 = false;
+          document.getElementById("ques1image").style.borderColor = studentSC;
+          u1.text = "Option 1";
+          msg = "Question A";
+          //alert(msg);
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+          msgonend();}});
+          }
+          function msgonend() {
+           if(answerflag1==true){
+           count = 5;
+           }else{
+           count = 2;
+           }
+           
+           //alert("msg");
+          }
+        } else if(count == 2) {
+          flag = 2;
+          document.getElementById("ques1image").style.borderColor = "";
+          document.getElementById("ques2image").style.borderColor = studentSC;
+          msg = "Question B";
+          //alert(msg);
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+          msgonend();}});
+          }
+          function msgonend() {
+           if(answerflag2==true){
+           count = 5;
+           }else{
+           count = 3;
+           }
+           
+          }                  
+        } else if(count == 3) {
+          flag = 3;
+          document.getElementById("ques2image").style.borderColor = "";
+          document.getElementById("ques3image").style.borderColor = studentSC;
+          msg = "Question C";
+          //alert(msg);
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+          msgonend();}});
+          }
+          function msgonend() {
+           if(answerflag3==true){
+           count = 5;
+           }else{
+           count = 4;
+           }
+          }
+          
+        } else if(count == 4) {
+          flag = 4;
+          document.getElementById("ques3image").style.borderColor = "";
+          document.getElementById("ques4image").style.borderColor = studentSC;
+          msg = "Question D";
+          //alert(msg);
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+          msgonend();}});
+          }
+          function msgonend() {
+           if(answerflag4==true){
+           count = 5;
+           }else if(exerprevflag == 1){
+           document.getElementById("ques4image").style.borderColor = "";
+           count = 10;           
+           }else{
+           count = 9;
+           }
+          }          
+        } else if(count == 5) {       
+          document.getElementById("opt1image").style.borderColor = studentSC;
+          msg =  "option A";
+          u1.text = msg;
+          //alert(msg);
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+          msgonend();}});
+          }
+          function msgonend() {
+           if (answerflag6 == true){
+           count = 1;     
+           }else{
+           count = 6;
+           } 
+          } 
+          flag = 5;
+        } else if(count == 6) {
+          document.getElementById("opt1image").style.borderColor = "";
+          document.getElementById("opt2image").style.borderColor = studentSC;
+          msg =  "option B";
+          u1.text = msg;
+          //alert(msg);
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+          msgonend();}});
+          }
+          function msgonend() {
+           if (answerflag6 == true){
+           count = 1;   
+           }else{
+           count = 7; 
+           }            
+          } 
+          flag = 6;
+        } else if(count == 7) {
+           document.getElementById("opt2image").style.borderColor = "";
+           document.getElementById("opt3image").style.borderColor = studentSC;
+           msg =  "option C";
+           u1.text = msg;
+           //alert(msg);
+           if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+           responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+           msgonend();}});
+           }
+           function msgonend() {
+            if(answerflag6 == true){
+            count = 1;  
+            }else{
+            count = 8; 
+            } 
+           }  
+           flag = 7;
+        } else if(count == 8) {
+          document.getElementById("opt3image").style.borderColor = "";
+          document.getElementById("opt4image").style.borderColor = studentSC;
+          msg =  "option D";
+          u1.text = msg;
+          //alert(msg);
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+          msgonend();}});
+          }
+          function msgonend() {
+           if(answerflag6 == true){
+           count = 1;    
+           }else{
+           document.getElementById("opt1image").style.borderColor = studentSC;
+           count = 5;  
+           } 
+          }
+          flag = 8;
+        } else if(count == 9) {
+          $('#ques4image').css("background-color","");
+          $('#previmages').css("background-color",studentSC);
+          msg = "Previous";
+          //alert(msg);
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+          count = 10;}});
+          }          
+          
+          flag = 9;
+        } else if(count == 10) {
+          $('#previmages').css("background-color","");
+          $('#exitimages').css("background-color",studentSC);
+          msg = "Exit";
+          //alert(msg);
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+          count = 11;}});
+          }
+          
+          flag = 10;
+        } else if(count == 11) {
+          $('#exitimages').css("background-color","");
+          $('#nextimages').css("background-color",studentSC);
+          msg = "Next";
+          //alert(msg);
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+          count = 1;}});
+          }
+          
+          flag = 11;
+        }
+      }
+      setInterval(transition, 4000);
+      }
+      if(studentOM == 1){
+       count = 1;
+       startTimer();
+      }
+   
+      $(document).click(function() {
+      //alert(flag);//prabha to check
+      if(flag == 1){
+      count = 5;
+      answerflag1=true;
+      answerflag2=false;
+      answerflag3=false;
+      answerflag4=false;
+      index = 0;
+      valind = "A";
+      //jQuery("textarea[name='selectedanswer']").val("1");
+      //$("#opt1").css("background-color","#008000");
+      document.getElementById("ques1image").style.borderColor = studentSC;
+      document.getElementById("ques2image").style.borderColor = "";
+      document.getElementById("ques3image").style.borderColor = "";
+      document.getElementById("ques4image").style.borderColor = "";
+      }else if(flag == 2){
+      count = 5;
+      answerflag2=true;
+      answerflag1=false;
+      answerflag3=false;
+      answerflag4=false;
+      index = 1;
+      valind = "B";
+      //jQuery("textarea[name='selectedanswer']").val("2");
+      document.getElementById("ques1image").style.borderColor = "";
+      document.getElementById("ques2image").style.borderColor = studentSC;
+      document.getElementById("ques3image").style.borderColor = "";
+      document.getElementById("ques4image").style.borderColor = "";
+      }else if(flag == 3){
+      count = 5;
+      index = 2;
+      valind = "C";
+      answerflag3=true;
+      answerflag1=false;
+      answerflag2=false;
+      answerflag4=false;
+      //jQuery("textarea[name='selectedanswer']").val("3");
+      document.getElementById("ques1image").style.borderColor = "";
+      document.getElementById("ques2image").style.borderColor = "";
+      document.getElementById("ques3image").style.borderColor = studentSC;
+      document.getElementById("ques4image").style.borderColor = "";
+      }else if(flag == 4){
+      count = 5;
+      index = 3;
+      valind = "D";
+      answerflag4=true;
+      answerflag1=false;
+      answerflag2=false;
+      answerflag3=false;
+      //jQuery("textarea[name='selectedanswer']").val("4");
+      document.getElementById("ques1image").style.borderColor = "";
+      document.getElementById("ques2image").style.borderColor = "";
+      document.getElementById("ques3image").style.borderColor = "";
+      document.getElementById("ques4image").style.borderColor = studentSC;
+      }else if(flag == 5){
+      ans[index] = 'A';
+      $("#answeroption1").val(valind);
+      //alert(ans);
+      answerflag1=false;
+      answerflag2=false;
+      answerflag3=false;
+      answerflag4=false;
+      answerflag6 = true;
+      //alert(ans);
+      count = 1;
+      document.getElementById("opt1image").style.borderColor = "#FFA500";
+      }else if(flag == 6){
+      ans[index] = 'B';
+      $("#answeroption2").val(valind);
+      //alert(ans);
+      answerflag1=false;
+      answerflag2=false;
+      answerflag3=false;
+      answerflag4=false;
+      answerflag6 = true;
+      count = 1;
+      document.getElementById("opt2image").style.borderColor = "#FFA500";
+      }else if(flag == 7){
+      answerflag1=false;
+      answerflag2=false;
+      answerflag3=false;
+      answerflag4=false;
+      answerflag6 = true;
+      ans[index] = 'C';
+      $("#answeroption3").val(valind);
+      //alert(ans);
+      count = 1;
+      document.getElementById("opt3image").style.borderColor = "#FFA500";
+      }else if(flag == 8){
+      answerflag1=false;
+      answerflag2=false;
+      answerflag3=false;
+      answerflag4=false;
+      answerflag6 = true;
+      ans[index] = 'D';
+      $("#answeroption4").val(valind);
+      //alert(ans);
+      count = 1;
+      document.getElementById("opt4image").style.borderColor = "#FFA500";
+      }else if(flag == 9){
+      document.getElementById('previmages').click();
+      }else if(flag == 10){
+      document.getElementById('exitimages').click();
+      }else if(flag == 11){
+      document.getElementById('nextimages').click();
+      }
+     
+      //alert("button clicked");
+      });
+      });
+      function optimganswer(){
+      //if(studentOM == 0){
+      //alert("hi");
+      var optans = $('#answeroption1 option:selected').val() + $('#answeroption2 option:selected').val() + $('#answeroption3 option:selected').val() + $('#answeroption4 option:selected').val();
+      //alert(optans);
+      jQuery("textarea[name='selectedanswer']").val(optans);
+      //}  
+      }
+      function resetcolors(){
+      document.getElementById("ques1image").style.borderColor = "";
+      document.getElementById("ques2image").style.borderColor = "";
+      document.getElementById("ques3image").style.borderColor = "";
+      document.getElementById("ques4image").style.borderColor = "";
+      document.getElementById("opt1image").style.borderColor = "";
+      document.getElementById("opt2image").style.borderColor = "";
+      document.getElementById("opt3image").style.borderColor = "";
+      document.getElementById("opt4image").style.borderColor = "";      
+      }
+      meta(name='viewport', content='width=device-width, initial-scale=1')
+ body(bgcolor=studentBG, id='bothsidepage')
+   form(method='post')
+    .form-group
+      body
+      table(align='center')
+       tbody
+        tr
+         td(align='center')
+          h2 Lesson Name: #{data['lessonname_fk']}
+        tr
+         td(align='center')
+          h2 Exercise Name: #{data['exercisename_fk']}
+      table(align='center', cellspacing='40px', style='border-spacing: 40px;')
+       tbody
+        tr
+         td
+          label(style='color: #000000; font-size: 25px;') A) &nbsp;
+         td(align='center')
+          img(src="#{stuimgsplit}", id="ques1image", type='file',name='ques1image', width='200',height='200', style='border:10px solid black;')
+         td
+          textarea(type='text', id='imgpath', name='imgpath', style='display:none;', readonly='ro')
+         td
+          img(src="#{data['option1image']}", id="opt1image", type='file',name='opt1image', width='200',height='200', style='border:10px solid black;')
+         td
+          select#answeroption1(style='text-align:center;')
+           option(value='') SEL
+           option(value='A') A
+           option(value='B') B
+           option(value='C') C
+           option(value='D') D
+        tr
+         td
+          &nbsp; 
+        tr
+         td
+          label(style='color: #000000; font-size: 25px;') B) &nbsp;
+         td(align='center')
+          img(src="#{stuimgsplit2}", id="ques2image", type='file',name='ques2image', width='200',height='200', style='border:10px solid black;')
+         td
+          textarea(type='text', id='imgpath1', name='imgpath1', style='display:none;', readonly='ro')
+         td(align='center')
+          img(src="#{data['option2image']}", id="opt2image", type='file',name='opt2image', width='200',height='200', style='border:10px solid black;')
+         td
+          select#answeroption2(style='text-align:center;')
+           option(value='') SEL
+           option(value='A') A
+           option(value='B') B
+           option(value='C') C
+           option(value='D') D
+        tr
+         td
+          &nbsp;  
+        tr
+         td
+          label(style='color: #000000; font-size: 25px;') C) &nbsp;
+         td(align='center')
+          img(src="#{stuimgsplit3}", id="ques3image", type='file',name='ques3image', width='200',height='200', style='border:10px solid black;')
+         td
+          textarea(type='text', id='imgpath2', name='imgpath2', style='display:none;', readonly='ro')
+         td
+          img(src="#{data['option3image']}", id="opt3image", type='file',name='opt3image', width='200',height='200', style='border:10px solid black;')
+         td
+          select#answeroption3(style='text-align:center;')
+           option(value='') SEL
+           option(value='A') A
+           option(value='B') B
+           option(value='C') C
+           option(value='D') D
+        tr
+         td
+          &nbsp;  
+        tr
+         td
+          label(style='color: #000000; font-size: 25px;') D) &nbsp;
+         td(align='center')
+          img(src="#{stuimgsplit4}", id="ques4image", type='file',name='ques4image', width='200',height='200', style='border:10px solid black;')
+         td
+          textarea(type='text', id='imgpath3', name='imgpath3', style='display:none;', readonly='ro')
+         td
+          img(src="#{data['option4image']}", id="opt4image", type='file',name='opt4image', width='200',height='200', style='border:10px solid black;')
+         td
+          select#answeroption4(style='text-align:center;')
+           option(value='') SEL
+           option(value='A') A
+           option(value='B') B
+           option(value='C') C
+           option(value='D') D 
+      tr
+       td
+        textarea(name='selectedanswer', id='selectedanswer', style='display:none;')
+    table(cellspacing='20', align='center', colspan='3')
+     tbody
+      tr
+       td
+        input(name='studentOM', id='studentOM', value="#{studentOM}", style='display:none;') 
+      tr
+       td
+        button(type='submit', id='previmages', formaction='prevexeimages') PREVIOUS
+       td
+        button(type='submit', id='exitimages', formaction='exitexerimages') EXIT
+       td
+        button(type='submit', id='nextimages', onclick='optimganswer()', formaction='nextexeimages') NEXT

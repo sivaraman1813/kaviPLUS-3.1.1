@@ -1,0 +1,56 @@
+doctype html
+html
+  head
+    script(src='lib/jquery/jquery-1.7.1.min.js')    
+    script(src='lib/bootstrap/js/bootstrap.min.js')
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    meta(name='viewport' content='width=device-width, initial-scale=1')
+  body(style='background-color: #a5e6e2')
+    h1(style='text-align: center') Help for Assign Lessons!!!
+    .slideshow-container
+      .mySlides.fade
+        img(src='/img/help/assignlessons/h1.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/assignlessons/h2.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/assignlessons/h3.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/assignlessons/h4.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/assignlessons/h5.jpg' style='width:100%')
+      .mySlides.fade
+        img(src='/img/help/assignlessons/h6.jpg' style='width:100%')
+      a.prev(onclick='plusSlides(-1)') ❮
+      a.next(onclick='plusSlides(1)') ❯
+    br
+    div(style='text-align:center')
+      span.dot(onclick='currentSlide(1)')
+      span.dot(onclick='currentSlide(2)')
+      span.dot(onclick='currentSlide(3)')
+      span.dot(onclick='currentSlide(4)')
+      span.dot(onclick='currentSlide(5)')
+      span.dot(onclick='currentSlide(6)')
+    script.
+      var slideIndex = 1;
+      showSlides(slideIndex);
+      function plusSlides(n) {
+      showSlides(slideIndex += n);
+      }
+      function currentSlide(n) {
+      showSlides(slideIndex = n);
+      }
+      function showSlides(n) {
+      var i;
+      var slides = document.getElementsByClassName("mySlides");
+      var dots = document.getElementsByClassName("dot");
+      if (n > slides.length) {slideIndex = 1}
+      if (n < 1) {slideIndex = slides.length}
+      for (i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";
+      }
+      for (i = 0; i < dots.length; i++) {
+      dots[i].className = dots[i].className.replace(" active", "");
+      }
+      slides[slideIndex-1].style.display = "block";
+      dots[slideIndex-1].className += " active";
+      }

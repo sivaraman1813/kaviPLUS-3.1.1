@@ -1,0 +1,160 @@
+extends layoutpagereorder
+
+block content
+ doctype html
+ html
+  head
+    title HTML Table Row Up And Down
+    meta(charset='windows-1252')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    style.
+      tr{cursor: pointer}
+      .selected{background-color: #F3F978; color: #000;font-weight: bold}
+    style(type='text/css').
+      form{
+      margin: 20px 0;
+      }
+      form input, button{
+      padding: 5px;
+      }
+      table{
+      align: center;
+      margin-bottom: 20px;
+      border-collapse: collapse;
+      font-family: verdana;
+      font-size: 20px;
+      color: black;
+      }
+      table, th, td{
+      border: 1px solid #000000;
+      }
+      table th, table td{
+      padding: 10px;
+      text-align: center;
+      font-family: verdana
+      font-size: 15px
+      }
+  body
+   button.collapsible(type='button', style='margin-left: 75px;') Guidelines
+   .content
+    p(style='color:#000000;')
+      | You can reorder the pages in the lessons.
+    p(style='color:#000000;')
+      | Select the page you want to move up or down by clicking on that row. The row will be highlighted.
+    p(style='color:#000000;')
+      | Click on the Up arrow or Down arrow keys at the bottom part of the table to move the selected page up or down
+    p(style='color:#000000;')
+      | Continue for all pages to be reordered. Once satisfied, click on SUBMIT and the new order will be set.
+    p(style='color:#000000;')
+      | Clicking on BACK will take you back to the Teacher Home page
+   script.
+    var coll = document.getElementsByClassName("collapsible");
+    var i;
+    for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var content = this.nextElementSibling;
+    if (content.style.display === "block") {
+    content.style.display = "none";
+    } else {
+    content.style.display = "block";
+    }
+    });
+    }
+  body
+   form(method='post')
+    .form-group
+     body
+      br
+      h2(align='center', id='lessonname', name='lessonname')
+      h2(align='center') Page Re-ordering(Select the page and re-order using up and down arrow keys)
+      table(align='center', id='table', width='50%')
+       colgroup
+        col(width='50%')
+        col(width='50%')
+        tbody
+         tr
+           th PageName
+           th Page Number
+        if data.length
+         each item in data
+          tr
+            td #{item['pagetitle']}
+            td #{item['pagenumber']}
+            td(id='oid', name='oid', style='display:none;') #{item['_id']}
+        else
+          h2(align='center') No Records
+      br
+      table(align='center', style='border: none;')
+        tbody
+         tr
+          td(colspan='2', style='border:none;')
+           button(type='button', align='center', onclick="upNdown('up');") ↑ 
+           button(type='button', align='center', onclick="upNdown('down');") ↓ 
+         tr
+          td(style='border:none;')
+           button(type="submit", onclick="getSelected()", align='center', id="pagereordertable", formaction='pagereordertable') SUBMIT 
+          td(style='border:none;')
+           button(type='submit', name='lessonorder_back', formaction='lessonorder_back') BACK 
+      textarea(type="hidden", name='temp_order', style='display:none;')
+      textarea(type="hidden", name='temp_order2', style='display:none;')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js')
+    script.
+      var index;  // variable to set the selected row index
+      var arr=[];
+      var lessonname = sessionStorage.getItem("categoryname");
+      $("#lessonname").text(lessonname);
+      jQuery("textarea[name='temp_order2']").val(lessonname);
+      function getSelected()
+      {
+      arr.length = 0
+      var table = document.getElementById("table");
+      for(var i = 1; i < table.rows.length; i++)
+      {
+      var x = table.rows[i].cells[2].innerHTML;
+      //alert(x);
+      arr.push(x);
+      }
+      jQuery("textarea[name='temp_order']").val(arr);
+      //alert(arr);
+      }
+       
+      function getSelectedRow()
+      {
+      var table = document.getElementById("table");
+      for(var i = 1; i < table.rows.length; i++)
+      {
+      table.rows[i].onclick = function()
+      {
+      // clear the selected from the previous selected row
+      // the first time index is undefined
+      if(typeof index !== "undefined"){
+      table.rows[index].classList.toggle("selected");
+      }
+      index = this.rowIndex;
+      this.classList.toggle("selected");
+      };
+      }
+      }
+      getSelectedRow();
+      function upNdown(direction)
+      {
+      var rows = document.getElementById("table").rows,
+      parent = rows[index].parentNode;
+      if(direction === "up")
+      {
+      if(index > 1){
+      parent.insertBefore(rows[index],rows[index - 1]);
+      // when the row go up the index will be equal to index - 1
+      index--;
+      }
+      }
+      if(direction === "down")
+      {
+      if(index < rows.length -1){
+      parent.insertBefore(rows[index + 1],rows[index]);
+      // when the row go down the index will be equal to index + 1
+      index++;
+      }
+      }
+      }

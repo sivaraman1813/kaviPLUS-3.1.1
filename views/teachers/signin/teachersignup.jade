@@ -1,0 +1,87 @@
+extends layoutregistration
+
+block content
+ if errors
+  each error, i in errors
+   div.alert.alert-danger #{error.msg}
+ link(href='/stylesheets/style.css', rel='stylesheet')
+ script.
+    history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+ // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+ script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+ script(type='text/javascript', src='jquery-2.1.0.js')
+ script(type='text/javascript').
+ script.
+ form(method='post')
+  .form-group
+   button.collapsible(type='button') Guidelines
+   .content
+      p(style='color:#000000;')
+      | If you are a new teacher, then you are at the right place! 
+      p(style='color:#000000;')
+      | Register here and you will have the features to create your own customised lessons and exercises, add your student base information and much more. 
+      p(style='color:#000000;')
+      | Please provide a valid email-id as the email will be verified after you register.
+      p(style='color:#000000;')
+      | Post verification, you can login from the home page to access all the features.
+   script.
+    var coll = document.getElementsByClassName("collapsible");
+    var i;
+    for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var content = this.nextElementSibling;
+    if (content.style.display === "block") {
+    content.style.display = "none";
+    } else {
+    content.style.display = "block";
+    }
+    });
+    }
+  table(align='center', cellpadding='10', width='100%')
+   tbody
+     tr
+      h2 Register
+     tr
+      p Please register using the form below
+     tr
+      td
+       label Name:
+       span(style='color:red; font-weight: bold; font-size: 25px;')  *
+      td
+       input(name='teachername', type='text', required='', placeholder='Enter Name', size='15')
+     tr
+      td
+       label Email Address:
+       span(style='color:red; font-weight: bold; font-size: 25px;')  *
+      td
+       input(name='teacheremail', type='email', required='', placeholder='Enter Email', size='25')
+     tr
+      td
+       label Password:
+       span(style='color:red; font-weight: bold; font-size: 25px;')  *
+      td
+       input(name='teacherpassword', type='password', required='', placeholder='Enter Password', size='25')
+     tr
+      td
+       label Confirm Password:
+       span(style='color:red; font-weight: bold; font-size: 25px;')  *
+      td
+       input(name='teacherpassword2', type='password', required='', placeholder='Enter Confirm Password', size='25')
+     tr
+      td
+       label School/Organisation:
+       span(style='color:red; font-weight: bold; font-size: 25px;')  *
+      td
+       input(name='teacherschool', type='text', required='', placeholder='Enter school/Organisation', size='35', style='text-transform:capitalize')
+     tr
+      td
+       button(type='submit', name='submit',value='Register', formaction='teacherbiodata') Register
+       &nbsp;
+       button(type='submit', formaction='back_teachersignup', value='Back', formnovalidate='') Back

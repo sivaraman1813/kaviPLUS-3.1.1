@@ -1,0 +1,193 @@
+doctype html
+html
+ head
+    title Add Lessons, Teacher can design their own customised lesson pages using six different layout templates.
+    meta(name='description' content='Create customised lessons with unique lesson name and choose the template to create pages for the lessons. Each page will have a page title, toptext, image with caption and the bottom text')
+    meta(name='keywords' content='Enability Foundation, Teachers, disabilities, kavi, digital lessons, online lessons, picture-based-lessons, school lessons ')
+    meta(name='author' content='Enability Foundation for Rehabilitation')
+    if errors
+     each error, i in errors
+      div.alert.alert-danger #{error.msg}
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    link(href='/stylesheets/bootstrap.css', rel='stylesheet')
+    link(href='/stylesheets/bootstrap.min.css', rel='stylesheet')
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    style.
+      body {
+      font-family: Arial, Helvetica, sans-serif;
+      }
+      * {
+      box-sizing: border-box;
+      }
+      ul.error {
+      list-style-type: none;
+      margin: 20px;
+      padding-left: 60px;
+      padding-right: 20px;
+      overflow: hidden;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: #a94442;
+      background-color: #f2dede;
+      border-color: #ebccd1;
+      list-style: none;
+      }
+      ul.success {
+      list-style-type: none;
+      margin: 20px;
+      padding-left: 60px;
+      padding-right: 20px;
+      overflow: hidden;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: #3c763d;
+      background-color: #dff0d8;
+      border-color: #d6e9c6;
+      list-style: none;
+      }
+      ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #333333;
+      }
+      li {
+      float: left;
+      }
+      li a {
+      display: block;
+      color: white;
+      text-align: center;
+      padding-top: 16px;
+      padding-right: 20px;
+      padding-left:20px ;
+      padding-bottom: 16px;
+      text-decoration: none;
+      }
+      li div {
+      display: block;
+      color: white;
+      text-align: center;
+      padding-top: 16px;
+      padding-right: 20px;
+      padding-left:20px ;
+      padding-bottom: 16px;
+      text-decoration: none;
+      }
+      li a:hover {
+      background-color: #111111;
+      color: white;
+      }
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(type='text/javascript').
+      $( document ).ready(function() {
+      var lesson_existflag = '#{lesson_existflag}';
+      var teachname = '#{teachname}';
+      sessionStorage.teachname = teachname;
+      //alert(teachname);
+      if(lesson_existflag == 1){
+        var r = confirm("You have already created a lesson with this name. Do you want to add more pages to it?");
+      }
+      if (r == true) {
+       window.location.replace("/teachers/managelessons/managelessons");
+      } else {
+       //window.location.replace("/teachers/managelessons/enterlesson");
+      }
+      //alert("hi");
+      $( "#voices" ).change(function() {
+      var voicename = $('#voices option:selected').val();
+      $('#selvoiceover').val(voicename);
+      });
+      $("#lesson").click(function(){
+      //alert("hi");
+      var lesson_name=$("#lessonname").val();
+      sessionStorage.lessonname = lesson_name;
+      //alert($("#lessonname").val());
+      });
+      });
+  body(style='align-items: center; background-color: #a5e6e2; ')
+   form(method='post')
+    table(style='width: 90%;, border:none;', id='indextable', align='center')
+      tbody
+        tr
+          td(colspan='3')
+            ul
+              li
+                img(src='../../img/enability_logo.png', alt='logo', width='60')
+              li
+                a(href='/teachers/managelessons/addlessonshelp', target='_blank') Help
+              li
+                a(href='https://www.youtube.com/watch?v=8bCu9aztn3g&feature=youtu.be', target='_blank') Video
+              li
+                a(href='../../Usermanual_kaviPlus.pdf', target='_blank') User Manual
+              li
+                a(href='https://docs.google.com/forms/d/e/1FAIpQLSe3benEBfDyFT1f0yiGo1v9jo0t0yAS7zMLxRGFuyjtnrMDEA/viewform', target='_blank') Feedback
+        tr
+         td
+          button.collapsible(type='button') Guidelines
+          .content
+            p(style='color:#000000;')
+              | You can create your own customised lessons. Lessons consists of a set of content pages. 
+            p(style='color:#000000;')
+              | When creating a new lesson, its name should be unique and should not be any name you have already given.
+            p(style='color:#000000;')
+              | If you type a name of a lesson which you have created previously, then the message will prompt you to add more pages to that existing lesson.
+           script.
+            var coll = document.getElementsByClassName("collapsible");
+            var i;
+            for (i = 0; i < coll.length; i++) {
+            coll[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var content = this.nextElementSibling;
+            if (content.style.display === "block") {
+            content.style.display = "none";
+            } else {
+            content.style.display = "block";
+            }
+            });
+            }
+   form(method='post')
+    h2(align='center') Enter Lesson Name
+      br
+      br
+      input(id='lessonname', class='lessonname', name='lessonname', placeholder='Enter Lesson Name', spellcheck='true')      
+      br
+      br
+      select#voices
+       option(value="") SELECT VOICE
+       option(value="UK English Male") English Male
+       option(value="UK English Male") English Female
+       option(value="Hindi Male") Hindi Male
+       option(value="Hindi Female") Hindi Female
+       option(value="Tamil Male") Tamil Male
+       option(value="Tamil Female") Tamil Female
+       option(value="Kannada Male") Kannada Male
+       option(value="Kannada Female") Kannada Female
+      br
+      br
+      input(id='selvoiceover', type='text', name='selvoiceover', readonly='ro', style='display:none;')
+     table(align='center')
+      tbody
+       tr
+        td
+         button(type='submit', value='Submit', formaction='enterlesson', name='lesson', id='lesson') Submit
+        td
+         &nbsp;
+        td
+         button(type='submit', name='lesson_back', formaction='lesson_back') Back

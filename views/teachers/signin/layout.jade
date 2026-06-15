@@ -1,0 +1,31 @@
+doctype html
+html
+  head
+    title Kavi PLUS
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    // Bootstrap core CSS
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='lib/jquery/jquery-1.7.1.min.js')    
+    script(src='lib/bootstrap/js/bootstrap.min.js')
+    link(href='/stylesheets/bootstrap.css', rel='stylesheet')
+    link(href='/stylesheets/bootstrap.min.css', rel='stylesheet')
+    link(href='/stylesheets/style.css', rel='stylesheet')
+  body
+    nav.navbar.navbar-inverse
+      .container
+        .navbar-header
+    .container
+      != messages()
+      block content
+    hr
+    footer
+     p(class='text-center', style='color:black; font-size: 20px; font-weight:bold; font-family:verdana') © Enability Foundation for Rehabilitation.
+    // /container
+    

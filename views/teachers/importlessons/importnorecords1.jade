@@ -1,0 +1,18 @@
+extends layoutimport
+
+block content
+ doctype html
+ html
+  head
+   script.
+     history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+   link(href='/stylesheets/style.css', rel='stylesheet')
+   form(method='post')
+    br
+    br
+    h2(align='center') No one has shared any lessons with you specifically. Lessons will be listed here only if someone specifically shares with you (using your email id) or if they share it with the School/Organisation you belong.
+    h2(align='center') You can check if there are lessons shared for the Public.
+     br
+     br
+     button.delete-row(type='submit', formaction='norecords') Back
+ 

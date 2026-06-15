@@ -1,0 +1,416 @@
+doctype html
+html(lang='en')
+  head
+    style.
+     table.lesson {
+     border: 1px solid black;
+     }
+     td.lesson {
+     border-radius: 20px;
+     //background-color: #4e74e2;
+     color: white;
+     border: 5px solid black;
+     }
+    meta(charset='utf-8')
+    title jQuery Add / Remove Table Rows Dynamically
+    link(href='/stylesheets/stylestudent.css', rel='stylesheet')
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='https://code.jquery.com/jquery-3.3.1.js')
+    script(src='https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js')
+    script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+    script(src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js")
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+    script(src='https://code.responsivevoice.org/responsivevoice.js?key=0q5qpf6j')
+    script(type='text/javascript').
+      $(document).ready(function(){
+      var browserflag=0;
+      var currentpg = '#{currentpg}';
+      var studentSC = '#{studentSC}';
+      var studentBG = '#{studentBG}';
+      var studentTC = '#{studentTC}';
+      var studentTS = '#{studentTS}';
+      var voiceover = sessionStorage.getItem("voiceover");
+      //alert(currentpg);
+      var totalPg = '#{totalPages}';
+      //alert(totalPg);
+      var exercontnxtflag = '#{exercontnxtflag}';
+      var exercontprevflag = '#{exercontprevflag}';
+      if( navigator.userAgent.indexOf("Chromium") != -1 )
+      {
+      //alert("Chrome");
+      browserflag=1;
+      }else if( navigator.userAgent.indexOf("Firefox") != -1 )
+      {
+      //alert("Chrome");
+      browserflag=1;
+      }else{
+      browserflag=0;
+      }
+      //alert(exercontnxtflag);
+      if (exercontnxtflag == 1){
+      $('#nextcont').hide();
+      }else{
+      document.getElementById("nextcont").style.fontSize = studentTS;
+      }
+      if (exercontprevflag == 1){
+      $('#prevcont').hide();
+      }else{
+      document.getElementById("prevcont").style.fontSize = studentTS;
+      }
+      //alert(selexercise);
+      $(".button1").click(function(){
+      //alert($('#categories option:selected').text());
+      var temp = $('.button1').text();
+      //alert(temp);
+      jQuery("textarea[name='selexercise']").val(temp);
+      });
+      $(".button2").click(function(){
+      //alert($('#categories option:selected').text());
+      var temp = $('.button2').text();
+      //alert($('.button2').text());
+      jQuery("textarea[name='selexercise']").val(temp);
+      });
+      $(".button3").click(function(){
+      //alert($('#categories option:selected').text());
+      var temp = $('.button3').text();
+      //alert($('.button3').text());
+      jQuery("textarea[name='selexercise']").val(temp);
+      });
+      $(".button4").click(function(){
+      //alert($('#categories option:selected').text());
+      var temp = $('.button4').text();
+      //alert($('.button4').text());
+      jQuery("textarea[name='selexercise']").val(temp);
+      });
+      $(".button5").click(function(){
+      //alert($('#categories option:selected').text());
+      var temp = $('.button5').text();
+      //alert($('.button5').text());
+      jQuery("textarea[name='selexercise']").val(temp);
+      });
+      //$(".btn").click(function(){
+      //alert($('.btn').text());
+      //});
+      var studentOM = '#{studentOM}';
+      //alert(studentOM);
+      var msg;
+      var u1 = new SpeechSynthesisUtterance();
+      u1.lang = 'en-US';
+      u1.pitch = 1;
+      u1.rate = 1;
+      //u1.voice = voices[10];
+      u1.voiceURI = 'native';
+      u1.volume = 1;    
+      var temp1;
+      var count = 1;
+      function startTimer(){
+       function transition() {
+        //alert(count);
+        if(count == 1) {
+          $("#nextcont").css("background-color","");
+          $("#button1").css("background-color",studentSC);
+          msg =  $('#button1').text();
+          u1.text = msg;
+          flag = 1;
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg, voiceover, {onend: function() {//alert("ended"); 
+          msgonend();}});
+          }
+          function msgonend() {
+           temp1 = $('#button2').text();
+           if(temp1 == ""){
+           $("#button1").css("background-color","");
+           if(exercontprevflag ==1){
+           count = 7;
+           }else{
+           count = 6;
+           }
+           }else{
+           count = 2;
+           }
+          } 
+        } else if(count == 2) {
+          $("#button1").css("background-color","");
+          $('#button2').css("background-color",studentSC);
+          msg =  $('#button2').text();
+          u1.text = msg;
+          flag = 2;
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg, voiceover, {onend: function() {//alert("ended"); 
+          msgonend();}});
+          }
+          function msgonend() {
+           temp1 = $('#button3').text();
+           if(temp1 == ""){
+           $("#button2").css("background-color","");
+           if(exercontprevflag ==1){
+           count = 7;
+           }else{
+           count = 6;
+           }
+           }else{
+           count = 3;
+           }
+          }         
+
+        } else if(count == 3) {
+          $('#button2').css("background-color","");
+          $('#button3').css("background-color",studentSC);         
+          msg =  $('#button3').text();
+          flag = 3;
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg, voiceover, {onend: function() {//alert("ended"); 
+          msgonend();}});
+          }
+          function msgonend() {
+           temp1 = $('#button4').text();
+           if(temp1 == ""){
+           $("#button3").css("background-color","");
+           if(exercontprevflag ==1){
+           count = 7;
+           }else{
+           count = 6;
+           }
+           }else{
+           count = 4;
+           }
+          }    
+        } else if(count == 4) {
+          $('#button3').css("background-color","");
+          $('#button4').css("background-color",studentSC);
+          msg =  $('#button4').text();
+          u1.text = msg;
+          flag = 4;
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg, voiceover, {onend: function() {//alert("ended"); 
+          msgonend();}});
+          }
+          function msgonend() {
+           temp1 = $('#button5').text();
+           if(temp1 == ""){
+           $("#button4").css("background-color","");
+           if(exercontprevflag == 1){
+           count = 7;
+           }else{
+           count = 6;
+           }
+           }else{
+           count = 5;
+           }
+          }  
+        } else if(count == 5) {
+          $('#button4').css("background-color","");
+          $("#button5").css("background-color",studentSC);
+          msg = $('#button5').text();
+          flag = 5;
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg, voiceover, {onend: function() {//alert("ended"); 
+          msgonend();}});
+          }
+          function msgonend() {
+           if(exercontprevflag == 1){
+           $("#button5").css("background-color","");
+           count = 7;
+           }else{
+           count = 6;
+           }  
+          }
+        } else if(count == 6) {
+          $("#button5").css("background-color","");
+          $("#prevcont").css("background-color",studentSC);
+          flag = 6;
+          msg = 'Previous';
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg, voiceover, {onend: function() {//alert("ended"); 
+          count = 7;}});
+          }
+          
+        } else if(count == 7) {
+          $("#prevcont").css("background-color","");
+          $("#exitcont").css("background-color",studentSC);
+          flag = 7;
+          msg = 'Exit';
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg, voiceover, {onend: function() {//alert("ended"); 
+          msgonend();}});
+          }
+          function msgonend() {
+           if(exercontnxtflag == 1){
+           $("#exitcont").css("background-color","");
+           count = 1;
+           }else{
+           count = 8;
+           }
+          }          
+        } else if(count == 8) {
+          $("#exitcont").css("background-color","");
+          $("#nextcont").css("background-color",studentSC);
+          msg = 'Next';
+          flag = 8;
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg, voiceover, {onend: function() {//alert("ended"); 
+          count = 1;}});
+          }
+          
+        }
+
+      }
+      setInterval(transition, 4000);
+      }
+      if(studentOM == 1){
+       startTimer();
+      }
+      $(document).click(function() {
+      //alert(flag);//prabha to check
+      if(flag == 1){
+      document.getElementById('button1').click();
+      }else if(flag == 2){
+      document.getElementById('button2').click();
+      }else if(flag == 3){
+      document.getElementById('button3').click();
+      }else if(flag == 4){
+      document.getElementById('button4').click();
+      }else if(flag == 5){
+      document.getElementById('button5').click();
+      }else if(flag == 6){
+      document.getElementById('prevcont').click();
+      }else if(flag == 7){
+      document.getElementById('exitcont').click();
+      }else if(flag == 8){
+      document.getElementById('nextcont').click();
+      }
+      
+      //alert("button clicked");
+      });
+      document.getElementById("exitcont").style.fontSize = studentTS;
+      document.getElementById("button1").style.fontSize = studentTS;
+      document.getElementById("button2").style.fontSize = studentTS;
+      document.getElementById("button3").style.fontSize = studentTS;
+      document.getElementById("button4").style.fontSize = studentTS;
+      document.getElementById("button5").style.fontSize = studentTS;
+      });     
+  body(bgcolor=studentBG, text=studentTC)
+   form(method='post')
+    form
+      table(cellspacing='50', align='center', style='background-color: studentBG;')
+       tr(height="70%")
+        td(align='left',  width='30%', valign='top')
+         img(src='/img/background.jpg' width='400' height='400')
+        td.lesson(valign='top', width='70%')
+         table(valign='top', align='left', width='100%', height='100%')
+          tr
+           td
+            h2(align='center') EXERCISE NAMES
+          tr
+           table( cellpadding='5', style='padding: 40px 40px 40px 40px;', align='left', width='100%', height='100%')
+            if remainingcont == 1
+             tr
+              td(height='100%')
+               button.button1(type='submit', id='button1', formaction='selectedexercise') #{data[0+5*(currentpg-1)]['exercisename']}
+            else if remainingcont == 2
+             tr
+              td
+               button.button1(id='button1', formaction='selectedexercise') #{data[0+5*(currentpg-1)]['exercisename']}
+             tr
+              td
+               br
+             tr
+              td
+               button.button2(id='button2', formaction='selectedexercise') #{data[1+5*(currentpg-1)]['exercisename']}
+            else if remainingcont == 3
+             tr
+              td
+               button.button1(type='submit', id='button1', formaction='selectedexercise') #{data[0+5*(currentpg-1)]['exercisename']}
+             tr
+              td
+               br
+             tr
+              td
+               button.button2(type='submit', id='button2', formaction='selectedexercise') #{data[1+5*(currentpg-1)]['exercisename']}
+             tr
+              td
+               br              
+             tr
+              td
+               button.button3(type='submit', id='button3', formaction='selectedexercise') #{data[2+5*(currentpg-1)]['exercisename']}
+            else if remainingcont == 4
+             tr
+              td
+               button.button1(type='submit', id='button1', formaction='selectedexercise') #{data[0+5*(currentpg-1)]['exercisename']}
+             tr
+              td
+               br
+             tr
+              td
+               button.button2(type='submit', id='button2', formaction='selectedexercise') #{data[1+5*(currentpg-1)]['exercisename']}
+             tr
+              td
+               br
+             tr
+              td
+               button.button3(type='submit', id='button3', formaction='selectedexercise') #{data[2+5*(currentpg-1)]['exercisename']}
+             tr
+              td
+               br
+             tr
+              td
+               button.button4(type='submit', id='button4', formaction='selectedexercise') #{data[3+5*(currentpg-1)]['exercisename']}
+             tr
+              td
+               br
+            else if data.length >= 5
+             tr
+              td
+               button.button1(type='submit', id='button1', formaction='selectedexercise') #{data[0+5*(currentpg-1)]['exercisename']}
+             tr
+              td
+               button.button2(type='submit', id='button2', formaction='selectedexercise') #{data[1+5*(currentpg-1)]['exercisename']}
+             tr
+              td
+               button.button3(type='submit', id='button3', formaction='selectedexercise') #{data[2+5*(currentpg-1)]['exercisename']}
+             tr
+              td
+               button.button4(type='submit', id='button4', formaction='selectedexercise') #{data[3+5*(currentpg-1)]['exercisename']}
+             tr
+              td
+               button.button5(type='submit', id='button5', formaction='selectedexercise') #{data[4+5*(currentpg-1)]['exercisename']}
+      table(align='center', width='100%')
+       tr
+        td(width='30%')
+        td(width='70%')
+         table(align='center')
+          tr
+           td
+            button.prevcont(type='submit', id='prevcont', formaction='prevexercontent') Previous
+           td
+            button.exitcont(type='submit', id='exitcont', formaction='exitexercontent') Exit
+           td
+            button.nextcont(type='submit', id='nextcont', formaction='nextexercontent') Next
+       tr
+        td
+        td
+         textarea(type="hidden", id='selexercise', name='selexercise', readonly='ro',  style='display:none;')

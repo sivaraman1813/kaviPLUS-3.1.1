@@ -1,0 +1,96 @@
+doctype html
+html
+    head
+        title Puzzle
+        link(href='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css' rel='stylesheet' integrity='sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC' crossorigin='anonymous')
+        link(rel='stylesheet' href='/style-edu.css') 
+
+    body
+        div.container-md.viewpageContainer
+            h3.header-alert
+            div.headerViewpage 
+            //- h1(style='color:white;margin-top:1em') Login with email ID...
+            div.flex-row 
+                div.side-div   
+                    div
+                        h1 
+                            img(src="/asset/delete.png", alt="", srcset="" style='width:5%;margin-top:-.3em')
+                            span(style='color:white;margin-left:.3em') The 
+                            span(style='color:white') rearrange 
+                            span(style='color:white') sentences jumbled 
+                        h1 
+                            img(src="/asset/check-mark.png", alt="", srcset="" style='width:6%;margin-top:-.3em')
+                            span(style='color:white;margin-left:.3em') Rearrange the jumbled sentences
+                            span.img-left-side    
+                div.logindiv.student-login-page.topMargin
+                    h1.log Student login 
+                    input(type="text" placeholder="Enter Teacher Email ID..." ).emailId
+                    input(type="text" placeholder="Enter Username..." style="margin-top:4%;").password
+                    button.btnCon.hoverBtn Login 
+                    button(style="margin-top:6%").back.hoverBtn Back
+                
+        script(src='https://code.jquery.com/jquery-3.6.0.min.js')
+        script(type="text/javascript" src="/header.js")        
+        script.
+                let val = document.querySelector('.emailId')
+                //- let pass =document.querySelector('.password')
+                let username =document.querySelector('.password')
+                let alertHeader =document.querySelector('.header-alert')
+                alertHeader.style.display='none'
+                $(document).ready(function() {
+                    $('.emailId').focus(function() {
+                        alertHeader.style.display='none'
+                        alertHeader.innerHTML=""
+                    });
+                    $('.password').focus(function() {
+                        alertHeader.style.display='none'
+                        alertHeader.innerHTML=""
+                    });
+                    
+                });
+                $(document).ready(function() {
+                    $('.btnCon').click(function() {
+                        
+                        if(val.value !=""  && username.value !=""){
+                            $.ajax({
+                                url: "/post/studentAdminEmailID",
+                                method: "POST",
+                                data: {email: val.value ,username :username.value},
+                                success: function(response) {
+                                    if(response =='Email id is not exist'){
+                                        alertHeader.style.display='inline'
+                                        alertHeader.innerHTML="Email Id Is Not Exist"
+                                    }else if(response =='User name is worng'){
+                                        alertHeader.style.display='inline'
+                                        alertHeader.innerHTML="User Name Is Worng"
+                                    }
+                                    else if(response =="done"){
+                                        location.replace("/post/student")
+                                    }else{
+                                        location.reload()
+                                    }
+                                },
+                                error: function(err) {
+                                console.log(err);
+                                }
+                            });
+                        }else{
+                            if(val.value =="") {
+                                alertHeader.style.display='inline'
+                                alertHeader.innerHTML ='Please Enter Email Id'
+                            }
+                            else {
+                                alertHeader.style.display='inline'
+                                alertHeader.innerHTML ='Please Enter Password'
+                            }
+                        }
+                    
+                    });
+
+                    $('.back').click(function() {
+                        
+                        location.replace("/post")
+                    
+                    });
+                    
+                });          

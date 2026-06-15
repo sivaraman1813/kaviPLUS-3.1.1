@@ -1,0 +1,90 @@
+extends layoutsharing
+
+block content
+ doctype html
+ html
+  head
+   link(href='/stylesheets/style.css', rel='stylesheet')
+   // Global site tag (gtag.js) - Google Analytics
+   script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+   script.
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-80312252-3');
+   script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+   script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+   script(src='//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+   script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+   script(type='text/javascript', src='jquery-2.1.0.js')
+   script(type='text/javascript').
+   script.
+    $(document).ready(function() {
+    var retrievedData = localStorage.getItem("selectedlessonstoshare");
+    //var movies2 = JSON.parse(retrievedData);
+    jQuery("input[name='selectedlessonstoshare']").val(retrievedData);
+    //alert(retrievedData);
+    $("input:radio").on('click', function() {
+    // in the handler, 'this' refers to the box clicked on
+    var $box = $(this);
+    var favorite;
+    if ($box.is(":checked")) {
+    favorite = ($(this).val());
+    //alert(favorite);
+    if (favorite==1){
+    jQuery("input[name='lessonstat']").val(favorite);
+    document.getElementById("opt1").disabled = false;
+    document.getElementById("opt2").disabled = false;
+    document.getElementById("opt3").disabled = false;
+    }else if((favorite==2)||(favorite==3)||(favorite==4)){
+    jQuery("input[name='addlessonstat']").val(favorite);
+    }else{
+    jQuery("input[name='lessonstat']").val(favorite);
+    document.getElementById("opt1").disabled = true;
+    document.getElementById("opt2").disabled = true;
+    document.getElementById("opt3").disabled = true;
+    }
+    var group = "input:checkbox[name='" + $box.attr("name") + "']";
+    $(group).prop("checked", false);
+    $box.prop("checked", true);
+    } else {
+    $box.prop("checked", false);
+    }
+    });
+    });
+   body
+    form(method='post')
+     .form-group
+      body
+       table(align='center')
+        tbody
+         tr
+          td
+           h2 Sharing Category
+           p Please select:
+           input#private(type='radio', name='gender', value='0', checked='')
+           label(for='private') &nbsp; Private
+           br
+           input#public(type='radio', name='gender', value='1')
+           label(for='public') &nbsp; Public
+           br
+           p If public please choose the category:
+           input#opt1(type='radio', name='age', value='2', disabled='')
+           label(for='opt1') &nbsp; With Specific People
+           br
+           input#opt2(type='radio', name='age', value='3', disabled='')
+           label(for='opt2') &nbsp; WithIn School
+           br
+           input#opt3(type='radio', name='age', value='4', disabled='')
+           label(for='opt3') &nbsp; With Everyone
+           br
+           input(type="hidden", name='lessonstat', id='lessonstat', value='0')
+           br
+           input(type="hidden", id='addlessonstat', name='addlessonstat')
+           br
+           input(type="hidden", id='selectedlessonstoshare', name='selectedlessonstoshare')
+           br
+           br
+           button(type='submit', formaction='done-sharing') Submit
+           &nbsp;
+           button(type='submit', formaction='cancel-category') Back

@@ -1,0 +1,285 @@
+extends layout
+
+block content
+ doctype html
+ html
+  head
+    if errors
+     each error, i in errors
+      div.alert.alert-danger #{error.msg}
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='/javascripts/image-cropper.js')
+    script(src='/javascripts/category-filter.js')
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js')    
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+    script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(src='includes/jquery-1.6.2.js', type='text/javascript')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+    script(type='text/javascript').
+      //window.onload = function() { alert('window.onload alert'); };
+      window.onunload = function(){};
+      $( document ).ready(function() {
+      //alert("hi")
+      var namer = sessionStorage.getItem("lessonname");
+      var teachname = sessionStorage.getItem("teachname");
+      //alert(namer);
+      $("#pagename").val(namer);
+      var currImageNumber = sessionStorage.getItem("currImageNumber");
+      var selectedfoldername = sessionStorage.getItem("selectedfoldername");
+      //alert(currImageNumber);
+      if(currImageNumber == null){
+      //alert(currImageNumber);
+      $('#picture').attr('src', "/img/Layout_1.jpg",  width='700', height='450');
+      }else{
+      //alert(currImageNumber);
+      $('#picture').attr('src', '/img/'+selectedfoldername+"/"+currImageNumber+".jpg",  width='700', height='450');
+      var tempimg='/img/'+selectedfoldername+"/"+currImageNumber+".jpg";
+      $('#filepath').val(tempimg);
+      }
+      });
+      var counter = 0;
+      var str=".jpg";
+      var temp;
+      var path;
+      var imgcnt = 0;
+      var countimg = 0;
+      let flag = 1;     
+      var d = new Date();
+      var month = d.getMonth()+1;
+      var teachname = sessionStorage.getItem("teachname");
+      function readURL(input) {
+       if ($("#mcontrol")[0].files.length > 1) {
+         alert("You can select only 1 images");
+         $("#mcontrol").val("");
+        } else {
+         var reader = new FileReader();
+         reader.onload = function(e) {
+          $('#picture').attr('src', e.target.result);
+          $('#filepath').val("/"+ teachname + "-" + d.getDate() + "-"  + month + "-" + d.getFullYear() + "_" + input.files[0].name);
+         }
+         //alert(input.files[0]);
+         reader.readAsDataURL(input.files[0]); // convert to base64 string
+        }
+       
+      }
+      $(document).ready(function() {
+      //alert("hihi");
+      var categories = $('#categoriesimages');
+      //alert(foldername);
+      $("#clear_layout1").click(function(){
+      pagetitle.value="";
+      });
+      $( "#categoriesimages" ).change(function() {
+      counter = 0;
+      imgcnt = 0;
+      var loopexit = true;
+      var foldername = $('#categoriesimages option:selected').text();
+      var imgcnt = $('#categoriesimages option:selected').val();
+      //alert(imgcnt);
+      //alert(foldername); 
+      if(foldername != null){
+      sessionStorage.foldername = foldername;
+      sessionStorage.imgcnt = imgcnt;
+      document.getElementById('setti').click();
+      var control = $("#mcontrol");
+      //$("#clear").on("click", function() {
+        control.val("");
+      //});
+      //alert(foldername);      
+      }else{
+
+      } 
+      });
+      $("#bck_layout1").click(function(){
+      //alert("hi hi");
+      var r = confirm("The details of the page will be lost. Do you want to continue?");
+      if (r == true) {
+        reset1();
+        window.location.replace("managelessons");
+      } else {
+       //window.location.replace("enterlesson");
+      }
+      });
+      $("#layout1-snxt").click(function(){
+      var pagetitle = $('#pagetitle').val();
+      var filepath = $("#filepath").val();
+      //alert(filepath);
+      if((pagetitle == "") ){
+      alert("Pagetitle/Image cannot be EMPTY");
+      }else{
+      reset1();
+      document.getElementById('layout1-page').click();
+      }
+      });
+      $("#layout1-change").click(function(){
+      var pagetitle = $('#pagetitle').val();
+      var filepath = $("#filepath").val();
+      //alert(filepath);
+      if((pagetitle == "") || (filepath == "")){
+      alert("Pagetitle/Image cannot be EMPTY");
+      }else{
+      reset1();
+      document.getElementById('changelayout1').click();
+      }
+      });
+      $("#donelayout1").click(function(){
+      var pagetitle = $('#pagetitle').val();
+      var filepath = $("#filepath").val();
+      //alert(filepath);
+      if((pagetitle == "") || (filepath == "")){
+      alert("Pagetitle/Image/Image Caption cannot be EMPTY");
+      }else{
+      reset1();
+      document.getElementById('layout1-done').click();
+      }
+      });
+      });
+      function reset1(){
+      //alert("hi");
+      sessionStorage.removeItem("foldername");
+      sessionStorage.removeItem("currImageNumber");
+      }    
+      meta(name='viewport', content='width=device-width, initial-scale=1')
+  body
+   button.collapsible(type='button', style='margin-left:75px;') Guidelines
+   .content
+    p(style='color:#000000;')
+      | You are now adding a page to the lesson selected and is displayed. Pages are added to the end of the lesson. 
+    p(style='color:#000000;')
+      | Page has a page title, page top and bottom texts (both these texts are optional, if you don’t want any text there, leave it blank)
+    p(style='color:#000000;')
+      | Images can be selected from a wide range of categories. When you select a category from the list in the dropdown box, you will be shown a list of images from that category, select one and click on the back link on that image page
+    p(style='color:#000000;')
+      | If you want to upload your own customised image, click on Choose Images option below the image placeholder.
+    p(style='color:#000000;')
+      | The image(s) have a caption which is mandatory.
+    p(style='color:#000000;')
+         | The buttons provided are:
+         ul(style='background-color: #ebedaf;')
+         li(style='margin-left:40px;')
+          | BACK: Abandon this page and go back
+         li(style='margin-left:40px;')
+          | SAVE/NEXT: Save this page information and create a new page with the same layout as this.
+         li(style='margin-left:40px;')
+          | SAVE/CHANGE LAYOUT: Save this page information and choose a new layout for your next page
+         li(style='margin-left:40px;')
+          | CLEAR: Clear the contents of the inputs on this screen
+         li(style='margin-left:40px;')
+          | DONE: Completed creating pages and move to the main menu
+   script.
+    var coll = document.getElementsByClassName("collapsible");
+    var i;
+    for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var content = this.nextElementSibling;
+    if (content.style.display === "block") {
+    content.style.display = "none";
+    } else {
+    content.style.display = "block";
+    }
+    });
+    }
+  body
+   form(method='post', enctype='multipart/form-data')
+    .form-group
+    body
+     table(align='center')
+      tbody
+       tr
+        td(align='left', colspan='2')
+       tr
+        td(align='right', width='25%')
+         h2 ADD Page to Lesson:
+        td(align='left', width='25%')
+         input(id='pagename', type='text', name='pagename', readonly='ro')
+     table(align='center')
+      tbody
+       tr
+        td(align='center', width='20%')
+         input(id='pagetitle', type='text', name='pagetitle', PlaceHolder='pagetitle', spellcheck='true')
+       tr
+        td
+         &nbsp;
+     table(align='center')
+      tbody
+       tr
+        td(align='center', width='25%',colspan='2')
+         textarea(name='toptext', cols='80', rows='3', PlaceHolder='toptext', spellcheck='true')
+        tr
+         td
+          h2(align='center') Select or Choose Picture
+        tr
+         td(align='center', width='25%',colspan='2')
+          select(align=center)#categoriesimages
+           option(value="SELECT") Select
+           if categories.length
+            each item in categories
+             option(value="#{item[1]}") #{item[0]}
+        tr
+         td
+          &nbsp;
+     table(align='center')
+      tbody
+       tr
+        td(align='right', width='25%')
+         &nbsp;
+        td(align='center', width='25%')
+         img(src='/img/Layout_1.jpg', id="picture", type='file',name='imagepath', width='700',height='450', border='2', al='') 
+        td(align='left', width='25%')
+         &nbsp;
+       tr
+        td
+         &nbsp;
+     table
+      tbody
+       tr
+        td(align='center', width='25%')
+          input.form-control-file(multiple='multiple', type='file', id='mcontrol', accept=".jpg,.jpeg,.png,", onchange='readURL(this);', name='photo')
+       tr
+        td
+         &nbsp;          
+       tr
+        td(align='center', width='25%')
+         textarea(name='middletext', cols='20', rows='2', required='',  PlaceHolder='CAPTION(In one word)', maxlength='20', spellcheck='true', style='text-transform:capitalize;')
+       tr
+        td
+         &nbsp;
+       tr
+        td(align='center', width='25%')
+         textarea(name='bottomtext', cols='80', rows='3', PlaceHolder='bottomtext', spellcheck='true')
+       tr
+        td(align='center', width='25%')
+         input(id='filepath', type='text', name='filepath', readonly='ro', style='display:none;')
+     table(cellspacing='10', align='center')
+      tbody
+       tr
+        td
+         button(id='bck_layout1', type='button', formnovalidate='') Back
+        td
+         button(type='button', id='layout1-snxt') Save/Next
+        td
+         button(type='submit', id='layout1-page', formaction='layout1-page', style='display:none;') Save/Next
+        td
+         button(type='button', id='layout1-change') Save / Change Layout
+        td
+         button(type='submit', id='changelayout1', formaction='changelayout1', style='display:none;') Save / Change Layout
+        td
+         button(type='submit', formaction='clear_layout1', onclick='reset1()', formnovalidate='') Clear
+        td
+         button(type='button', id='donelayout1') Done
+        td
+         button(type='submit', id='layout1-done', formaction='layout1-done', style='display:none;') Done
+        td
+         button(type='submit', id='setti', formaction='galleysettings', formnovalidate='', style='display:none;') Done

@@ -1,0 +1,15 @@
+extends layoutsharing
+
+block content
+ doctype html
+ html
+  head
+   script.
+     history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+   link(href='/stylesheets/style.css', rel='stylesheet')
+   form(method='post')
+    h2(align='center') Please Create Lessons to share
+     br
+     br
+     button.delete-row(type='submit', formaction='sharenorecords') Back
+ 

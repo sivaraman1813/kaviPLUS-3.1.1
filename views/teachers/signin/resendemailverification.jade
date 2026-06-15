@@ -1,0 +1,11 @@
+extends layout
+
+block content
+  form(method='POST')
+    legend Resend the verification link
+    .form-group
+      label(for='email') Email
+      span(style='color:red; font-weight: bold; font-size: 25px;')  *
+      input.form-control(type='text', name='email', required='', autofocus)
+      
+    button(type='submit', formaction='resendemailverification') Resend

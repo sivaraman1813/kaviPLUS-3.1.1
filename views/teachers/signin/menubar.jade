@@ -1,0 +1,97 @@
+doctype html
+html
+  head
+    title Kavi PLUS
+    // Bootstrap core CSS
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    style.
+      a:hover {
+       background-color: transparent;
+      }
+      .cardheader {
+        background-color: #ffffff;
+        text-align: center;
+        box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+        transition: 0.3s;
+        width: 25%;
+        margin-left: 37%;
+        }
+      ul.link {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: #333333;
+        }
+        li.link {
+        float: left;
+        }
+        li.link a {
+        display: block;
+        color: white;
+        text-align: center;
+        padding-top: 16px;
+        padding-right: 20px;
+        padding-left:20px ;
+        padding-bottom: 16px;
+        text-decoration: none;
+        }
+        li.link div {
+        display: block;
+        color: white;
+        text-align: center;
+        padding-top: 16px;
+        padding-right: 20px;
+        padding-left:20px ;
+        padding-bottom: 16px;
+        text-decoration: none;
+        }
+        li.link a:hover {
+        background-color: #111111;
+        }
+        .icon {
+        padding: 10px;
+        /*  background: #ed2122; */
+        color: #1022AB;
+        min-width: 50px;
+        text-align: center;
+        font-size:120%;
+        font-weight: bold;
+        }
+  body(style='align-items: center; background-color: #a5e6e2; ')
+   form(method='post')
+    table(style='width: 90%; ', align='center')
+      tbody
+        tr
+          td(colspan='3')
+            ul
+              li
+                img(src='img/enability_logo.png', alt='logo', width='60')
+              li
+                a(href='/') Home
+              li
+                a(href='/teachers/aboutkavi') About KAVI+
+              li
+                a(href='https://www.youtube.com/watch?v=8bCu9aztn3g&feature=youtu.be', target='_blank') Video
+              li
+                a(href='Usermanual_kaviPlus.pdf', target='_blank') User Manual
+              li
+                a(href='/teachers/aboutus') About Us
+              li
+                a(href='https://docs.google.com/forms/d/e/1FAIpQLSe3benEBfDyFT1f0yiGo1v9jo0t0yAS7zMLxRGFuyjtnrMDEA/viewform', target='_blank') Feedback
+              li
+                a(href='/teachers/contactus') Contact Us
+  body
+    nav.navbar.navbar-inverse
+      .container
+        .navbar-header
+    .container
+      != messages()
+      block content
+    hr
+    footer
+     p(class='text-center', style='color:black; font-size: 20px; font-weight:bold; font-family:verdana') © Enability Foundation for Rehabilitation.

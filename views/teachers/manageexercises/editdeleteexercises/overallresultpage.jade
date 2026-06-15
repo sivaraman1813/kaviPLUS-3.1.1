@@ -1,0 +1,85 @@
+extends layout
+
+block content
+ doctype html
+ html
+  head
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(type='text/javascript').
+     $(document).ready(function() {
+     $("#submit").click(function(){
+     var selectedlesson = $("#lessonlist").val();
+     sessionStorage.lessonname_selected = selectedlesson;
+     jQuery("textarea[name='lessonsel']").val(selectedlesson);
+     //alert(lessonname_selected);
+     var exercise_name=$("#exercisename").val();
+     sessionStorage.exercisename = exercise_name;
+     //alert($("#exercsiename").val());
+     });
+     });
+ form(method='post')
+  button.collapsible(type='button', style='margin-left: 75px;') Guidelines
+  .content
+    p(style='color:#000000;')
+      | The entire set of questions will appear along with the information as to whether the student answered it correctly or not
+  script.
+    var coll = document.getElementsByClassName("collapsible");
+    var i;
+    for (i = 0; i < coll.length; i++) {
+    coll[i].addEventListener("click", function() {
+    this.classList.toggle("active");
+    var content = this.nextElementSibling;
+    if (content.style.display === "block") {
+    content.style.display = "none";
+    } else {
+    content.style.display = "block";
+    }
+    });
+    }
+  table(align='center', cellspacing='20')
+   tbody
+    tr
+     td
+      h2(align='center') Results
+    tr
+     td
+      label Student name: 
+      label #{studentname}
+    tr
+     td
+      label Lesson name: 
+      label #{lessonname}
+    tr
+     td
+      label Exercise name: 
+      label #{exercisename}
+    tr
+     td
+      label Total No. of Questions: 
+      label #{totalquestions}
+    tr
+     td
+      label Correct Asnwers Given: 
+      label #{totalrightans}
+    tr
+     td
+      label Wrong Answers: 
+      label #{totalwrongans}
+  table(align='center')
+   tbody
+    tr
+     td
+      button(type="submit", value="Get Details", id="exit", formaction='getdetails') Get Details
+     td
+      button(type="submit", id="exit", formaction='results_back') Back

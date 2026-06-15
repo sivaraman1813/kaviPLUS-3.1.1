@@ -1,0 +1,43 @@
+extends layoutsharing
+
+block content
+ doctype html
+ html
+  head
+   if errors
+    each error, i in errors
+     div.alert.alert-danger #{error.msg}
+  link(href='/stylesheets/style.css', rel='stylesheet')
+  // Global site tag (gtag.js) - Google Analytics
+  script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+  script.
+   window.dataLayer = window.dataLayer || [];
+   function gtag(){dataLayer.push(arguments);}
+   gtag('js', new Date());
+   gtag('config', 'UA-80312252-3');
+  script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+  script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+  script(src='//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+  script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+  script(type='text/javascript', src='jquery-2.1.0.js')
+  script(type='text/javascript').
+  script.
+    $(document).ready(function() {
+    var retrievedData = localStorage.getItem("selectedlessonstoshare");
+    //var movies2 = JSON.parse(retrievedData);
+     //alert(movies2);
+    jQuery("input[name='lessonlist']").val(retrievedData);
+    });
+  form(method='post')
+   .form-group
+    body
+    h2(align='center') Sharing with Specific People
+     br
+     br
+     input(type='email', id='username', name='username',placeholder='ENTER EMAIL ID')
+     br
+     br
+     input(type="hidden", id='lessonlist', name='lessonlist')
+     button(type='submit', formaction='shareindividual') Submit
+     &nbsp;
+     button(type='submit', formaction='cancelshareind') Back

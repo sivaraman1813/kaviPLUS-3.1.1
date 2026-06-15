@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link href="/stylesheets/style.css" rel="stylesheet">
+    <style>
+      img {
+       display: block;
+       max-width:100%;
+       max-height:100%;
+       height: auto;
+       overflow: hidden;
+      }
+    </style>
+    <script type="text/javascript">
+      function readURL(input) {
+        if (input.files && input.files[0]) {
+       
+        var teachname = sessionStorage.getItem("teachname");
+         if ($("#mcontrol")[0].files.length > 1) {
+          alert("You can select only 1 images");
+          $("#mcontrol").val("");
+         } else {
+           var reader = new FileReader();
+           reader.onload = function(e) {
+            $('#picture').attr('src', e.target.result);
+            $('#filepath').val("/"+ teachname + "-" + d.getDate() + "-"  + month + "-" + d.getFullYear() + "_" + input.files[0].name);
+           }
+      
+           reader.readAsDataURL(input.files[0]); // convert to base64 string
+          }
+        }
+       }
+       function readURL1(input) {
+        if (input.files && input.files[0]) {
+         var teachname = sessionStorage.getItem("teachname");
+         if ($("#mcontrol1")[0].files.length > 1) {
+          alert("You can select only 1 images");
+          $("#mcontrol1").val("");
+         } else {
+          var reader = new FileReader();
+          reader.onload = function(e) {
+           $('#picture2').attr('src', e.target.result);
+           $('#filepath2').val("/"+ teachname + "-" + d.getDate() + "-"  + month + "-" + d.getFullYear() + "_" + input.files[0].name);
+          }
+          //alert(input.files[0]);
+          reader.readAsDataURL(input.files[0]); // convert to base64 string
+         } 
+        }
+       }
+       meta(name='viewport', content='width=device-width, initial-scale=1')
+    </script>
+  </head>
+  <body>
+    <form method="post" enctype="multipart/form-data">
+      <div class="form-group"></div>
+      <body></body>
+      <table align="center">
+        <tbody>
+          <tr>
+            <td align="right" width="25%">
+              <h2>ADD Pages to Lessons:</h2>
+            </td>
+            <td align="left" width="25%">
+              <input id="pagename" type="text" name="pagename" readonly="ro">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <table>
+        <tbody>
+          <tr>
+            <td align="center" width="20%">
+              <input id="pagetitle" type="text" name="pagetitle" PlaceHolder="pagetitle" spellcheck="true">
+            </td>
+          </tr>
+          <tr>
+            <td align="center" width="25%">
+              <textarea name="toptext" cols="60" rows="2" PlaceHolder="toptext" spellcheck="true"></textarea>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <h2 align="center">Select or Choose Picture</h2>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <table cellspacing="10" align="center">
+        <tbody>
+          <tr>
+            <td align="center" colspan="3">
+              <select id="categoriesimages">
+                <option value="SELECT">Select</option>
+              </select>
+            </td>
+            <td align="center" colspan="3">
+              <select id="categoriesimages2">
+                <option value="SELECT">Select</option>
+              </select>
+            </td>
+            <td align="center"><img src="/img/Layout_1.jpg" id="picture" type="file" width="300" height="300" border="2"></td>
+            <td align="center"><img src="/img/Layout_1.jpg" id="picture2" type="file" width="300" height="300" border="2"></td>
+          </tr>
+          <tr>
+            <td align="center" colspan="3">
+              <input class="form-control-file" multiple="multiple" type="file" id="mcontrol" onchange="readURL(this);" name="photo[]">
+            </td>
+            <td align="center" colspan="3">
+              <input class="form-control-file" multiple="multiple" type="file" id="mcontrol1" onchange="readURL1(this);" name="photo[]">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </body>
+</html>

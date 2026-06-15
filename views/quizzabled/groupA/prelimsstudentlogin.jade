@@ -1,0 +1,98 @@
+doctype html
+html(lang='en')
+  head
+    title Quizzabled
+    if errors
+     each error, i in errors
+      div.alert.alert-danger #{error.msg}
+    meta(name='description' content='The students can login using the teachers email id and the user-id and password assigned to them. They can view lessons and take exercises for those lessons')
+    meta(name='keywords' content='Enability Foundation, Teachers, disabilities, kavi, digital lessons, online lessons, picture-based-lessons, school lessons, students')
+    meta(name='author' content='Enability Foundation for Rehabilitation')
+    // Global site tag (gtag.js) - Google Analytics
+  style.
+   ul.error {
+   list-style-type: none;
+   padding-left: 60px;
+   padding-right: 20px;
+   overflow: hidden;
+   padding: 15px;
+   font-size: 25px;
+   margin-top: 0px;
+   margin-bottom: 20px;
+   border: 1px solid transparent;
+   border-radius: 4px;
+   color: #FF0000;
+   background-color: #f2dede;
+   border-color: #ebccd1;
+   list-style: none;
+   }
+   .loginstudenttext{
+    cursor: pointer; 
+    border: 7px solid white; 
+    border-radius: 12px; 
+    background-color: #000080; 
+    color: white; 
+    font-size: 45px; 
+    text-align: center; 
+    position: absolute; 
+    top: 55%; 
+    left: 44%
+   }
+   .loginstudenttext:hover {
+    background-color: #ffffff;
+    color: #000080;
+    border: 7px solid #000080; 
+   }
+  body(bgcolor="#a5e6e2", text="#000000")
+   form(method='post')
+    table(align='center', cellspacing='20')
+     tbody
+      tr
+       td
+        .container
+          != messages()
+          block content
+        br
+        h2(style='color: #000080; font-size: 55px; text-align: center; position: absolute; top: 4%; left: 40%') Welcome Students
+        p(style='color: #000080; font-size: 25px; text-align: center; position: absolute; top: 13%; left: 42%') Click START TEST to take the Quiz.
+        img(src='img/pp__1_-removebg-preview.png', style='position: absolute; top: 10%; left: 10%;')
+        p(style='color: #000080; font-size: 25px; font-weight: bold; text-decoration:underline; text-align: center; position: absolute; top: 13%; left: 68%') Rules/ನಿಯಮಗಳು :
+        ul(style='color: #000080; font-size: 25px; position: absolute; top: 18%; left: 70%') 
+         li 20 Questions
+            br 
+            | 20 ಪ್ರಶ್ನೆಗಳು
+         br
+         li Time - 15 mins
+            br
+            | ಕಾಲಾವಕಾಶ - 15 ನಿಮಿಷಗಳು
+         br
+         li No Negative marking
+            br
+            | ನಕಾರಾತ್ಮಕ ಗುರುತು ಇಲ್ಲ
+         br
+         li You can click the right answer
+            br
+            | ನೀವು ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಗುರುತಿಸಿ ಕ್ಲಿಕ್ ಮಾಡಬಹುದು 
+         br
+         li You cannot revisit the previously answered  
+            br
+            | questions, so please choose carefully
+            br
+            | ಹಿಂದೆ ಉತ್ತರಿಸಿದ ಪ್ರಶ್ನೆಗಳನ್ನು ನೀವು ಮರುಪರಿಶೀಲಿಸಲು 
+            br
+            | ಸಾಧ್ಯವಿಲ್ಲ, ಆದ್ದರಿಂದ ದಯವಿಟ್ಟು ಎಚ್ಚರಿಕೆಯಿಂದ ಆಯ್ಕೆಮಾಡಿ
+      tr
+       td
+        img(src='img/Quizabled_Logos-removebg-preview.png', style='position: absolute; top: 20%; left: 45%;', width='225', height='225')
+      tr
+       td
+        input(type='text', id='studentregno', name='studentregno', required='', placeholder='Enter Registration Number', size='20', style='border: 1px solid #000000; font-size: 35px; text-align: center; position: absolute; top: 47%; left: 40%')
+      tr
+       td
+        button.loginstudenttext(name='loginstudenttext', id='loginstudenttext', type='submit', formaction='quizzabled/prelims') START TEST
+      tr
+       td
+        img(src='img/book-removebg-preview.png', style='position: absolute; top: 62%; left: 44%', width='350', height='350')  
+    script.
+      sessionStorage.setItem("timeleftmin", 15 );
+      sessionStorage.setItem("timeleftsec", 00 );   

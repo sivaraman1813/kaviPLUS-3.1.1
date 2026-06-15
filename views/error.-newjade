@@ -1,0 +1,242 @@
+extends layoutmain
+
+block content
+ doctype html
+ html
+  head
+    if errors
+     each error, i in errors
+      div.alert.alert-danger #{error.msg}
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    // <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    link(rel='stylesheet', href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js')
+    script(src='https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js')
+    script(src='https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js')
+    style.
+      body {
+      font-family: Arial, Helvetica, sans-serif;
+      }
+      * {
+      box-sizing: border-box;
+      }
+      ul.error {
+      list-style-type: none;
+      margin: 20px;
+      padding-left: 60px;
+      padding-right: 20px;
+      overflow: hidden;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: #a94442;
+      background-color: #f2dede;
+      border-color: #ebccd1;
+      list-style: none;
+      }
+      ul.success {
+      list-style-type: none;
+      margin: 20px;
+      padding-left: 60px;
+      padding-right: 20px;
+      overflow: hidden;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: #3c763d;
+      background-color: #dff0d8;
+      border-color: #d6e9c6;
+      list-style: none;
+      }
+      .input-container {
+      display: -ms-flexbox;
+      /* IE10 */
+      display: flex;
+      width: 100%;
+      margin-bottom: 10px;
+      }
+      .text-container {
+      display: -ms-flexbox;
+      /* IE10 */
+      display: flex;
+      width: 100%;
+      margin-bottom: 5px;
+      }
+      .icon {
+      padding: 10px;
+      background: #F05B67;
+      /*  background: #ed2122; */
+      color: white;
+      min-width: 50px;
+      text-align: center;
+      }
+      .input-field {
+      width: 100%;
+      padding: 10px;
+      outline: none;
+      }
+      .input-field:focus {
+      background: #FFFFFF;
+      }
+      /* Set a style for the submit button */
+      .btn {
+      background: #F05B67;
+      color: white;
+      padding: 10px 10px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      opacity: 0.9;
+      }
+      .btn:hover {
+      opacity: 1;
+      }
+      .registerbtn {
+      background: #F05B67;
+      color: white;
+      padding: 10px 10px;
+      border: none;
+      cursor: pointer;
+      width: 70%;
+      opacity: 0.9;
+      }
+      .registerbtn:hover {
+      opacity: 1;
+      }
+      .card {
+      background-color: #ffffff;
+      text-align: center;
+      margin-top: 5px;
+      padding-top: 1px;
+      padding-left:20px ;
+      padding-bottom: 10px;
+      padding-right: 20px;
+      box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+      transition: 0.3s;
+      width: 400px;
+      }
+      .card:hover {
+      box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+      }
+      .cardstud {
+      background-color: #ffffff;
+      margin-top: 50px;
+      padding-top: 1px;
+      padding-left:20px ;
+      padding-bottom: 10px;
+      padding-right: 20px;
+      box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+      transition: 0.3s;
+      width: 400px;
+      }
+      .cardstud:hover {
+      box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+      }
+      .cardText {
+      background-color: #48E1DC;
+      padding-top: 1px;
+      padding-left:5px ;
+      padding-bottom: 1px;
+      padding-right: 5px;
+      box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+      transition: 0.3s;
+      width: 100%;
+      }
+      .cardText:hover {
+      box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+      }
+      ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #333333;
+      }
+      li {
+      float: left;
+      }
+      li a {
+      display: block;
+      color: white;
+      text-align: center;
+      padding-top: 16px;
+      padding-right: 20px;
+      padding-left:20px ;
+      padding-bottom: 16px;
+      text-decoration: none;
+      }
+      li div {
+      display: block;
+      color: white;
+      text-align: center;
+      padding-top: 16px;
+      padding-right: 20px;
+      padding-left:20px ;
+      padding-bottom: 16px;
+      text-decoration: none;
+      }
+      li a:hover {
+      background-color: #111111;
+      }
+  body(style='align-items: center; background-color: #a5e6e2; ')
+   form(method='post')
+    table(style='width: 90%; ', align='center')
+      tbody
+        tr
+          td(colspan='3')
+            ul
+              li
+                img(src='img/enability_logo.png', alt='logo', width='60')
+              li
+                a(href='/') Home
+              li
+                a(href='/teachers/aboutkavi') About KAVI+
+              li
+                a(href='https://www.youtube.com/watch?v=8bCu9aztn3g&feature=youtu.be', target='_blank') Video
+              li
+                a(href='Usermanual_kaviPlus.pdf', target='_blank') User Manual
+              li
+                a(href='/teachers/aboutus') About Us
+              li
+                a(href='https://docs.google.com/forms/d/e/1FAIpQLSe3benEBfDyFT1f0yiGo1v9jo0t0yAS7zMLxRGFuyjtnrMDEA/viewform', target='_blank') Feedback
+              li
+                a(href='/teachers/contactus') Contact Us
+        tr
+          td
+            img(src='img/background.jpg', width='600', height='600')
+          td
+           &nbsp; &nbsp; &nbsp; &nbsp;
+          td(align='center')
+            form(action='/action_page.php', style='max-width: 500px; margin: auto; align-items: center;')
+              div
+                // <p style="font-size:140%; text-align: center; color:whitesmoke;">Welcome To KAVI+</p>
+                p(style='font-size:140%; text-align: justify; color:black;')
+                  | KAVI+, a software for teachers to create picture-based digital lessons and exercises for your children
+              .card(align-items='center')
+                p(style='font-size:100%; font-weight: bold; text-align: center; color:black ; ') Teacher Login
+                .input-container
+                  i.fa.fa-envelope.icon
+                  input.input-field(type='email', id='username', placeholder='Email', name='username', required='')
+                .input-container
+                  i.fa.fa-key.icon
+                  input.input-field(type='password', id='password', name='password', placeholder='Password', required='')
+                .text-container(style='background-color: #f1f1f1; padding-top: 3px;')
+                  span.psw
+                    | Forgot 
+                    a(href='/teachers/resetpassword') password?
+                .text-container(style='background-color: #f1f1f1; padding-top: 3px;')
+                  span.psw
+                    | Verification 
+                    a(href='/teachers/resendemailverification', style='color:black ; ') Resend Link
+                button.btn(type='submit', formaction='/teachers/login') Login
+                .input-container(style='background-color: #f1f1f1; padding-top: 10px; align-items: left;')
+                  span.psw New Teacher? Click Here-> 
+                  button.registerbtn(type='submit', formaction='/teachers/teacherregistration', formnovalidate='') Register Here
+            .cardstud
+              p(style='font-size:100%; font-weight: bold; text-align: center; color:black ; ') Student Login
+              button.btn(type='submit', formaction='/students/studentlogintext' , formnovalidate='') Student Login
+    br
+    footer
+     p(class='text-center', style='color:black; font-size: 20px; font-weight:bold; text-align: center; font-family:verdana') © Enability Foundation for Rehabilitation.    

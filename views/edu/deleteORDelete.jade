@@ -1,0 +1,131 @@
+doctype html
+html
+    head
+        title Puzzle
+        link(href='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css' rel='stylesheet' integrity='sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC' crossorigin='anonymous')
+        link(rel='stylesheet' href='/style-edu.css') 
+
+    body
+        div.container-md.viewpageContainer
+            h3.header-alert
+            div.headerViewpage 
+            h4(style='color:white;margin-top:1em;text-align:center') Note : Click the sentence that you want to 'Edit' or 'Delete'. After that click on 'Edit' or 'Delete' button.
+            div.table-content-div
+                table.TableDeleteEdit   
+                    tr(style='border: 2px solid black;') 
+                        th(style="width:7%;color:black;border: 2px solid black;background-color: lightblue;") S. No 
+                        th(style="color:black;border: 2px solid black;background-color: lightblue;") #{exnames}
+                         
+                    each items,index in mydata
+                        tr(class='sentence' data-value="#{items._id}" onclick="myfunction(this)" style="cursor:pointer").deSelect 
+                            td(class='exercisename' style="width:7%")=index+1
+                            td=items.sentence
+                            
+                div.delete-back-btn         
+                    button.back-btn.notback   Back  
+                    button.edit-button.notback   Edit  
+                    button.deleteExercise.notback Delete    
+
+        script(src='https://code.jquery.com/jquery-3.6.0.min.js')
+        script(type="text/javascript" src="/header.js")        
+        script. 
+                //- let inp =document.querySelector('.inputEX')
+                let exName =document.querySelector('.sentence')
+                //- let sentence =document.querySelector('.idexercise')
+                let exname =''
+                let alertHeader =document.querySelector('.header-alert')
+                alertHeader.style.display='none'
+
+                function myfunction (element){
+                    exname = element.getAttribute("data-value")
+
+                    let rows = document.getElementsByTagName('tr');
+
+                    for (let i = 1; i < rows.length; i++) {
+                        alertHeader.style.display='none'
+                        alertHeader.innerHTML=""
+                        if (rows[i].classList.contains('democlass')) {
+                            //- console.log(rows[i].classList.contains('democlass'))
+                            rows[i].classList.remove('democlass');
+                        }
+                    }
+                    element.setAttribute("class", "democlass")
+                    console.log(exname)
+                   
+                }
+
+                $(document).ready(function() {
+                    $.ajax({
+                        url: "/post/tableED",
+                        method: "get",
+                        data: { id: exname },
+                        success: function(response) {
+                            console.log(response);
+                        },
+                        error: function(err) {
+                            console.log(err);
+                        }
+                    });
+                });
+
+                $(document).ready(function() {
+                    $('.deleteExercise').click(function() {
+                    var myData = 3;
+                    if(exname ==''){
+                        alertHeader.style.display='inline'
+                        alertHeader.innerHTML ='Please Select The Sentence To Procced With'
+                    }else{
+                        $.ajax({
+                            url: "/post/deleteex",
+                            method: "delete",
+                            data: { id: exname },
+                            success: function(response) {
+                                console.log(response)
+                                if(response =="deleted No exercise"){
+                                    location.replace("/post/getEditDelete")
+                                }
+                                else if(response =='deleted'){
+                                    location.reload()
+                                }
+                            },
+                            error: function(err) {
+                                console.log(err);
+                            }
+                        });
+                    }
+                    
+                    });
+
+                    $('.edit-button').click(function() {
+                        if(exname ==''){
+                            alertHeader.style.display='inline'
+                            alertHeader.innerHTML ='Please Select The Sentence To Procced With'
+                        }else{
+                            location.replace("/post/edit")
+                        }
+                    });
+                    $('.back-btn').click(function() {
+                        location.replace("/post/getEditDelete")
+                    });
+                });
+                $(document).ready(function() {
+                    $('.sentence').click(function() {
+                    $.ajax({
+                        url: "/post/editid",
+                        method: "post",
+                        data: { id: exname },
+                        success: function(response) {
+                        console.log(response,'lkll');
+                        },
+                        error: function(err) {
+                        console.log(err);
+                        }
+                    });
+                    });
+
+                });
+
+                
+                    
+                              
+        

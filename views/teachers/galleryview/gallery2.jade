@@ -1,0 +1,52 @@
+extends layout
+
+block content
+ doctype html
+ html
+  head
+    meta(charset='utf-8')
+    // Always force latest IE rendering engine (even in intranet) & Chrome Frame
+    meta(http-equiv='X-UA-Compatible', content='IE=edge,chrome=1')
+    title jQuery Responsive Thumbnail Gallery Plugin Demo
+    meta(name='title', content='jQuery Thumb Gallery Plugin Demo')
+    meta(name='description', content='jQuery Thumb Gallery Plugin Demo')
+    meta(name='author', content='John Polacek')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0, maximum-scale=1.0')
+    meta(http-equiv='cleartype', content='on')
+    link(rel='shortcut icon', href='../_/img/favicon.ico')
+    link(rel='stylesheet', href='../../_/css/normalize.css')
+    link(rel='stylesheet', href='../../_/css/main.css')
+    script(src='../../_/js/modernizr-2.0.6.min.js')
+  body
+   form
+    #wrapper
+      header
+        h1#name
+        input#smname(type='hidden',name='smname')
+      article
+        #gallery
+      footer
+       h1 click back after selecting image
+       h2 &nbsp
+       a(href='javascript:history.go(-1);') back
+    // JavaScript
+    script(src='//ajax.googleapis.com/ajax/libs/jquery/1.6.3/jquery.min.js')
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js')
+    script.
+      window.jQuery || document.write("<script src='../../_/js/jquery.min.js'>\\x3C/script>")
+    script(type='text/javascript').
+      var cnt2 = sessionStorage.getItem("imgcnt2");
+      var foldername2 = sessionStorage.getItem("foldername2");
+      var flg2 = sessionStorage.getItem("flag2");
+      document.getElementById("name").innerHTML = foldername;
+      //alert(cnt);
+      //globalVars = {
+      //  count: cnt,
+       // foldername: foldername,
+       // imgname: "thumb"
+      //};
+    script#searcher(src='../../_/js/responsivethumbnailgallery2.js')
+    script.
+      $(document).ready(function() {
+      var gallery = new $.ThumbnailGallery($('#gallery'));
+      });

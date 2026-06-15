@@ -1,0 +1,444 @@
+doctype html
+html
+ head
+    title Student Login. How to login as a student
+    meta(name='description' content='The students can login using the teachers email id and the user-id and password assigned to them. They can view lessons and take exercises for those lessons')
+    meta(name='keywords' content='Enability Foundation, Teachers, disabilities, kavi, digital lessons, online lessons, picture-based-lessons, school lessons, students')
+    meta(name='author' content='Enability Foundation for Rehabilitation')
+    link(href='/stylesheets/bootstrapstudent.css', rel='stylesheet')
+    link(href='/stylesheets/stylestudent.css', rel='stylesheet')  
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js')
+    script(src="javascript-logical-and-operator-example1.js")
+    script(src='https://code.responsivevoice.org/responsivevoice.js')
+    script(src='http://code.jquery.com/jquery-git2.js')
+    script(src='https://code.jquery.com/jquery-2.1.4.min.js')
+    script(src='https://code.responsivevoice.org/responsivevoice.js?key=abCLAYcZ')
+    //script(src='https://code.responsivevoice.org/responsivevoice.js?key=0q5qpf6j')
+    script(type='text/javascript').
+     $(document).ready(function() {
+     var browserflag=0;
+     var exernextflag = '#{exernextflag}';
+     var exerprevflag = '#{exerprevflag}';
+     var studentSC = '#{studentSC}';
+     var studentBG = '#{studentBG}';
+     var studentTC = '#{studentTC}';
+     var studentTS = '#{studentTS}';
+     var voiceover = sessionStorage.getItem("voiceover");
+     document.getElementById("exerpage").style.fontSize = studentTS;
+     document.getElementById("exerpage").style.color = studentTC;
+     document.getElementById("exitexe").style.fontSize = studentTS;
+     document.getElementById("nextexe").style.fontSize = studentTS;
+     var answerflag1=false;
+     var answerflag2=false;
+     var answerflag3=false;
+     var answerflag4=false;
+     if( navigator.userAgent.indexOf("Chromium") != -1 )
+     {
+     //alert("Chrome");
+     browserflag=1;
+     }else{
+     browserflag=0;
+     }
+     if(exerprevflag==1){
+     $("#prevexe").hide();
+     }else{
+     document.getElementById("prevexe").style.fontSize = studentTS;
+     }
+     $("input:checkbox").on('click', function() {
+     // in the handler, 'this' refers to the box clicked on
+     var $box = $(this);
+     var favorite;
+     if ($box.is(":checked")) {
+      favorite = ($(this).val());
+      jQuery("textarea[name='selectedanswer']").val(favorite);
+      //alert("My favourite sports are: " + favorite);
+     // the name of the box is retrieved using the .attr() method
+     // as it is assumed and expected to be immutable
+     var group = "input:checkbox[name='" + $box.attr("name") + "']";
+     // the checked state of the group/box on the other hand will change
+     // and the current value is retrieved using .prop() method
+     $(group).prop("checked", false);
+     $box.prop("checked", true);
+     } else {
+     $box.prop("checked", false);
+     }
+     });
+      //alert(exercisename);
+     var msg;
+     var u1 = new SpeechSynthesisUtterance();
+     u1.lang = 'en-US';
+     u1.pitch = 1;
+     u1.rate = 1;
+     //u1.voice = voices[10];
+     u1.voiceURI = 'native';
+     u1.volume = 1;     
+     var playing;
+     var studentOM = '#{studentOM}';
+     //alert(studentOM);
+     var voiceover = sessionStorage.getItem("voiceover");
+     //alert(answerflag);
+     var count = 1;
+      function startTimer(){
+      function transition() {
+        //alert(count);
+        if(count == 1) {
+          $("#nextexe").css("background-color","");
+          $("#nextexe").css("color","#ffffff");
+          $('#questext').css("background-color",studentSC);
+          document.getElementById('ques').play();
+          playing = false;
+
+          $('#ques').on('playing', function() {
+             playing = true;
+             // disable button/link
+          });
+          $('#ques').on('ended', function() {
+             playing = false;
+             count = 2;
+          });
+                    
+        } else if(count == 2) {
+          $('#questext').css("background-color","");
+          document.getElementById("option1image").style.borderColor = studentSC;
+          //alert(studentSC);
+          document.getElementById('optwav1').play();
+          
+          $('#optwav1').on('playing', function() {
+             playing = true;
+             // disable button/link
+          });
+          $('#optwav1').on('ended', function() {
+             playing = false;
+             count = 3;
+          });
+              
+          flag = 1;
+        } else if(count == 3) {
+          if(answerflag1==true){
+          document.getElementById("option1image").style.borderColor = "#23cf23";
+          }else{
+          document.getElementById("option1image").style.borderColor = "";
+          }
+          document.getElementById("option2image").style.borderColor = studentSC;
+          document.getElementById('optwav2').play();
+          $('#optwav2').on('playing', function() {
+             playing = true;
+             // disable button/link
+          });
+          $('#optwav2').on('ended', function() {
+             playing = false;
+             count = 4;
+          });
+          
+          flag = 2;
+        } else if(count == 4) {
+          if(answerflag2==true){
+          document.getElementById("option2image").style.borderColor = "#23cf23";
+          }else{
+          document.getElementById("option2image").style.borderColor = "";    
+          }
+          document.getElementById("option3image").style.borderColor = studentSC;
+          document.getElementById('optwav3').play();
+          $('#optwav3').on('playing', function() {
+             playing = true;
+          });
+          $('#optwav3').on('ended', function() {
+             playing = false;
+             count = 5;
+          });
+          
+          flag = 3;
+        } else if(count == 5) {
+          if(answerflag3==true){
+          document.getElementById("option3image").style.borderColor = "#23cf23";
+          }else{
+          document.getElementById("option3image").style.borderColor = "";          
+          }            
+          document.getElementById("option4image").style.borderColor = studentSC;
+          document.getElementById('optwav4').play();
+          $('#optwav4').on('playing', function() {
+             playing = true;
+             // disable button/link
+          });
+          $('#optwav4').on('ended', function() {
+             playing = false;
+            // count = 6;
+             msgonend();
+          });
+          
+          function msgonend() {
+           count = 8;
+          }
+          flag = 4;
+        } else if(count == 6) {
+          if(answerflag4==true){
+          document.getElementById("option4image").style.borderColor = "#23cf23";
+          }else{
+          document.getElementById("option4image").style.borderColor = "";         
+          }                
+          $("#prevexe").css("background-color",studentSC);
+          $("#prevexe").css("color","#000000");
+          u1.text = 'Previous';
+          msg='Previous';
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+          count = 8;}});    
+          }
+          flag = 5;
+        } else if(count == 7) {
+          $("#prevexe").css("background-color","");
+          $("#exitexe").css("background-color",studentSC);
+          u1.text = 'Exit';
+          msg='Exit';
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+          count = 8;}});
+          }
+          
+          flag = 6;
+        } else if(count == 8) {
+          if(answerflag4==true){
+          document.getElementById("option4image").style.borderColor = "#23cf23";
+          }else{
+          document.getElementById("option4image").style.borderColor = "";         
+          }       
+          $("#nextexe").css("background-color",studentSC);
+          $("#nextexe").css("color","#000000");
+          u1.text = 'Next';
+          msg='Next';
+          if(responsiveVoice.isPlaying()) {
+            //console.log("I hope you are listening");
+          }else{
+          responsiveVoice.speak(msg,voiceover, {onend: function() {//alert("ended"); 
+          count = 1;}});
+          }
+          
+          flag = 7;
+        }
+      }
+      setInterval(transition, 4000);
+      }
+
+      if(studentOM == 1){
+       $("#option").hide();
+       $("#option2").hide();
+       $("#option3").hide();
+       $("#option4").hide();
+       count = 1;
+       startTimer();
+      }
+     
+     $(document).click(function() {
+     //alert(flag);//prabha to check
+     if(flag == 1){
+     answerflag1=true;
+     answerflag2=false;
+     answerflag3=false;
+     answerflag4=false;
+     jQuery("textarea[name='selectedanswer']").val("1");
+     document.getElementById("option1image").style.borderColor = "#23cf23";
+     document.getElementById("option2image").style.borderColor = "";
+     document.getElementById("option3image").style.borderColor = "";
+     document.getElementById("option4image").style.borderColor = "";
+     }else if(flag == 2){
+     answerflag2=true;
+     answerflag1=false;
+     answerflag3=false;
+     answerflag4=false;
+     jQuery("textarea[name='selectedanswer']").val("2");
+     document.getElementById("option1image").style.borderColor = "";
+     document.getElementById("option2image").style.borderColor = "#23cf23";
+     document.getElementById("option3image").style.borderColor = "";
+     document.getElementById("option4image").style.borderColor = "";
+     }else if(flag == 3){
+     answerflag3=true;
+     answerflag2=false;
+     answerflag1=false;
+     answerflag4=false;
+     jQuery("textarea[name='selectedanswer']").val("3");
+     document.getElementById("option1image").style.borderColor = "";
+     document.getElementById("option2image").style.borderColor = "";
+     document.getElementById("option3image").style.borderColor = "#23cf23";
+     document.getElementById("option4image").style.borderColor = "";
+     }else if(flag == 4){
+     answerflag4=true;
+     answerflag2=false;
+     answerflag3=false;
+     answerflag1=false;
+     jQuery("textarea[name='selectedanswer']").val("4");
+     document.getElementById("option1image").style.borderColor = "";
+     document.getElementById("option2image").style.borderColor = "";
+     document.getElementById("option3image").style.borderColor = "";
+     document.getElementById("option4image").style.borderColor = "#23cf23";
+     }else if(flag == 5){
+     document.getElementById('prevexe').click();
+     }else if(flag == 6){
+     document.getElementById('exitexe').click();
+     }else if(flag == 7){
+     document.getElementById('nextexe').click();
+     }
+     
+     //alert("button clicked");
+     });
+     });
+     meta(name='viewport', content='width=device-width, initial-scale=1')
+ body(bgcolor=studentBG, id='exerpage')
+  form(action='/users/studentexercisepage', method='post')
+   body 
+     table(style='margin-top: 40px;')
+      tbody
+       tr
+        td
+         #ten-countdown(style='border: 5px solid #000080; display:inline; padding: 10px; position: absolute; left: 80%; font-size: 40px; color: #004853; font-family: Verdana, sans-serif, Arial;')
+    table(align='center')
+     tbody
+      br
+      tr    
+       td(align='center', colspan='4')
+        &nbsp #{currentquesno} &nbsp
+        img(src="#{data['questionimage']}", id="quesimage", type='file',name='quesimage', width='200',height='200', border='5') 
+        &nbsp;  &nbsp;  &nbsp;  &nbsp;
+        label(name='questext', id='questext', style='white-space: pre-wrap;') #{data['questiontext']}
+      tr
+       td
+        &nbsp; &nbsp;
+      tr
+       td(align='center')
+        table
+         tbody
+          tr
+           td(align='center')
+            label Options:
+          tr
+           td(align='center')
+            input(type='checkbox', name='option1', id='option', value="1", style='width: 12px; height: 12px;') 
+           td
+            &nbsp; &nbsp;
+           td(align='center')
+            img(src="#{data['option1image']}", id="option1image", type='file', name='option1image', width='200',height='200', style=' border:10px solid black') 
+           td
+            &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+           td(align='center')
+            input(type='checkbox', name='option1', id='option2', value="2", style='width: 12px; height: 12px;') 
+           td
+            &nbsp; &nbsp; &nbsp;
+           td(align='center')
+            img(src="#{data['option2image']}", id="option2image", type='file',name='option2image', width='200',height='200', style=' border:10px solid black') 
+          tr
+           td(align='center', colspan='4')
+            label(id='opt1', name='opt1') #{data['option1text']}
+           td(align='center', colspan='4')
+            label(id='opt2', name='opt2') #{data['option2text']}
+          tr
+           td(align='center')
+            input(type='checkbox', name='option1', id='option3', value="3", style='width: 12px; height: 12px;')       
+           td
+            &nbsp; &nbsp;
+           td(align='center')
+            img(src="#{data['option3image']}", id="option3image", type='file',name='option1image', width='200',height='200',  style=' border:10px solid black') 
+           td
+            &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+           td(align='center')
+            input(type='checkbox', name='option1', id='option4', value="4", style='width: 12px; height: 12px;') 
+           td
+            &nbsp; &nbsp; &nbsp; 
+           td(align='center') 
+            img(src="#{data['option4image']}", id="option4image", type='file', name='option1image', width='200',height='200', style=' border:10px solid black') 
+          tr
+           td(align='center', colspan='4')
+            label(id='opt3') #{data['option3text']}      
+           td(align='center', colspan='4')
+            label(id='opt4') #{data['option4text']}
+           
+      tr
+       td
+        textarea(name='selectedanswer', id='selectedanswer', style='display:none;')
+       tr
+        td
+         &nbsp; 
+       tr
+        td
+         audio(controls='', id='ques', style='display:none;')
+          source(src='../../audio/#{f1}', type='audio/mpeg')
+       tr
+        td
+         audio(controls='', id='optwav1', style='display:none;')
+          source(src='../../audio/#{f2}', type='audio/mpeg')
+       tr
+        td
+         audio(controls='', id='optwav2', style='display:none;')
+          source(src='../../audio/#{f3}', type='audio/mpeg')
+       tr
+        td
+         audio(controls='', id='optwav3', style='display:none;')
+          source(src='../../audio/#{f4}', type='audio/mpeg')
+       tr
+        td
+         audio(controls='', id='optwav4', style='display:none;')
+          source(src='../../audio/#{f5}', type='audio/mpeg')
+    table(cellspacing='20', align='center', colspan='3')
+     tbody
+      tr
+       td
+        input(name='studentOM', id='studentOM', value="#{studentOM}", style='display:none;') 
+       td
+         textarea(name='timer', id='timer', style='display:none;') 
+      tr
+       td
+        button(type='submit', id='nextexe', style='width: 250px; font-size: 30px;', formaction='nextexefillupsprelims') NEXT        
+       td
+        button(type='submit', id='exitexe', formaction='exitexeprelims', style='display:none;') EXIT
+       td
+        button(type='submit', id='prevexe', style='display:none;', formaction='prevexefillups') PREVIOUS
+     script.
+          // Get the modal
+          var timeleftmin = parseInt(sessionStorage.getItem("timeleftmin"));
+          var timeleftsec = parseInt(sessionStorage.getItem("timeleftsec"));
+          //alert(timeleftmin);
+          countdown( "ten-countdown", timeleftmin, timeleftsec );
+          function countdown( elementName, minutes, seconds )
+          {
+            var element, endTime, hours, mins, msLeft, time;
+
+            function twoDigits( n )
+            {
+                return (n <= 9 ? "0" + n : n);
+            }
+
+            function updateTimer()
+            {
+                msLeft = endTime - (+new Date);
+                if ( msLeft < 1000 ) {
+                    document.getElementById('exitexe').click();
+                   // element.innerHTML = "Time is up!";
+                } else {
+                    time = new Date( msLeft );
+                    hours = time.getUTCHours();
+                    mins = time.getUTCMinutes();
+                    element.innerHTML = (hours ? hours + ':' + twoDigits( mins ) : mins) + ':' + twoDigits( time.getUTCSeconds() );
+                    setTimeout( updateTimer, time.getUTCMilliseconds() + 500 );
+                    sessionStorage.setItem("timeleftmin", (hours ? hours + ':' + twoDigits( mins ) : mins) );
+                    sessionStorage.setItem("timeleftsec", (twoDigits( time.getUTCSeconds() )));
+                    jQuery("textarea[name='timer']").val((14 - (hours ? hours + ':' + twoDigits( mins ) : mins)) + ':' + (60 - twoDigits( time.getUTCSeconds() )));
+                }
+            }
+
+            element = document.getElementById( elementName );
+            endTime = (+new Date) + 1000 * (60*minutes + seconds) + 500;
+            updateTimer();
+          }      

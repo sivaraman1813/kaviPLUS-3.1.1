@@ -1,0 +1,379 @@
+extends layout
+
+block content
+ doctype html
+ html(lang='en')
+  body
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    script(src='/javascripts/image-cropper.js')
+    script(src='/javascripts/category-filter.js')
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(src='http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.js')
+    script(src='https://code.jquery.com/jquery-1.12.4.min.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js')  
+    script(type='text/javascript', src='jquery-2.1.0.js')
+    script(type='text/javascript').
+    script(src='includes/jquery-1.6.2.js', type='text/javascript')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js')
+    script(src='https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js')
+    script(type='text/javascript').
+      window.onunload = function(){};
+      $( document ).ready(function() {
+      var flg = sessionStorage.getItem("flag");
+      var flg2 = sessionStorage.getItem("flag2");
+      var flg3 = sessionStorage.getItem("flag3");
+      var flg4 = sessionStorage.getItem("flag4");
+      if(flg == "4a"){
+      var currImageNumber = sessionStorage.getItem("currImageNumber");
+      var foldername = sessionStorage.getItem("foldername");
+      if(currImageNumber == null){
+      //alert(currImageNumber);
+      //$('#picture').attr('src', "/img/Layout_1.jpg",  width='300', height='300');
+      }else{
+      //alert(currImageNumber);
+      var temp='/img/'+foldername+"/"+currImageNumber+".jpg";
+      jQuery("textarea[name='filepath']").val(temp);
+      $('#picture').attr('src', '/img/'+foldername+"/"+currImageNumber+".jpg",  width='300', height='300');
+      }
+      }
+      if(flg2 == "4b"){
+      var currImageNumber2 = sessionStorage.getItem("currImageNumber2");
+      var foldername2 = sessionStorage.getItem("foldername2");
+      if(currImageNumber2 == null){
+      //alert(currImageNumber);
+      //$('#picture2').attr('src', "/img/Layout_1.jpg",  width='300', height='300');
+      }else{
+      //alert(currImageNumber);
+      var temp2='/img/'+foldername2+"/"+currImageNumber2+".jpg";
+      jQuery("textarea[name='filepath2']").val(temp2);
+      $('#picture2').attr('src', '/img/'+foldername2+"/"+currImageNumber2+".jpg",  width='300', height='300');
+      }
+      }
+      if(flg3 == "4c"){
+      var currImageNumber3 = sessionStorage.getItem("currImageNumber3");
+      var foldername3 = sessionStorage.getItem("foldername3");
+      if(currImageNumber3 == null){
+      //alert(currImageNumber);
+      //$('#picture3').attr('src', "/img/Layout_1.jpg",  width='300', height='300');
+      }else{
+      //alert(currImageNumber);
+      var temp3='/img/'+foldername3+"/"+currImageNumber3+".jpg";
+      jQuery("textarea[name='filepath3']").val(temp3);
+      $('#picture3').attr('src', '/img/'+foldername3+"/"+currImageNumber3+".jpg",  width='300', height='300');
+      }
+      }
+      if(flg4 == "4d"){
+      var currImageNumber4= sessionStorage.getItem("currImageNumber4");
+      var foldername4 = sessionStorage.getItem("foldername4");
+      if(currImageNumber4== null){
+      //$('#picture4').attr('src', "/img/Layout_1.jpg",  width='300', height='300');
+      }else{
+      //alert(currImageNumber);
+      var temp4='/img/'+foldername4+"/"+currImageNumber4+".jpg";
+      jQuery("textarea[name='filepath4']").val(temp4);
+      $('#picture4').attr('src', '/img/'+foldername4+"/"+currImageNumber4+".jpg",  width='300', height='300');
+      }
+      }
+      });
+      var counter = 0;
+      var counter2 =0;
+      var counter3 = 0;
+      var counter4 = 0;
+      var str=".jpg";
+      var temp;
+      var path;
+      var imgcnt = 0;
+      var imgcnt2 = 0;
+      var imgcnt3 = 0;
+      var imgcnt4 = 0;
+      var flag;
+      var flag2;
+      var flag3;
+      var flag4;
+      var d = new Date();
+      var month = d.getMonth()+1;
+      var teachname = sessionStorage.getItem("teachname");
+      function readURL(input) {
+       if (input.files && input.files[0]) {
+        if ($("#mcontrol")[0].files.length > 1) {
+         alert("You can select only 1 images");
+         $("#mcontrol").val("");
+        } else {
+          var reader = new FileReader();
+          reader.onload = function(e) {
+           $('#picture').attr('src', e.target.result);
+           $('#filepath').val("/"+ teachname + "-" + d.getDate() + "-"  + month + "-" + d.getFullYear() + "_" + input.files[0].name);
+          }
+          //alert(input.files[0]);
+          reader.readAsDataURL(input.files[0]); // convert to base64 string
+         }
+       }
+      }
+      function readURL1(input) {
+       if (input.files && input.files[0]) {
+        if ($("#mcontrol1")[0].files.length > 1) {
+         alert("You can select only 1 images");
+         $("#mcontrol1").val("");
+        } else {
+         var reader = new FileReader();
+         reader.onload = function(e) {
+          $('#picture2').attr('src', e.target.result);
+          $('#filepath2').val("/"+ teachname + "-" + d.getDate() + "-"  + month + "-" + d.getFullYear() + "_" + input.files[0].name);
+         }
+         //alert(input.files[0]);
+         reader.readAsDataURL(input.files[0]); // convert to base64 string
+        } 
+       }
+      }
+      function readURL2(input) {
+       if (input.files && input.files[0]) {
+        if ($("#mcontrol2")[0].files.length > 1) {
+         alert("You can select only 1 images");
+         $("#mcontrol2").val("");
+        } else {
+         var reader = new FileReader();
+         reader.onload = function(e) {
+          $('#picture3').attr('src', e.target.result);
+          $('#filepath3').val("/"+ teachname + "-" + d.getDate() + "-"  + month + "-" + d.getFullYear() + "_" + input.files[0].name);
+         }
+         //alert(input.files[0]);
+         reader.readAsDataURL(input.files[0]); // convert to base64 string
+        } 
+       }
+      }
+      function readURL3(input) {
+       if (input.files && input.files[0]) {
+        if ($("#mcontrol3")[0].files.length > 1) {
+         alert("You can select only 1 images");
+         $("#mcontrol3").val("");
+        } else {
+         var reader = new FileReader();
+         reader.onload = function(e) {
+          $('#picture4').attr('src', e.target.result);
+          $('#filepath4').val("/"+ teachname + "-" + d.getDate() + "-"  + month + "-" + d.getFullYear() + "_" + input.files[0].name);
+         }
+         //alert(input.files[0]);
+         reader.readAsDataURL(input.files[0]); // convert to base64 string
+        } 
+       }
+      }
+      $(document).ready(function() {
+      var categories = $('#categories');
+      $( "#categoriesimages" ).change(function() {
+      counter = 0;
+      imgcnt = 0;
+      flag = "4a";
+      //alert(flag);
+      var foldername = $('#categoriesimages option:selected').text();
+      var imgcnt = $('#categoriesimages option:selected').val();
+      if(foldername != null){
+      sessionStorage.foldername = foldername;
+      sessionStorage.flag = flag;
+      sessionStorage.imgcnt = imgcnt;
+      document.getElementById('editlayout4a').click();
+      $("#mcontrol").val("");
+      }else{
+
+      }
+      });
+      $( "#categoriesimages2" ).change(function() {
+      counter2 = 0;
+      imgcnt2 = 0;
+      flag2 = "4b";
+      //alert(flag2);
+      var foldername2 = $('#categoriesimages2 option:selected').text();
+      var imgcnt2 = $('#categoriesimages2 option:selected').val();
+      if(foldername2 != null){
+      sessionStorage.foldername2 = foldername2;
+      sessionStorage.flag2 = flag2;
+      sessionStorage.imgcnt2 = imgcnt2;
+      document.getElementById('editlayout4b').click();
+      $("#mcontrol1").val("");
+      }else{
+
+      }
+      });
+      $( "#categoriesimages3" ).change(function() {
+      counter3 = 0;
+      imgcnt3 = 0;
+      flag3 = "4c";
+      var foldername3 = $('#categoriesimages3 option:selected').text();
+      var imgcnt3 = $('#categoriesimages3 option:selected').val();
+      if(foldername3 != null){
+      sessionStorage.foldername3 = foldername3;
+      sessionStorage.flag3 = flag3;
+      sessionStorage.imgcnt3 = imgcnt3;
+      document.getElementById('editlayout4c').click();
+      $("#mcontrol2").val("");
+      }else{
+
+      }
+      });
+      $( "#categoriesimages4" ).change(function() {
+      counter4 = 0;
+      imgcnt4 = 0;
+      flag4 = "4d";
+      var foldername4 = $('#categoriesimages4 option:selected').text();
+      var imgcnt4 = $('#categoriesimages4 option:selected').val();
+      if(foldername4 != null){
+      sessionStorage.foldername4 = foldername4;
+      sessionStorage.flag4 = flag4;
+      sessionStorage.imgcnt4 = imgcnt4;
+      document.getElementById('editlayout4d').click();
+      $("#mcontrol3").val("");
+      }else{
+
+      }
+      });
+      $("#editlayout4").click(function(){
+      reset1();
+      document.getElementById('editlayout4-done').click();
+      });
+      });
+      function reset1(){
+      //alert("hi");
+      sessionStorage.removeItem("flag");
+      sessionStorage.removeItem("flag2");
+      sessionStorage.removeItem("flag3");
+      sessionStorage.removeItem("flag4");
+      sessionStorage.removeItem("foldername");
+      sessionStorage.removeItem("foldername2");
+      sessionStorage.removeItem("foldername3");
+      sessionStorage.removeItem("foldername4");
+      sessionStorage.removeItem("currImageNumber");
+      sessionStorage.removeItem("currImageNumber2");
+      sessionStorage.removeItem("currImageNumber3");
+      sessionStorage.removeItem("currImageNumber4");
+      }    
+ body
+   form(method='post', enctype='multipart/form-data')
+    body
+     if data.length
+        each item in data
+         table(align='center')
+          tbody
+            tr
+             td(align='center')
+              h2 Lesson Name #{item['lessonname_fk']}
+         table(align='center')
+          tbody
+            tr
+             td(align='center')
+              input(id='pagetitle', type='text', name='pagetitle', value="#{item['pagetitle']}", PlaceHolder='pagetitle', spellcheck='true')
+            tr
+             td
+              &nbsp;
+            tr
+             td(align='center', width='25%')
+              textarea(name='toptext', cols='60', rows='2', PlaceHolder='toptext', spellcheck='true') #{item['toptext']}
+         table(cellspacing='10', align='center')
+          tbody
+           tr
+            td(align='center', colspan='3')
+             select#categoriesimages
+              option(value="SELECT") Select
+              if categories.length
+               each item in categories
+                option(value="#{item[1]}") #{item[0]}
+            td(align='center', colspan='3')
+             select#categoriesimages2
+              option(value="SELECT") Select
+              if categories.length
+               each item in categories
+                option(value="#{item[1]}") #{item[0]}
+          tr
+           td(align='right')
+            &nbsp;
+           td(align='center')
+            img(src='#{imgsplit}', id="picture", type='file',name='imagepath', width='300',height='300', border='2') 
+           td(align='left')
+            &nbsp;
+           td(align='right')
+            &nbsp;
+           td(align='center')
+            img(src='#{imgsplit2}', id="picture2", type='file',name='imagepath', width='300',height='300', border='2')
+           td(align='left')
+            &nbsp;
+          tr
+           td(align='center', colspan='3')
+            input.form-control-file(multiple='multiple', type='file', id='mcontrol', onchange='readURL(this);', name='photo[]')
+           td(align='center', colspan='3')
+            input.form-control-file(multiple='multiple', type='file', id='mcontrol1', onchange='readURL1(this);', name='photo[]')
+          tr
+           td(align='center', colspan='3')
+            textarea(name='middletext1', PlaceHolder='middletext', maxlength='20', spellcheck='true') #{textsplit}
+           td(align='center', colspan='3')
+            textarea(name='middletext2', PlaceHolder='middletext', maxlength='20', spellcheck='true') #{textsplit2}
+         table(cellspacing='10', align='center')
+          tr
+           td(align='center', colspan='3')
+            select#categoriesimages3
+             option(value="SELECT") Select
+             if categories.length
+              each item in categories
+               option(value="#{item[1]}") #{item[0]}
+           td(align='center', colspan='3')
+            select#categoriesimages4
+              option(value="SELECT") Select
+              if categories.length
+               each item in categories
+                option(value="#{item[1]}") #{item[0]}
+          tr
+           td(align='right')
+            &nbsp;
+           td(align='center')
+            img(src='#{imgsplit3}', id="picture3", type='file',name='imagepath', width='300',height='300', border='2') 
+           td(align='left')
+            &nbsp;
+           td(align='right')
+            &nbsp;
+           td(align='center')
+            img(src='#{imgsplit4}', id="picture4", type='file',name='imagepath', width='300',height='300', border='2')
+           td(align='left')
+            &nbsp;
+          tr
+           td(align='center', colspan='3')
+            input.form-control-file(multiple='multiple', type='file', id='mcontrol2', onchange='readURL2(this);', name='photo[]')
+           td(align='center', colspan='3')
+            input.form-control-file(multiple='multiple', type='file', id='mcontrol3', onchange='readURL3(this);', name='photo[]')
+          tr
+           td(align='center', colspan='3')
+            textarea(name='middletext3', PlaceHolder='middletext', maxlength='20', spellcheck='true') #{textsplit3}
+           td(align='center', colspan='3')
+            textarea(name='middletext4', PlaceHolder='middletext', maxlength='20', spellcheck='true') #{textsplit4}
+         table(align='center')
+          tr
+           td
+            textarea(name='bottomtext', cols='60', rows='2', PlaceHolder='bottomtext', spellcheck='true') #{item['bottomtext']}
+         table(align='center')
+          tbody
+           tr
+            td(align='center', width='25%')
+             textarea(name='filepath', style='display:none;', id='filepath', readonly='ro') #{imgsplit}
+            td(align='center', width='25%')
+             textarea(name='filepath2', style='display:none;', id='filepath2', readonly='ro') #{imgsplit2}
+            td
+             textarea(name='filepath3', style='display:none;', id='filepath3', readonly='ro') #{imgsplit3}
+            td
+             textarea(name='filepath4', style='display:none;', id='filepath4', readonly='ro') #{imgsplit4}
+         table(cellspacing='10', align='center')
+          tbody
+           tr
+            td
+             button(type='button', id='editlayout4') Done
+            td
+              button(type='submit', id='editlayout4-done', formaction='Done_layout4', style='display:none;') Done
+            td
+             button(type='submit', id='editlayout4a', formaction='galley_editlayout4a', style='display:none;') Done
+            td
+             button(type='submit', id='editlayout4b', formaction='galley_editlayout4b', style='display:none;') Done
+            td
+             button(type='submit', id='editlayout4c', formaction='galley_editlayout4c', style='display:none;') Done
+            td
+             button(type='submit', id='editlayout4d', formaction='galley_editlayout4d', style='display:none;') Done

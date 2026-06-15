@@ -1,0 +1,45 @@
+extends layoutunassign
+
+block content
+ doctype html
+ html(lang='en')
+  head
+   body
+    link(href='/stylesheets/style.css', rel='stylesheet')
+    script.
+      history.pushState(null, null, location.href); history.back(); history.forward(); window.onpopstate = function () { history.go(1); };
+    // Global site tag (gtag.js) - Google Analytics
+    script(src='https://www.googletagmanager.com/gtag/js?id=UA-80312252-3', async='')
+    script.
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'UA-80312252-3');
+    script(type='text/javascript').
+  meta(name='viewport', content='width=device-width, height=device-height initial-scale=1')
+  body
+   form(method='post')
+    .form-group
+    body
+      br
+      h2(align='center') To assign lesson to students, the following is necessary:
+      ol(style='background-color: #a5e6e2;')
+       li(style='margin-left: 400px; font-weight:bold;') 
+        | Lesson should be created.
+       li(style='margin-left: 400px; font-weight:bold;') 
+        | Lesson should have at least one page in it.
+       li(style='margin-left: 400px; font-weight:bold;') 
+        | At least one student should be created and assigned
+       br
+      br
+      h2(align='center', style='margin-left: 200px; margin-right: 200px;') You have either not created any lesson, or you have not added pages to the lessons or there are no students created by you for assignment.
+       table(align='center')
+        tbody
+         tr
+          td
+           &nbsp;
+         tr
+          td
+           button(type='submit', align='right', formaction='back_assignedstudent') Back
+
+
